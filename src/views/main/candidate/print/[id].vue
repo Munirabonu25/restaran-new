@@ -1,0 +1,175 @@
+<script setup>
+import { CandidateService } from '@/services/main/candidate.service'
+import { useRoute, useRouter } from 'vue-router';
+import { onMounted, ref } from 'vue';
+import { computed } from 'vue';
+
+const router = useRouter()
+const route = useRoute()
+
+let baseUrl = import.meta.env.VITE_SERVICE_BASE_URL;
+
+const usageData = ref(null)
+
+const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
+const is83 = computed(() => usageData.value?.serviceTypeCode === '83')
+
+const cancel = () => {
+  router.back()
+}
+
+const printPage = () => {
+  window.print()
+}
+
+const getUsageService = async () => {
+  try {
+    const { data: response } = await CandidateService.getUsageService(route?.params?.id);
+
+    usageData.value = response.data;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+onMounted(() => {
+  getUsageService()
+})
+</script>
+
+<template>
+  <div>
+    <NCard class="card-wrapper no-print">
+      <div class="flex flex-row justify-end space-x-2">
+        <NButton size="medium" :loading="loading" @click="cancel">
+          {{ $t('cancel') }}
+        </NButton>
+        <NButton v-if="!usageData?.certificateUrl" size="medium" type="info" :loading="loading" @click="printPage">
+          {{ $t('print') }}
+        </NButton>
+      </div>
+    </NCard>
+
+    <div v-if="usageData?.certificateUrl" class="h-[80vh]">
+      <iframe :src="`${baseUrl}/${usageData?.certificateUrl}`" type="" class="w-full h-full" />
+    </div>
+
+    <div v-else class="print-area p-4">
+      <div class="flex flex-row justify-center certificate">
+        <div class="shadow-md"
+          style="width: 200mm;background-color: #fff; padding:16px; color:#000; display:flex; flex-direction:column; justify-content:space-between; height:1060px; font-family:Arial, sans-serif;">
+          <div class="flex flex-row justify-between items-center">
+            <div class="w-[320px]">
+              Ўзбекистон Республикаси Соғлиқни Сақлаш вазирлигининг 2022 йил 17 январдаги 16-сонли буйруқ билан
+              тасдиқланган 025 – х/ш сонли тиббий ҳужжат шакли
+            </div>
+
+            <img alt="Tibbiy ko'rik" class="w-[200px]" src="/logo-full.png" />
+          </div>
+
+          <div class="text-center font-medium text-[18px] mt-8">
+            {{ usageData?.serviceTypeName }} № {{ usageData?.orderNumber }}
+          </div>
+
+          <div class="font-semibold text-[18px] mt-8">
+            {{ `${usageData?.candidate?.lastName || ''} ${usageData?.candidate?.firstName || ''}
+            ${usageData?.candidate?.parentName || ''}` }}
+          </div>
+
+          <div class="grid grid-cols-12 gap-y-2 mt-4">
+            <div class="col-span-3 flex flex-col">
+              <span>ЖШШИР</span>
+              <span class="font-medium">{{ usageData?.candidate?.pinfl }}</span>
+            </div>
+            <div class="col-span-3 flex flex-col">
+              <span>Туғилган сана</span>
+              <span class="font-medium">{{ usageData?.candidate?.birthDate }}</span>
+            </div>
+            <div class="col-span-6 flex flex-col">
+              <span>Яшаш манзили</span>
+              <span class="font-medium">{{ usageData?.candidate?.address }}</span>
+            </div>
+            <div class="col-span-3 flex flex-col">
+              <span>Телефон рақами</span>
+              <span class="font-medium">{{ usageData?.candidate?.phoneNumber }}</span>
+            </div>
+            <div class="col-span-3 flex flex-col">
+              <span>Иш/ўқиш жойи</span>
+              <span class="font-medium">{{ usageData?.candidate?.workplace }}</span>
+            </div>
+            <div v-if="is86" class="col-span-3 flex flex-col">
+              <span>Категория</span>
+              <span class="font-medium">{{ usageData?.licenseCategories }}</span>
+            </div>
+            <div v-if="is86" class="col-span-3 flex flex-col">
+              <span>Алохида белгилари</span>
+              <span class="font-medium">{{ usageData?.specialMarks }}</span>
+            </div>
+          </div>
+
+          <div class="intro-y my-4">
+            <n-table :single-line="false">
+              <thead>
+                <tr>
+                  <th>
+                    Мутахассис
+                  </th>
+                  <th>
+                    Сана
+                  </th>
+                  <th>
+                    Тиббий кўрик хулосаси
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in usageData?.laboratoryTestNames" :key="index">
+                  <td>
+                    {{ item?.name }}
+                  </td>
+                  <td> </td>
+                  <td> </td>
+                </tr>
+              </tbody>
+            </n-table>
+          </div>
+
+          <div class="flex flex-row justify-between">
+            <div class="font-medium">
+
+            </div>
+            <div>
+              Сана:
+              <span class="font-medium">
+                {{ usageData?.createdDate }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <NCard class="card-wrapper no-print">
+      <div class="flex flex-row justify-end space-x-2">
+        <NButton size="medium" :loading="loading" @click="cancel">
+          {{ $t('cancel') }}
+        </NButton>
+        <NButton v-if="!usageData?.certificateUrl" size="medium" type="info" :loading="loading" @click="printPage">
+          {{ $t('print') }}
+        </NButton>
+      </div>
+    </NCard>
+  </div>
+</template>
+
+<style lang="scss">
+@media print {
+  .certificate {
+    .shadow-md {
+      box-shadow: none;
+    }
+  }
+}
+</style>

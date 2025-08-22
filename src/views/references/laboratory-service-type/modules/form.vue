@@ -1,0 +1,223 @@
+<script setup>
+import { ref, toRefs, watch } from 'vue';
+import { helpers, required } from '@vuelidate/validators';
+import useVuelidate from '@vuelidate/core';
+import { LaboratoryServiceTypeService } from '@/services/main/laboratory-service-type.service';
+import { ItemService } from '@/services/main/item.service';
+import { $t } from '@/locales';
+import { jsonClone } from '~/packages/utils/src';
+
+const emit = defineEmits(['cancel', 'success']);
+
+const props = defineProps({
+  item: {
+    type: Object
+  },
+  isOpen: {
+    type: Boolean,
+    default: false
+  }
+});
+
+const { item, isOpen } = toRefs(props);
+
+const loading = ref(false);
+const itemList = ref([])
+
+const initialValue = {
+  name: '',
+  price: '',
+
+  expendableItems: [],
+
+  status: "ACTIVE",
+};
+
+const form = ref(jsonClone(initialValue));
+
+const rules = {
+  name: { required },
+  price: { required },
+
+  expendableItems: {
+    $each: helpers.forEach({
+      amount: { required },
+      itemId: { required },
+    })
+  }
+};
+
+const v$ = useVuelidate(rules, form);
+
+const validate = async () => {
+  return await v$.value.$validate();
+};
+
+const setDefault = () => {
+  form.value = jsonClone(initialValue);
+
+  v$.value.$reset();
+};
+
+const addItem = () => {
+  form.value.expendableItems.push({
+    amount: '',
+    itemId: null,
+  })
+}
+
+const removeItem = (index) => {
+  form.value.expendableItems.splice(index, 1)
+}
+
+const cancel = () => {
+  emit('cancel');
+
+  setDefault();
+};
+
+const success = async () => {
+  emit('success');
+
+  setDefault();
+};
+
+const save = async () => {
+  if (await validate()) {
+    try {
+      loading.value = true;
+
+      await LaboratoryServiceTypeService[item.value ? 'update' : 'create'](form.value);
+
+      window.$message?.success($t(`messages.${item.value ? 'update' : 'create'}`));
+
+      success();
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.log(error);
+
+      window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    } finally {
+      loading.value = false;
+    }
+  }
+};
+
+const getUpdatingItem = async id => {
+  try {
+    const { data: response } = await LaboratoryServiceTypeService.get(id);
+
+    const updateItem = response.data;
+
+    form.value.id = updateItem?.id;
+    form.value.name = updateItem?.name || '';
+    form.value.price = updateItem?.price || '';
+
+    form.value.expendableItems = updateItem?.expendableItems?.map(expendable => ({ ...expendable, itemId: expendable?.item?.id || null, amount: expendable?.amount || '' })) || []
+
+    form.value.status = updateItem?.status;
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+};
+
+const getItemList = async () => {
+  try {
+    const { data: response } = await ItemService.list({
+      limit: 1000,
+      page: 0,
+      search: {
+        value: ""
+      }
+    });
+
+    itemList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+watch(
+  [item, isOpen],
+  () => {
+    if (isOpen.value) {
+      setDefault();
+
+      if (item.value) {
+        getUpdatingItem(item.value?.id);
+      }
+
+      getItemList()
+    }
+  },
+  { immediate: true }
+);
+</script>
+
+<template>
+  <NModal class="w-4xl" :title="$t(item ? 'update-laboratoryServiceType' : 'add-laboratoryServiceType')"
+    :show="isOpen" preset="card" @close="cancel">
+    <div class="grid grid-cols-12 gap-2">
+      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')"
+        :schema="v$.name" />
+      <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12 md:col-span-6"
+        :label="$t('price')" :schema="v$.price" />
+      <n-table :single-line="false" class="col-span-12">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>{{ $t('item') }}</th>
+            <th>{{ $t('count') }}</th>
+            <th style="text-align: center;">{{ $t('actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template v-if="form.expendableItems?.length">
+            <tr v-for="(item, index) in form.expendableItems" :key="index">
+              <td>{{ index + 1 }}</td>
+              <td>
+                <CSelect v-model:value="item.itemId" :disabled="loading" :placeholder="$t('item')" :options="itemList"
+                  :schema="v$.expendableItems.$each.$response.$data[index].itemId" :render-label="item => item?.name"
+                  value-field="id" :error-text="false" />
+              </td>
+              <td>
+                <CInputNumber v-model:value="item.amount" :disabled="loading" :placeholder="$t('amount')"
+                  :schema="v$.expendableItems.$each.$response.$data[index].amount" :error-text="false" />
+              </td>
+              <td class="flex flex-row justify-center">
+                <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
+                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
+                  :disabled="form.expendableItems?.length === 1" />
+              </td>
+            </tr>
+          </template>
+          <template v-else>
+            <tr>
+              <td colspan="100">
+                <NButton class="w-full" size="medium" strong secondary type="primary" :loading="loading"
+                  @click="addItem">
+                  {{ $t('addItem') }}
+                </NButton>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </n-table>
+    </div>
+    <template #footer>
+      <div class="flex flex-row justify-end space-x-2">
+        <NButton size="medium" :loading="loading" @click="cancel">
+          {{ $t('cancel') }}
+        </NButton>
+        <NButton size="medium" type="primary" :loading="loading" @click="save">
+          {{ $t('save') }}
+        </NButton>
+      </div>
+    </template>
+  </NModal>
+</template>

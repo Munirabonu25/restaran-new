@@ -1,0 +1,268 @@
+<script setup>
+import { computed, ref, toRefs, watch } from 'vue';
+import { maxValue, minValue, required, requiredIf } from '@vuelidate/validators';
+import useVuelidate from '@vuelidate/core';
+import { PaymentTypeService } from "@/services/main/payment-type.service";
+import { CandidateService } from '@/services/main/candidate.service';
+import { $t } from '@/locales';
+import { jsonClone } from '~/packages/utils/src';
+import { formatNumberWithSpaces, getSelectLabel } from '@/utils/helper';
+
+const emit = defineEmits(['cancel', 'success']);
+
+const props = defineProps({
+  serviceId: {
+    type: Object
+  },
+  isOpen: {
+    type: Boolean,
+    default: false
+  }
+});
+
+const { serviceId, isOpen } = toRefs(props);
+
+const usageData = ref(null)
+const loading = ref(false);
+
+const isDisabled = computed(() => form.value.payments.some(item => item?.amount > 0))
+
+const discountPrice = computed(() => {
+  if (form.value.percentage) {
+    return usageData.value?.servicePrice / 100 * form.value.percentage
+  } else if (form.value.fixed) {
+    return form.value.fixed
+  }
+
+  return 0
+})
+
+const paymentAmount = computed(() => (usageData.value?.servicePrice - form.value.payments?.reduce((a, b) => a + (b?.amount || 0), 0)) - discountPrice.value)
+
+const maxFixedValue = computed(() => usageData.value?.servicePrice);
+
+const initialValue = {
+  fixed: '',
+  payments: [],
+  percentage: '',
+  promotionComment: '',
+
+  status: "ACTIVE",
+};
+
+const form = ref(jsonClone(initialValue));
+
+const rules = {
+  payments: {},
+
+  fixed: {
+    minValue: minValue(0),
+    maxValue: maxValue(maxFixedValue),
+  },
+
+  percentage: {
+    minValue: minValue(0),
+    maxValue: maxValue(100),
+  },
+
+  promotionComment: {
+    required: requiredIf(() => Boolean(form.value.fixed || form.value.percentage))
+  },
+};
+
+const v$ = useVuelidate(rules, form, { $scope: false });
+
+const validate = async () => {
+  return await v$.value.$validate();
+};
+
+const setDefault = () => {
+  form.value = jsonClone(initialValue);
+
+  v$.value.$reset();
+};
+
+const cancel = () => {
+  emit('cancel');
+
+  setDefault();
+};
+
+const success = async () => {
+  emit('success');
+
+  setDefault();
+};
+
+const save = async () => {
+  if (await validate()) {
+    try {
+      loading.value = true;
+
+      const payload = {
+        id: props.serviceId,
+        promotionAmount: form.value.percentage || form.value.fixed || null,
+        promotionType: form.value.percentage
+          ? 'PERCENTAGE'
+          : form.value.fixed
+            ? 'FIXED_AMOUNT'
+            : 'NONE',
+        payments: form.value.payments?.map(item => ({
+          amount: item?.amount,
+          paymentType: {
+            id: item?.id
+          },
+        }))
+      };
+
+      const { data: response } = await CandidateService.recordPayment(payload);
+
+      window.$message?.success(response?.message);
+
+      success();
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.log(error);
+
+      window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    } finally {
+      loading.value = false;
+    }
+  }
+};
+
+const getUsageService = async () => {
+  try {
+    const { data: response } = await CandidateService.getUsageService(props.serviceId);
+
+    usageData.value = response.data;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const getPaymentTypeList = async () => {
+  try {
+    const { data: response } = await PaymentTypeService.list({
+      page: 0,
+      limit: 1000,
+      search: {
+        value: null
+      }
+    });
+
+    form.value.payments = response.data.list?.map(item => ({ ...item, amount: 0 }));
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+watch(
+  [serviceId, isOpen],
+  () => {
+    if (serviceId.value && isOpen.value) {
+      setDefault()
+      getUsageService()
+      getPaymentTypeList()
+    }
+  },
+  { immediate: true }
+);
+</script>
+
+<template>
+  <NModal class="w-md" :show="isOpen" preset="card" @close="cancel">
+    <template #header>
+      <h2 class="mr-auto text-[18px] font-semibold">
+        <span class="text-success">
+          {{ $t('total') }}:
+        </span>
+        {{ formatNumberWithSpaces(paymentAmount) }} SO'M
+      </h2>
+    </template>
+    <div class="grid grid-cols-12 gap-2">
+      <CInputNumber size="large" v-model:value="form.percentage" class="col-span-6" :label="$t('discountPercentage')"
+        :schema="v$.percentage" :disabled="isDisabled || form.fixed > 0 || loading">
+        <template #suffix>
+          %
+        </template>
+      </CInputNumber>
+
+      <CInputNumber size="large" v-model:value="form.fixed" :disabled="isDisabled || form.percentage > 0 || loading"
+        class="col-span-6" :label="$t('discountFixed')" :schema="v$.fixed" />
+
+      <CInput v-model:value="form.comment" :disabled="loading" class="col-span-12" :label="$t('comment')"
+        :schema="v$.comment" type="textarea" />
+
+      <div class="col-span-12 flex flex-col gap-2 mt-3">
+        <div v-for="(item, index) in form.payments" :key="index" class="grid grid-cols-12 gap-2">
+          <div class="col-span-3 flex items-center justify-end">
+            <span class="font-semibold text-[18px]">
+              {{ getSelectLabel(item, 'name', true) }}:
+            </span>
+          </div>
+          <div class="col-span-9 flex flex-row items-center gap-2">
+            <ButtonIcon :quaternary="false" type="success" size="small" icon="material-symbols:check-rounded"
+              icon-class="!text-light" @click="item.amount = paymentAmount" />
+            <NInputNumber size="large" class="text-center" v-model:value="item.amount" clearable
+              button-placement="both">
+              <template #suffix>
+                SO'M
+              </template>
+            </NInputNumber>
+            <ButtonIcon :quaternary="false" type="error" size="small" icon="material-symbols:close-rounded"
+              icon-class="!text-light" @click="item.amount = 0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-12 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] rounded-lg">
+        <div class="flex flex-row justify-between">
+          <span>{{ $t('service') }}</span>
+          <span>{{ usageData?.serviceTypeName }}</span>
+        </div>
+        <div class="flex flex-row justify-between">
+          <span>{{ $t('laboratoryServiceType') }}</span>
+          <span>
+            {{usageData?.laboratories?.map(item => item?.laboratoryServiceTypeName)?.join(', ')}}
+          </span>
+        </div>
+        <div class="flex flex-row justify-between">
+          <span>{{ $t('servicePrice') }}</span>
+          <span>{{ formatNumberWithSpaces(usageData?.servicePrice) }} so'm</span>
+        </div>
+        <div class="flex flex-row justify-between">
+          <span>{{ $t('discount') }}</span>
+          <span v-if="form.percentage">{{ form.percentage }}%</span>
+          <span v-else>{{ formatNumberWithSpaces(form.fixed || 0) }} so'm</span>
+        </div>
+        <div class="flex flex-row justify-between">
+          <span>{{ $t('paymentType') }}</span>
+          <span>
+            {{form.payments?.filter(item => item?.amount)?.map(item => getSelectLabel(item,
+              'name', true))?.join(', ')}}
+          </span>
+        </div>
+        <div class="border"></div>
+        <div class="flex flex-row justify-between text-[24px] font-semibold">
+          <span>{{ $t('total') }}</span>
+          <span>{{ formatNumberWithSpaces(usageData?.servicePrice - discountPrice) }} so'm</span>
+        </div>
+      </div>
+    </div>
+    <template #footer>
+      <div class="flex flex-row justify-end space-x-2">
+        <NButton size="medium" :loading="loading" @click="cancel">
+          {{ $t('cancel') }}
+        </NButton>
+        <NButton size="medium" type="primary" :loading="loading" :disabled="paymentAmount !== 0" @click="save">
+          {{ $t('save') }}
+        </NButton>
+      </div>
+    </template>
+  </NModal>
+</template>

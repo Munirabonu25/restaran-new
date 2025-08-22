@@ -1,0 +1,203 @@
+<script setup>
+import { computed, ref, toRefs, watch } from 'vue';
+import { required, requiredIf } from '@vuelidate/validators';
+import useVuelidate from '@vuelidate/core';
+import { EmployeeService } from '@/services/main/employee.service'
+import { CandidateService } from '@/services/main/candidate.service';
+import { $t } from '@/locales';
+import { jsonClone } from '~/packages/utils/src';
+
+const emit = defineEmits(['cancel', 'success']);
+
+const props = defineProps({
+  serviceId: {
+    type: String
+  },
+  isOpen: {
+    type: Boolean,
+    default: false
+  }
+});
+
+const { serviceId, isOpen } = toRefs(props);
+
+const commissionMemberList = ref([])
+const loading = ref(false);
+const usageData = ref()
+
+const initialValue = {
+  file: null,
+  summary: '',
+  certificateExpireDate: '',
+
+  commissionMember: {
+    id: null
+  },
+
+  status: "ACTIVE",
+};
+
+const form = ref(jsonClone(initialValue));
+
+const rules = {
+  file: {
+    required: requiredIf(() => is86.value)
+  },
+  summary: {
+    required: requiredIf(() => is83.value)
+  },
+  certificateExpireDate: {
+    required: requiredIf(() => is83.value)
+  },
+  commissionMember: {
+    id: {
+      required: requiredIf(() => is83.value)
+    }
+  },
+};
+
+const v$ = useVuelidate(rules, form);
+
+const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
+const is83 = computed(() => usageData.value?.serviceTypeCode === '83')
+
+const validate = async () => {
+  return await v$.value.$validate();
+};
+
+const setDefault = () => {
+  form.value = jsonClone(initialValue);
+
+  v$.value.$reset();
+};
+
+const cancel = () => {
+  emit('cancel');
+
+  setDefault();
+};
+
+const success = async () => {
+  emit('success');
+
+  setDefault();
+};
+
+const save = async () => {
+  if (await validate()) {
+    try {
+      loading.value = true;
+
+      const payload = {
+        ...form.value,
+        id: serviceId.value
+      }
+
+      const { data: response } = await CandidateService.certificateIssued(payload);
+
+      window.$message?.success(response?.message || $t(`messages.create`));
+
+      success();
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.log(error);
+
+      window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    } finally {
+      loading.value = false;
+    }
+  }
+};
+
+const handleChange = (data) => {
+  form.value.file = data?.fileList?.[0]?.file || null
+}
+
+const getUsageService = async () => {
+  try {
+    const { data: response } = await CandidateService.getUsageService(props.serviceId);
+
+    usageData.value = response.data;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const getComissionMemberList = async () => {
+  try {
+    const { data: response } = await EmployeeService.list({
+      limit: 10,
+      page: 0,
+      search: {
+        value: "",
+        departmentId: null,
+        commissionMember: true
+      }
+    });
+
+    commissionMemberList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+watch(
+  [serviceId, isOpen],
+  () => {
+    if (serviceId.value && isOpen.value) {
+      setDefault();
+      getUsageService();
+      getComissionMemberList();
+    }
+  },
+  { immediate: true }
+);
+</script>
+
+<template>
+  <NModal class="w-md" :title="usageData?.serviceTypeName" :show="isOpen" preset="card" @close="cancel">
+    <div class="grid grid-cols-12 gap-2">
+      <template v-if="is86">
+        <div class="col-span-12">
+          <n-upload directory-dnd :max="1" @change="handleChange">
+            <n-upload-dragger :class="{ 'border-red': v$.file?.$error }" :status="'error'">
+              <div style="margin-bottom: 12px">
+                <n-icon size="48" :depth="3">
+                  <SvgIcon icon="solar:cloud-upload-bold-duotone" />
+                </n-icon>
+              </div>
+              <n-text style="font-size: 16px">
+                {{ $t('clickOrDrag') }}
+              </n-text>
+            </n-upload-dragger>
+          </n-upload>
+          <p v-if="v$.file?.$error" class="mt-[2px] text-sm text-error">
+            {{ $t('error.empty') }}
+          </p>
+        </div>
+      </template>
+      <template v-if="is83">
+        <CDatepicker v-model:value="form.certificateExpireDate" :schema="v$.certificateExpireDate"
+          :label="$t('certificateExpireDate')" clearable class="col-span-12" />
+        <CInput v-model:value="form.summary" :disabled="loading" class="col-span-12" :label="$t('summary')"
+          :schema="v$.summary" type="text-area" />
+        <CSelect v-model:value="form.commissionMember.id" :disabled="loading" class="col-span-12"
+          :label="$t('commissionMember')" :options="commissionMemberList" :schema="v$.commissionMember.id"
+          :render-label="item => `${item?.lastName || ''} ${item?.firstName || ''} ${item?.parentName || ''}`"
+          value-field="id" />
+      </template>
+    </div>
+    <template #footer>
+      <div class="flex flex-row justify-end space-x-2">
+        <NButton size="medium" :loading="loading" @click="cancel">
+          {{ $t('cancel') }}
+        </NButton>
+        <NButton size="medium" type="primary" :loading="loading" @click="save">
+          {{ $t('save') }}
+        </NButton>
+      </div>
+    </template>
+  </NModal>
+</template>

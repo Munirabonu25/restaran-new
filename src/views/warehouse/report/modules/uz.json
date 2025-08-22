@@ -1,0 +1,18 @@
+{
+  "uz": {
+    "dxDataGrid-exportTo": "eksport",
+    "dxDataGrid-exportSelectedRows": "Tanlangan qatorlarni {0}ga eksport qiling",
+    "dxDataGrid-exportAll": "Har birini {0}ga eksport qiling",
+    "dxDataGrid-filterRowShowAllText": "(Hammasi)",
+    "dxDataGrid-filterRowResetOperationText": "Qaytarish",
+    "dxDataGrid-filterRowOperationEquals": "Teng",
+    "dxDataGrid-filterRowOperationNotEquals": "Teng emas",
+    "dxDataGrid-filterRowOperationContains": "O'z ichiga oladi",
+    "dxDataGrid-filterRowOperationNotContains": "O'z ichiga olmaydi",
+    "dxDataGrid-filterRowOperationEndsWith": "Bilan tugaydi",
+    "dxDataGrid-filterRowOperationStartsWith": "Bilan boshlanadi",
+    "dxFilterBuilder-filterOperationEquals": "Teng",
+    "dxFilterBuilder-filterOperationNotEquals": "Teng emas",
+    "dxFilterBuilder-filterOperationContains": "O'z ichiga oladi"
+  }
+}

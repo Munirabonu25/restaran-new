@@ -1,0 +1,391 @@
+<script setup>
+import { computed, onMounted, ref, watch } from 'vue';
+import { helpers, required, requiredIf } from '@vuelidate/validators';
+import useVuelidate from '@vuelidate/core';
+import { LaboratoryServiceTypeService } from '@/services/main/laboratory-service-type.service';
+import { CandidateService } from '@/services/main/candidate.service';
+import { DistinctiveTraitsService } from '@/services/main/distinctive-traits.service';
+import { ServiceTypeService } from "@/services/main/service-type.service";
+import { LaboratoryTestNameService } from "@/services/main/laboratory-test-name.service";
+import PaymentForm from '../modules/payment-form.vue';
+import { getSelectLabel } from '@/utils/helper';
+import { $t } from '@/locales';
+import { jsonClone } from '~/packages/utils/src';
+import { useRoute, useRouter } from 'vue-router';
+
+const router = useRouter()
+const route = useRoute()
+
+const serviceLicenseCategoryList = ref([{ id: 'A' }, { id: 'B', }, { id: 'C', }, { id: 'D', }, { id: 'E' }])
+const genderList = [{ id: 'MALE', name: 'MALE' }, { id: 'FEMALE', name: 'FEMALE' }]
+const laboratoryServiceTypeList = ref([]);
+const laboratoryTestNameList = ref([]);
+const distinctiveTraitsList = ref([]);
+const paymentFormModal = ref(false)
+const serviceTypeList = ref([]);
+const loading = ref(false);
+
+const passportFormat = helpers.withMessage(
+  'Passport raqami 2 ta katta harf va 7 ta raqamdan iborat bo‘lishi kerak (masalan: AA1234567)',
+  helpers.regex(/^[A-Z]{2}[0-9]{7}$/)
+)
+
+const initialValue = {
+  id: null,
+  pinfl: '',
+  address: '',
+  gender: null,
+  lastName: '',
+  position: '',
+  firstName: '',
+  workplace: '',
+  birthDate: '',
+  parentName: '',
+  phoneNumber: '',
+  passportNumber: '',
+  photoBase64: null,
+  service: {
+    laboratories: [],
+    serviceTypeId: '',
+    licenseCategories: [],
+    distinctiveTraitIds: [],
+    laboratoryTestNameIds: [],
+  },
+};
+
+const form = ref(jsonClone(initialValue));
+
+const rules = {
+  address: {},
+  photoBase64: {},
+  pinfl: { required },
+  gender: { required },
+  position: { required },
+  lastName: { required },
+  workplace: { required },
+  firstName: { required },
+  birthDate: { required },
+  parentName: { required },
+  phoneNumber: { required },
+  passportNumber: {
+    required,
+    passportFormat
+  },
+
+  service: {
+    laboratories: {},
+    laboratoryTestNameIds: {},
+    serviceTypeId: { required },
+    distinctiveTraitIds: {
+      required: requiredIf(() => is86.value)
+    },
+    licenseCategories: {
+      required: requiredIf(() => is86.value)
+    }
+  }
+};
+
+const v$ = useVuelidate(rules, form);
+
+const selectedLaboratories = computed(() => {
+  const labs = form.value.service.laboratories ?? []
+  return laboratoryServiceTypeList.value?.filter(item =>
+    item?.id && labs.includes(item.id)
+  ) ?? []
+})
+
+const selectedService = computed(() =>
+  serviceTypeList.value?.find(item =>
+    item?.id === form.value.service.serviceTypeId
+  ) ?? null
+)
+
+watch(selectedService, (selected) => {
+  form.value.service.laboratoryTestNameIds =
+    selected?.laboratoryTestNames?.map(item => item?.id) ?? []
+})
+
+const is86 = computed(() => selectedService.value?.code === '86')
+
+const serviceAmount = computed(() => {
+  const servicePrice = selectedService.value?.price ?? 0
+  const laboratoriesPrice = selectedLaboratories.value
+    .reduce((sum, lab) => sum + (lab?.price ?? 0), 0)
+
+  return servicePrice + laboratoriesPrice
+})
+
+const validate = async () => {
+  return await v$.value.$validate();
+};
+
+const setDefault = () => {
+  form.value = jsonClone(initialValue);
+
+  v$.value.$reset();
+};
+
+const cancel = () => {
+  setDefault();
+
+  router.push('/main/candidate')
+};
+
+const successPaymentForm = () => {
+  paymentFormModal.value = false
+  router.push(`/main/candidate/print/${form.value?.service?.id}`)
+}
+
+const cancelPayment = () => {
+  paymentFormModal.value = false
+  router.push(`/main/candidate/view/${form.value?.id}`)
+}
+
+const save = async () => {
+  if (await validate()) {
+    try {
+      loading.value = true;
+
+      const payload = {
+        ...form.value,
+        service: {
+          ...form.value.service,
+          licenseCategories: form.value.service.licenseCategories?.join(','),
+          laboratories: form.value.service.laboratories?.map(id => ({ laboratoryServiceTypeId: id }))
+        }
+      }
+
+      const { data: response } = await CandidateService.registration(payload);
+
+      window.$message?.success($t(`messages.${route.params?.id ? 'update' : 'create'}`));
+
+      getUpdatingItem(response.data?.id, true)
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.log(error);
+
+      window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    } finally {
+      loading.value = false;
+    }
+  }
+};
+
+const getUpdatingItem = async (id, forPay = false) => {
+  try {
+    const { data: response } = await CandidateService.get(id);
+
+    setItem(response.data)
+
+    if (forPay) {
+      form.value.service.id = response?.data?.serviceUsages?.[0]?.id
+      paymentFormModal.value = true
+    }
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+};
+
+const setItem = (updateItem) => {
+  form.value.id = updateItem?.id;
+  form.value.pinfl = updateItem?.pinfl || '';
+  form.value.gender = updateItem?.gender || null;
+  form.value.address = updateItem?.address || '';
+  form.value.position = updateItem?.position || '';
+  form.value.lastName = updateItem?.lastName || '';
+  form.value.firstName = updateItem?.firstName || '';
+  form.value.workplace = updateItem?.workplace || '';
+  form.value.birthDate = updateItem?.birthDate || '';
+  form.value.parentName = updateItem?.parentName || '';
+  form.value.phoneNumber = updateItem?.phoneNumber || '';
+  form.value.photoBase64 = updateItem?.photoBase64 || null;
+  form.value.passportNumber = updateItem?.passportNumber || '';
+
+  form.value.status = updateItem?.status;
+}
+
+const getByPinfl = async (pinfl) => {
+  try {
+    const { data: response } = await CandidateService.byPinfl(pinfl);
+
+    if (response.data) setItem(response.data)
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+watch(() => form.value.pinfl, () => {
+  if (form.value.pinfl.length === 14) {
+    getByPinfl(form.value.pinfl)
+  }
+})
+
+const getServiceTypeList = async () => {
+  try {
+    const { data: response } = await ServiceTypeService.list({
+      limit: 1000,
+      page: 0,
+      search: {
+        value: ""
+      }
+    });
+
+    serviceTypeList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const getLaboratoryServiceTypeList = async () => {
+  try {
+    const { data: response } = await LaboratoryServiceTypeService.list({
+      limit: 1000,
+      page: 0,
+      search: {
+        value: ""
+      }
+    });
+
+    laboratoryServiceTypeList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const getLaboratoryTestNameList = async () => {
+  try {
+    const { data: response } = await LaboratoryTestNameService.list({
+      limit: 1000,
+      page: 0,
+      search: {
+        value: ""
+      }
+    });
+
+    laboratoryTestNameList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const getDistinctiveTraitsList = async () => {
+  try {
+    const { data: response } = await DistinctiveTraitsService.list({
+      limit: 1000,
+      page: 0,
+      search: {
+        value: ""
+      }
+    });
+
+    distinctiveTraitsList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+onMounted(() => {
+  setDefault();
+
+  if (route.params?.id) {
+    getUpdatingItem(route.params?.id);
+  }
+
+  getServiceTypeList()
+  getDistinctiveTraitsList()
+  getLaboratoryTestNameList()
+  getLaboratoryServiceTypeList()
+})
+</script>
+
+<template>
+  <NSpace vertical :size="16">
+    <NCard class="card-wrapper">
+      <template #header>
+        <div class="flex items-center justify-between">
+          <p>
+            {{ route.params?.id ? $t('candidate.update-title') : $t('candidate.create-title') }}
+          </p>
+
+        </div>
+      </template>
+
+      <div class="grid grid-cols-12 gap-2">
+        <CInput v-model:value="form.lastName" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('lastName')" :schema="v$.lastName" />
+        <CInput v-model:value="form.firstName" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('firstName')" :schema="v$.firstName" />
+        <CInput v-model:value="form.parentName" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('parentName')" :schema="v$.parentName" />
+        <CDatepicker v-model:value="form.birthDate" :schema="v$.birthDate" :label="$t('birthDate')" clearable
+          class="col-span-12 md:col-span-4" />
+        <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
+          :schema="v$.pinfl" v-maska="'##############'" />
+        <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('passportNumber')" :schema="v$.passportNumber" v-maska="'AA#######'" />
+        <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('phoneNumber')" :schema="v$.phoneNumber" v-maska="'+998 ## ### ## ##'" />
+        <CSelect v-model:value="form.gender" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('gender')"
+          :options="genderList" :schema="v$.gender" :render-label="item => $t(`${item?.name}`)" value-field="id" />
+        <CInput v-model:value="form.address" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('address')" :schema="v$.address" />
+
+        <div class="col-span-12 border"></div>
+
+        <CSelect v-model:value="form.service.serviceTypeId" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('serviceType')" :options="serviceTypeList" :schema="v$.service.serviceTypeId"
+          :render-label="item => item?.name" value-field="id" />
+
+        <CSelect v-model:value="form.service.laboratoryTestNameIds" :disabled="loading"
+          class="col-span-12 md:col-span-4" :label="$t('laboratoryTestName')" :options="laboratoryTestNameList"
+          :schema="v$.service.laboratoryTestNameIds" :render-label="item => item?.name" value-field="id" multiple />
+
+        <CSelect v-model:value="form.service.laboratories" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('laboratories')" :options="laboratoryServiceTypeList" :schema="v$.service.laboratories"
+          :render-label="item => item?.name" value-field="id" multiple />
+
+        <div class="col-span-12 md:col-span-4">
+          <label>
+            <div class="text">{{ $t('price') }}</div>
+            <NInput v-model:value="serviceAmount" disabled />
+          </label>
+        </div>
+
+        <CSelect v-if="is86" v-model:value="form.service.licenseCategories" :disabled="loading"
+          class="col-span-12 md:col-span-4" :label="$t('licenseCategories')" :options="serviceLicenseCategoryList"
+          :schema="v$.service.licenseCategories" :render-label="item => item?.id" value-field="id" multiple />
+
+        <CSelect v-if="is86" v-model:value="form.service.distinctiveTraitIds" :disabled="loading"
+          class="col-span-12 md:col-span-4" :label="$t('distinctiveTraits')" :options="distinctiveTraitsList"
+          :schema="v$.service.distinctiveTraitIds" :render-label="item => getSelectLabel(item, 'name')" value-field="id"
+          multiple />
+      </div>
+      <template #footer>
+        <div class="flex flex-row justify-end space-x-2">
+          <NButton size="medium" :loading="loading" @click="cancel">
+            {{ $t('cancel') }}
+          </NButton>
+          <NButton size="medium" type="primary" :loading="loading" @click="save">
+            {{ $t('save') }}
+          </NButton>
+        </div>
+      </template>
+    </NCard>
+
+    <payment-form :service-id="form.service?.id" :isOpen="paymentFormModal" @cancel="cancelPayment"
+      @success="successPaymentForm" />
+  </NSpace>
+</template>

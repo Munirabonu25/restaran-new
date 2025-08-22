@@ -1,0 +1,369 @@
+import { ref } from 'vue';
+import { defineStore } from 'pinia';
+import { SetupStoreId } from '@/enum';
+import { TokenService } from '@/services/token.service';
+
+export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
+
+  const menuItems = ref([
+    {
+      name: 'home',
+      path: '/home',
+      meta: {
+        title: 'home',
+        i18nKey: 'home',
+        icon: 'mdi:monitor-dashboard',
+      }
+    },
+    {
+      name: 'main_candidate',
+      path: '/main/candidate',
+      meta: {
+        title: 'candidate',
+        permission: 'view candidate',
+        i18nKey: 'candidate',
+        icon: 'solar:users-group-rounded-bold-duotone',
+      }
+    },
+    {
+      name: 'main_candidate_pending-unpaid',
+      path: '/main/candidate/pending/unpaid',
+      meta: {
+        title: 'candidatePendingUnpaid',
+        permission: 'view candidate unpaid-pending',
+        i18nKey: 'candidatePendingUnpaid',
+        icon: 'solar:users-group-rounded-bold-duotone',
+      }
+    },
+    {
+      name: 'main_candidate_pending-paid',
+      path: '/main/candidate/pending/paid',
+      meta: {
+        title: 'candidatePendingPaid',
+        permission: 'view candidate paid-pending',
+        i18nKey: 'candidatePendingPaid',
+        icon: 'solar:users-group-rounded-bold-duotone',
+      }
+    },
+    {
+      name: 'main_candidate-certificate_process',
+      path: '/main/candidate/certificate/process',
+      meta: {
+        title: 'candidateCertificateProcess',
+        permission: 'view candidate certificate-process',
+        i18nKey: 'candidateCertificateProcess',
+        icon: 'solar:users-group-rounded-bold-duotone',
+      }
+    },
+    {
+      name: 'main_candidate-certificate',
+      path: '/main/candidate/certificate',
+      meta: {
+        title: 'candidateCertificate',
+        permission: 'view candidate certificate',
+        i18nKey: 'candidateCertificate',
+        icon: 'solar:users-group-rounded-bold-duotone',
+      }
+    },
+    {
+      name: 'hrm',
+      path: '/hrm',
+      meta: {
+        title: 'hrm',
+        i18nKey: 'hrm',
+        icon: 'solar:document-add-bold-duotone'
+      },
+      children: [
+        {
+          name: 'hrm_department',
+          path: '/hrm/department',
+          meta: {
+            title: 'department',
+            i18nKey: 'department',
+            permission: 'view department',
+            icon: 'solar:buildings-2-bold-duotone',
+          }
+        },
+        {
+          name: 'hrm_employee',
+          path: '/hrm/employee',
+          meta: {
+            title: 'employee',
+            permission: 'view employee',
+            i18nKey: 'employee',
+            icon: 'solar:users-group-rounded-bold-duotone',
+          }
+        },
+      ]
+    },
+    {
+      name: 'contractor_supplier',
+      path: '/contractor/supplier',
+      meta: {
+        title: 'supplier',
+        permission: 'view supplier',
+        i18nKey: 'supplier',
+        icon: 'solar:user-bold-duotone',
+      }
+    },
+    {
+      name: 'contractor_buyer',
+      path: '/contractor/buyer',
+      meta: {
+        title: 'buyer',
+        i18nKey: 'buyer',
+        permission: 'view buyer',
+        icon: 'solar:user-bold-duotone',
+      }
+    },
+    {
+      name: 'warehouse',
+      path: '/warehouse',
+      meta: {
+        title: 'warehouse',
+        i18nKey: 'warehouse',
+        icon: 'solar:box-bold-duotone'
+      },
+      children: [
+        {
+          name: 'warehouse_report',
+          path: '/warehouse/report',
+          meta: {
+            title: 'warehouseReport',
+            i18nKey: 'warehouseReport',
+            permission: 'view warehouse',
+            icon: 'solar:box-bold-duotone',
+          }
+        },
+        {
+          name: 'warehouse_income',
+          path: '/warehouse/income',
+          meta: {
+            title: 'income',
+            i18nKey: 'income',
+            permission: 'view income',
+            icon: 'solar:inbox-in-bold-duotone',
+          }
+        },
+        {
+          name: 'warehouse_transfer',
+          path: '/warehouse/transfer',
+          meta: {
+            title: 'transfer',
+            i18nKey: 'transfer',
+            permission: 'view transfer',
+            icon: 'solar:inbox-out-bold-duotone',
+          }
+        },
+        {
+          name: 'warehouse_item-category',
+          path: '/warehouse/item-category',
+          meta: {
+            title: 'itemCategory',
+            permission: 'view item-category',
+            i18nKey: 'itemCategory',
+            icon: 'tabler:category-filled',
+          }
+        },
+        {
+          name: 'warehouse_item',
+          path: '/warehouse/item',
+          meta: {
+            title: 'item',
+            permission: 'view item',
+            i18nKey: 'item',
+            icon: 'solar:pipette-bold-duotone',
+          }
+        },
+        {
+          name: 'document-setting',
+          path: '/document-setting',
+          meta: {
+            title: 'documentSetting',
+            i18nKey: 'documentSetting',
+            permission: 'view document-setting',
+            icon: 'solar:keyboard-bold-duotone',
+          }
+        },
+      ]
+    },
+
+    {
+      name: 'manage',
+      path: '/manage',
+      meta: {
+        title: 'manage',
+        i18nKey: 'manage',
+        icon: 'solar:settings-bold-duotone',
+      },
+      children: [
+
+        {
+          name: 'manage_user',
+          path: '/manage/user',
+          meta: {
+            title: 'user',
+            i18nKey: 'user',
+            permission: 'view user',
+            icon: 'solar:user-bold-duotone',
+          }
+        },
+        {
+          name: 'manage_role',
+          path: '/manage/role',
+          meta: {
+            title: 'role',
+            permission: 'view role',
+            i18nKey: 'role',
+            icon: 'solar:key-minimalistic-square-3-bold-duotone',
+          },
+        },
+      ]
+    },
+    {
+      name: 'references',
+      path: '/references',
+      meta: {
+        title: 'references',
+        i18nKey: 'references',
+        icon: 'solar:document-add-bold-duotone'
+      },
+      children: [
+        {
+          name: 'references_translate',
+          path: '/references/translate',
+          meta: {
+            title: 'translate',
+            i18nKey: 'translate',
+            // permission: 'view language',
+            icon: 'heroicons:language',
+          }
+        },
+        {
+          name: 'references_bank',
+          path: '/references/bank',
+          meta: {
+            title: 'bank',
+            permission: 'view bank',
+            i18nKey: 'bank',
+            icon: 'solar:buildings-2-bold-duotone',
+          }
+        },
+        {
+          name: 'references_position',
+          path: '/references/position',
+          meta: {
+            title: 'position',
+            permission: 'view position',
+            i18nKey: 'position',
+            icon: 'solar:users-group-rounded-bold-duotone',
+          }
+        },
+        {
+          name: 'references_payment-type',
+          path: '/references/payment-type',
+          meta: {
+            title: 'payment-type',
+            permission: 'view payment-type',
+            i18nKey: 'payment-type',
+            icon: 'solar:wallet-money-bold-duotone',
+          }
+        },
+        {
+          name: 'references_service-type',
+          path: '/references/service-type',
+          meta: {
+            title: 'serviceType',
+            permission: 'view service-type',
+            i18nKey: 'serviceType',
+            icon: 'streamline-ultimate:laboratory-drug-file',
+          }
+        },
+        {
+          name: 'references_laboratory-service-type',
+          path: '/references/laboratory-service-type',
+          meta: {
+            title: 'laboratoryServiceType',
+            permission: 'view laboratory service-type',
+            i18nKey: 'laboratoryServiceType',
+            icon: 'streamline-ultimate:laboratory-drug-file',
+          }
+        },
+        {
+          name: 'references_laboratory-test-name',
+          path: '/references/laboratory-test-name',
+          meta: {
+            title: 'laboratoryTestName',
+            permission: 'view laboratory test-name',
+            i18nKey: 'laboratoryTestName',
+            icon: 'streamline-ultimate:laboratory-drug-file',
+          }
+        },
+        {
+          name: 'references_disease-type',
+          path: '/references/disease-type',
+          meta: {
+            title: 'diseaseType',
+            permission: 'view disease-type',
+            i18nKey: 'diseaseType',
+            icon: 'streamline-ultimate:laboratory-drug-file',
+          }
+        },
+        {
+          name: 'references_distinctive-traits',
+          path: '/references/distinctive-traits',
+          meta: {
+            title: 'distinctiveTraits',
+            permission: 'view distinctive-traits',
+            i18nKey: 'distinctiveTraits',
+            icon: 'streamline-ultimate:laboratory-drug-file',
+          }
+        }
+      ]
+    }
+  ])
+
+  const checkPermission = url => {
+    if (!import.meta.env.VITE_CHECK_PERM) {
+      return true
+    }
+
+    const permissions = TokenService.getPermissions()
+
+    if (typeof url !== 'string') {
+      return Boolean(url.find(perm => permissions.includes(perm)))
+    }
+
+    return permissions?.includes(url)
+  }
+
+  const filterMenu = menus => {
+    const permissions = TokenService.getPermissions()
+
+    if (!import.meta.env.VITE_CHECK_PERM) {
+      return menus
+    }
+
+    return menus
+      .filter(({ children, meta: { permission } }) => {
+        if (Array.isArray(children) && children.length > 0) {
+          return children.some(item => !item?.meta?.permission || (permissions ?? []).includes(item?.meta?.permission))
+        }
+
+        return !permission || (permissions ?? []).includes(permission)
+      })
+      .map(({ children = [], ...menu }) => ({
+        ...menu,
+        ...(children.length && {
+          children: filterMenu(children),
+        }),
+      }))
+      .filter(item => (Array.isArray(item.children) && item.children.length > 0) || !item.children)
+  }
+
+  return {
+    menuItems,
+    filterMenu,
+    checkPermission
+  };
+});

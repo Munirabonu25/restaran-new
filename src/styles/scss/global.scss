@@ -1,0 +1,55 @@
+@forward 'scrollbar';
+
+@media print {
+  aside,
+  header,
+  .flex-shrink-0,
+  .no-print {
+    display: none;
+  }
+
+  main {
+    padding-left: 0 !important;
+    overflow: hidden;
+
+    div {
+      overflow: hidden;
+    }
+  }
+}
+
+dx-license {
+  display: none !important;
+}
+
+.iconify {
+  color: #637381;
+}
+
+.bg-inverted {
+  .n-menu-item {
+    .iconify {
+      transition: color 0.2s ease-in-out;
+    }
+
+    &:hover {
+      .iconify {
+        color: #fff;
+      }
+    }
+  }
+}
+
+.dark {
+  .iconify {
+    color: #c4cdd5;
+  }
+}
+
+.n-menu-item-content--selected,
+.n-menu-item-content--child-active,
+.tab-active-icon {
+  .iconify {
+    color: var(--n-primary-color);
+  }
+}
