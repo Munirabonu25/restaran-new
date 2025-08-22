@@ -134,11 +134,13 @@ const cancel = () => {
 const successPaymentForm = () => {
   paymentFormModal.value = false
   router.push(`/main/candidate/print/${form.value?.service?.id}`)
+  if (!route.params?.id) setDefault()
 }
 
 const cancelPayment = () => {
   paymentFormModal.value = false
   router.push(`/main/candidate/view/${form.value?.id}`)
+  if (!route.params?.id) setDefault()
 }
 
 const save = async () => {

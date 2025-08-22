@@ -80,7 +80,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       path: '/main/candidate/illness',
       meta: {
         title: 'candidateIllness',
-        permission: 'view candidate paid-pending',
+        permission: 'view diagnosed-illness',
         i18nKey: 'candidateIllness',
         icon: 'pajamas:warning-solid',
       }
@@ -354,7 +354,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           meta: {
             title: 'serviceUsageCount',
             i18nKey: 'serviceUsageCount',
-            // permission: 'view service-usage-count',
+            permission: 'view report service-usage-count',
             icon: 'solar:document-bold-duotone',
           }
         },
