@@ -191,6 +191,15 @@ export const generatedRoutes: GeneratedRoute[] = [
             }
           },
           {
+            name: 'main_candidate_laboratory',
+            path: '/main/candidate/laboratory',
+            component: 'view.main_candidate_laboratory',
+            meta: {
+              title: 'candidateLaboratory',
+              i18nKey: 'candidateLaboratory'
+            }
+          },
+          {
             name: 'main_candidate_pending-paid',
             path: '/main/candidate/pending-paid',
             component: 'view.main_candidate_pending-paid',
@@ -429,6 +438,26 @@ export const generatedRoutes: GeneratedRoute[] = [
         meta: {
           title: 'translate',
           i18nKey: 'translate'
+        }
+      }
+    ]
+  },
+  {
+    name: 'report',
+    path: '/report',
+    component: 'layout.base',
+    meta: {
+      title: 'report',
+      i18nKey: 'report'
+    },
+    children: [
+      {
+        name: 'report_service-usage-count',
+        path: '/report/service-usage-count',
+        component: 'view.report_service-usage-count',
+        meta: {
+          title: 'report_service-usage-count',
+          i18nKey: 'report_service-usage-count'
         }
       }
     ]

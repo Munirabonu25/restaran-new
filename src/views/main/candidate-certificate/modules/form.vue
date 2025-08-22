@@ -26,8 +26,9 @@ const loading = ref(false);
 const usageData = ref()
 
 const initialValue = {
-  file: null,
+  files: [],
   summary: '',
+  comment: '',
   certificateExpireDate: '',
 
   commissionMember: {
@@ -40,7 +41,10 @@ const initialValue = {
 const form = ref(jsonClone(initialValue));
 
 const rules = {
-  file: {
+  files: {
+    required: requiredIf(() => is86.value)
+  },
+  comment: {
     required: requiredIf(() => is86.value)
   },
   summary: {
@@ -88,16 +92,34 @@ const save = async () => {
     try {
       loading.value = true;
 
-      const payload = {
-        ...form.value,
-        id: serviceId.value
+      if (is83.value) {
+        const payload = {
+          ...form.value,
+          id: serviceId.value
+        }
+
+        const { data: response } = await CandidateService.certificateIssued(payload);
+
+        window.$message?.success(response?.message || $t(`messages.create`));
+
+        success();
+      } else if (is86.value) {
+        const formData = new FormData()
+
+        formData.append('comment', form.value.comment)
+
+        if (form.value.files?.length) {
+          form.value.files.forEach(file => {
+            formData.append('files', file);
+          });
+        }
+
+        const { data: response } = await CandidateService.uploadAndIssued(serviceId.value, formData);
+
+        window.$message?.success(response?.message || $t(`messages.create`));
+
+        success();
       }
-
-      const { data: response } = await CandidateService.certificateIssued(payload);
-
-      window.$message?.success(response?.message || $t(`messages.create`));
-
-      success();
     } catch (error) {
       // eslint-disable-next-line no-console
       console.log(error);
@@ -110,7 +132,7 @@ const save = async () => {
 };
 
 const handleChange = (data) => {
-  form.value.file = data?.fileList?.[0]?.file || null
+  form.value.files = data?.fileList?.length ? data?.fileList?.map(item => item?.file) : null
 }
 
 const getUsageService = async () => {
@@ -161,8 +183,8 @@ watch(
     <div class="grid grid-cols-12 gap-2">
       <template v-if="is86">
         <div class="col-span-12">
-          <n-upload directory-dnd :max="1" @change="handleChange">
-            <n-upload-dragger :class="{ 'border-red': v$.file?.$error }" :status="'error'">
+          <n-upload directory-dnd @change="handleChange" multiple>
+            <n-upload-dragger :class="{ 'border-red': v$.files?.$error }" :status="'error'">
               <div style="margin-bottom: 12px">
                 <n-icon size="48" :depth="3">
                   <SvgIcon icon="solar:cloud-upload-bold-duotone" />
@@ -173,10 +195,12 @@ watch(
               </n-text>
             </n-upload-dragger>
           </n-upload>
-          <p v-if="v$.file?.$error" class="mt-[2px] text-sm text-error">
+          <p v-if="v$.files?.$error" class="mt-[2px] text-sm text-error">
             {{ $t('error.empty') }}
           </p>
         </div>
+        <CInput v-model:value="form.comment" :disabled="loading" class="col-span-12" :label="$t('comment')"
+          :schema="v$.comment" type="text-area" />
       </template>
       <template v-if="is83">
         <CDatepicker v-model:value="form.certificateExpireDate" :schema="v$.certificateExpireDate"

@@ -35,6 +35,7 @@ declare module "@elegant-router/types" {
     "main": "/main";
     "main_candidate": "/main/candidate";
     "main_candidate_create": "/main/candidate/create";
+    "main_candidate_laboratory": "/main/candidate/laboratory";
     "main_candidate_pending-paid": "/main/candidate/pending-paid";
     "main_candidate_pending-unpaid": "/main/candidate/pending-unpaid";
     "main_candidate_print": "/main/candidate/print/:id";
@@ -58,6 +59,8 @@ declare module "@elegant-router/types" {
     "references_position": "/references/position";
     "references_service-type": "/references/service-type";
     "references_translate": "/references/translate";
+    "report": "/report";
+    "report_service-usage-count": "/report/service-usage-count";
     "sign": "/sign";
     "warehouse": "/warehouse";
     "warehouse_income": "/warehouse/income";
@@ -115,6 +118,7 @@ declare module "@elegant-router/types" {
     | "main"
     | "manage"
     | "references"
+    | "report"
     | "sign"
     | "warehouse"
     | "check"
@@ -153,6 +157,7 @@ declare module "@elegant-router/types" {
     | "main_candidate-certificate_view"
     | "main_candidate_create"
     | "main_candidate"
+    | "main_candidate_laboratory"
     | "main_candidate_pending-paid"
     | "main_candidate_pending-unpaid"
     | "main_candidate_print"
@@ -172,6 +177,8 @@ declare module "@elegant-router/types" {
     | "references_position"
     | "references_service-type"
     | "references_translate"
+    | "report"
+    | "report_service-usage-count"
     | "sign"
     | "warehouse_income_create"
     | "warehouse_income"

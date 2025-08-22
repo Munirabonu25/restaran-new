@@ -36,6 +36,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       }
     },
     {
+      name: 'main_candidate_laboratory',
+      path: '/main/candidate/laboratory',
+      meta: {
+        title: 'candidateLaboratory',
+        // permission: 'view laboratory',
+        i18nKey: 'candidateLaboratory',
+        icon: 'solar:users-group-rounded-bold-duotone',
+      }
+    },
+    {
       name: 'main_candidate_pending-paid',
       path: '/main/candidate/pending/paid',
       meta: {
@@ -187,7 +197,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         },
       ]
     },
-
     {
       name: 'manage',
       path: '/manage',
@@ -197,7 +206,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         icon: 'solar:settings-bold-duotone',
       },
       children: [
-
         {
           name: 'manage_user',
           path: '/manage/user',
@@ -320,7 +328,28 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         }
       ]
-    }
+    },
+    {
+      name: 'report',
+      path: '/report',
+      meta: {
+        title: 'report',
+        i18nKey: 'report',
+        icon: 'solar:document-text-bold-duotone',
+      },
+      children: [
+        {
+          name: 'report_service-usage-count',
+          path: '/report/service-usage-count',
+          meta: {
+            title: 'serviceUsageCount',
+            i18nKey: 'serviceUsageCount',
+            // permission: 'view service-usage-count',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+      ]
+    },
   ])
 
   const checkPermission = url => {

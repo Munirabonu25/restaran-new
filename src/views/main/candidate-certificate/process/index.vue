@@ -54,6 +54,7 @@ const {
   },
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
+    { key: 'createdDate', title: $t('createdDate'), minWidth: 100 },
     {
       key: 'fullName', title: $t('fullName'), minWidth: 100,
       render(row) {
