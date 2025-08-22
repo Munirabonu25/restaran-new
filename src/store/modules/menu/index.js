@@ -46,16 +46,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       }
     },
     {
-      name: 'main_candidate_illness',
-      path: '/main/candidate/illness',
-      meta: {
-        title: 'candidateIllness',
-        permission: 'view candidate paid-pending',
-        i18nKey: 'candidateIllness',
-        icon: 'pajamas:warning-solid',
-      }
-    },
-    {
       name: 'main_candidate_pending-paid',
       path: '/main/candidate/pending/paid',
       meta: {
@@ -83,6 +73,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         permission: 'view candidate certificate',
         i18nKey: 'candidateCertificate',
         icon: 'garden:check-badge-fill-12',
+      }
+    },
+    {
+      name: 'main_candidate_illness',
+      path: '/main/candidate/illness',
+      meta: {
+        title: 'candidateIllness',
+        permission: 'view candidate paid-pending',
+        i18nKey: 'candidateIllness',
+        icon: 'pajamas:warning-solid',
       }
     },
     {

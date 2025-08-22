@@ -12,10 +12,9 @@ let baseUrl = import.meta.env.VITE_SERVICE_BASE_URL;
 const usageData = ref(null)
 
 const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
-const is83 = computed(() => usageData.value?.serviceTypeCode === '83')
 
 const cancel = () => {
-  router.back()
+  router.push(`/main/candidate`)
 }
 
 const printPage = () => {

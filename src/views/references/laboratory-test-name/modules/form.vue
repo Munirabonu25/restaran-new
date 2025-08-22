@@ -26,6 +26,7 @@ const itemList = ref([])
 
 const initialValue = {
   name: '',
+  orderNumber: '',
   applicableGender: '',
   forLaboratory: false,
 
@@ -38,6 +39,7 @@ const form = ref(jsonClone(initialValue));
 
 const rules = {
   name: { required },
+  orderNumber: { required },
   forLaboratory: { required },
   applicableGender: { required },
 
@@ -113,6 +115,7 @@ const getUpdatingItem = async id => {
 
     form.value.id = updateItem?.id;
     form.value.name = updateItem?.name || '';
+    form.value.orderNumber = updateItem?.orderNumber || '';
     form.value.forLaboratory = updateItem?.forLaboratory || false;
     form.value.applicableGender = updateItem?.applicableGender || '';
 
@@ -182,6 +185,8 @@ watch(
           {{ $t('error.empty') }}
         </p>
       </div>
+      <CInputNumber v-model:value="form.orderNumber" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('orderNumber')"
+        :schema="v$.orderNumber" />
 
       <!-- Laboratory checkbox -->
       <div class="col-span-12 md:col-span-6 flex items-center">

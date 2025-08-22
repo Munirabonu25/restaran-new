@@ -49,6 +49,7 @@ const {
     { key: 'name', title: $t('name'), minWidth: 100 },
     { key: 'applicableGender', title: $t('applicableGender'), minWidth: 100 },
     { key: 'forLaboratory', title: $t('forLaboratory'), minWidth: 100 },
+    { key: 'orderNumber', title: $t('orderNumber'), minWidth: 100 },
 
     {
       key: 'operate',

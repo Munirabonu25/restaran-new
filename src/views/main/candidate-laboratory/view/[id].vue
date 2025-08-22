@@ -34,6 +34,7 @@ const successUploadForm = () => {
   diagnosedIllnessFormModal.value = false
   uploadFormModal.value = false
   getUsageService()
+  cancel()
 }
 
 onMounted(() => {
