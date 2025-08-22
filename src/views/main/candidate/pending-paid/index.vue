@@ -7,6 +7,8 @@ import UploadForm from '../modules/upload-form.vue';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
+import StatusTag from '@/components/custom/status-tag.vue';
+import { NTag } from 'naive-ui';
 
 const router = useRouter()
 
@@ -78,6 +80,23 @@ const {
       key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
       render(row) {
         return row?.laboratories?.map(item => item?.laboratoryServiceTypeName)?.join(', ')
+      }
+    },
+    {
+      key: 'status',
+      title: $t('status'),
+      align: 'center',
+      render(row) {
+        return h(
+          NTag,
+          {
+            bordered: false,
+            type: row?.laboratoryStatus === 'IN_LABORATORY' ? 'warning' : item?.laboratoryStatus === 'COMPLETED' ? 'info' : 'success'
+          },
+          {
+            default: () => $t(row?.laboratoryStatus || row?.medicalExaminationStatus)
+          }
+        )
       }
     },
     {

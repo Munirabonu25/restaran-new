@@ -32,7 +32,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         title: 'candidatePendingUnpaid',
         permission: 'view candidate unpaid-pending',
         i18nKey: 'candidatePendingUnpaid',
-        icon: 'solar:users-group-rounded-bold-duotone',
+        icon: 'fa6-solid:not-equal',
       }
     },
     {
@@ -40,9 +40,9 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       path: '/main/candidate-laboratory',
       meta: {
         title: 'candidateLaboratory',
-        // permission: 'view laboratory',
+        permission: 'view laboratory',
         i18nKey: 'candidateLaboratory',
-        icon: 'solar:users-group-rounded-bold-duotone',
+        icon: 'fontisto:laboratory',
       }
     },
     {
@@ -50,9 +50,9 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       path: '/main/candidate/illness',
       meta: {
         title: 'candidateIllness',
-        // permission: 'view candidate illness',
+        permission: 'view candidate paid-pending',
         i18nKey: 'candidateIllness',
-        icon: 'solar:users-group-rounded-bold-duotone',
+        icon: 'pajamas:warning-solid',
       }
     },
     {
@@ -62,7 +62,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         title: 'candidatePendingPaid',
         permission: 'view candidate paid-pending',
         i18nKey: 'candidatePendingPaid',
-        icon: 'solar:users-group-rounded-bold-duotone',
+        icon: 'solar:document-medicine-bold-duotone',
       }
     },
     {
@@ -72,7 +72,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         title: 'candidateCertificateProcess',
         permission: 'view candidate certificate-process',
         i18nKey: 'candidateCertificateProcess',
-        icon: 'solar:users-group-rounded-bold-duotone',
+        icon: 'icon-park-twotone:time',
       }
     },
     {
@@ -82,7 +82,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         title: 'candidateCertificate',
         permission: 'view candidate certificate',
         i18nKey: 'candidateCertificate',
-        icon: 'solar:users-group-rounded-bold-duotone',
+        icon: 'garden:check-badge-fill-12',
       }
     },
     {
