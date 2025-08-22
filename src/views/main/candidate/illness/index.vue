@@ -57,13 +57,7 @@ const {
   },
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
-    { key: 'paymentDate', title: $t('paymentDate'), minWidth: 100 },
-    {
-      key: 'laboratoryTime', title: $t('laboratoryTime'), minWidth: 100,
-      render(row) {
-        return `${row?.laboratoryReceivedDate || ''} / ${row?.laboratoryCompletedDate || ''}`
-      }
-    },
+    { key: 'diagnosedIllnessDate', title: $t('diagnosedIllnessDate'), minWidth: 100 },
     {
       key: 'fullName', title: $t('fullName'), minWidth: 100,
       render(row) {
