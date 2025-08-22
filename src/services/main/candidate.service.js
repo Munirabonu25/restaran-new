@@ -22,8 +22,14 @@ const CandidateService = {
   recordPayment: data => {
     return api.post(`/api/candidate/record-payment`, data)
   },
-  uploadCertificate: (serviceId, data) => {
-    return api.post(`/api/candidate/upload-certificate/${serviceId}`, data)
+  medicalDocumentUpload: (serviceId, data) => {
+    return api.post(`/api/candidate/medical-document-upload/${serviceId}`, data)
+  },
+  uploadLaboratoryAnswer: (serviceId, data) => {
+    return api.post(`/api/candidate/upload-laboratory-answer/${serviceId}`, data)
+  },
+  diagnosedIllness: (serviceId, data) => {
+    return api.post(`/api/candidate/diagnosed-illness/${serviceId}`, data)
   },
   uploadAndIssued: (serviceId, data) => {
     return api.post(`/api/candidate/upload-and-issued/${serviceId}`, data)

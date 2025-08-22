@@ -44,7 +44,7 @@ onMounted(() => {
     <NCard class="card-wrapper no-print">
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">
-          {{ $t('cancel') }}
+          {{ $t('back') }}
         </NButton>
         <NButton v-if="!usageData?.certificateUrl" size="medium" type="info" :loading="loading" @click="printPage">
           {{ $t('print') }}
@@ -154,7 +154,7 @@ onMounted(() => {
     <NCard class="card-wrapper no-print">
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">
-          {{ $t('cancel') }}
+          {{ $t('back') }}
         </NButton>
         <NButton v-if="!usageData?.certificateUrl" size="medium" type="info" :loading="loading" @click="printPage">
           {{ $t('print') }}

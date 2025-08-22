@@ -238,7 +238,7 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">
-          {{ $t('cancel') }}
+          {{ $t('back') }}
         </NButton>
         <NButton size="medium" type="primary" :loading="loading" @click="save">
           {{ $t('save') }}

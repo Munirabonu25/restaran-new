@@ -36,12 +36,22 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       }
     },
     {
-      name: 'main_candidate_laboratory',
-      path: '/main/candidate/laboratory',
+      name: 'main_candidate-laboratory',
+      path: '/main/candidate-laboratory',
       meta: {
         title: 'candidateLaboratory',
         // permission: 'view laboratory',
         i18nKey: 'candidateLaboratory',
+        icon: 'solar:users-group-rounded-bold-duotone',
+      }
+    },
+    {
+      name: 'main_candidate_illness',
+      path: '/main/candidate/illness',
+      meta: {
+        title: 'candidateIllness',
+        // permission: 'view candidate illness',
+        i18nKey: 'candidateIllness',
         icon: 'solar:users-group-rounded-bold-duotone',
       }
     },

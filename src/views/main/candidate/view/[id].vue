@@ -22,7 +22,11 @@ const createOrUpdate = () => {
 };
 
 const print = (item) => {
-  router.push(`/main/candidate/print/${item?.id}`)
+  if (item?.laboratoryStatus === 'COMPLETED') {
+    router.push(`/main/candidate-laboratory/view/${item?.id}`)
+  } else {
+    router.push(`/main/candidate/print/${item?.id}`)
+  }
 }
 
 const getData = async () => {
@@ -181,7 +185,8 @@ onMounted(() => {
                   icon="solar:card-bold-duotone" icon-class="!text-success"
                   @click="activeItem = item, paymentFormModal = true" />
 
-                <ButtonIcon v-if="item?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('upload certificate')"
+                <ButtonIcon
+                  v-if="(item?.medicalExaminationStatus === 'UNDER_EXAMINATION' && !item?.laboratoryStatus) && $can('upload certificate')"
                   size="small" icon="solar:cloud-upload-bold-duotone" icon-class="!text-primary"
                   @click="activeItem = item, uploadFormModal = true" />
 

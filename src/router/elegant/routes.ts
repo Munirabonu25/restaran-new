@@ -191,12 +191,12 @@ export const generatedRoutes: GeneratedRoute[] = [
             }
           },
           {
-            name: 'main_candidate_laboratory',
-            path: '/main/candidate/laboratory',
-            component: 'view.main_candidate_laboratory',
+            name: 'main_candidate_illness',
+            path: '/main/candidate/illness',
+            component: 'view.main_candidate_illness',
             meta: {
-              title: 'candidateLaboratory',
-              i18nKey: 'candidateLaboratory'
+              title: 'candidateIllness',
+              i18nKey: 'candidateIllness'
             }
           },
           {
@@ -261,6 +261,15 @@ export const generatedRoutes: GeneratedRoute[] = [
               title: 'candidateCertificateView',
               i18nKey: 'candidateCertificateView'
             }
+          },
+          {
+            name: 'main_candidate-laboratory_view',
+            path: '/main/candidate-laboratory/view/:id',
+            component: 'view.main_candidate-laboratory_view',
+            meta: {
+              title: 'candidateLaboratoryView',
+              i18nKey: 'candidateLaboratoryView'
+            }
           }
         ]
       },
@@ -289,6 +298,26 @@ export const generatedRoutes: GeneratedRoute[] = [
             meta: {
               title: 'candidateCertificateView',
               i18nKey: 'candidateCertificateView'
+            }
+          }
+        ]
+      },
+      {
+        name: 'main_candidate-laboratory',
+        path: '/main/candidate-laboratory',
+        component: 'view.main_candidate-laboratory',
+        meta: {
+          title: 'candidateLaboratory',
+          i18nKey: 'candidateLaboratory'
+        },
+        children: [
+          {
+            name: 'main_candidate-laboratory_view',
+            path: '/main/candidate-laboratory/view/:id',
+            component: 'view.main_candidate-laboratory_view',
+            meta: {
+              title: 'candidateLaboratoryView',
+              i18nKey: 'candidateLaboratoryView'
             }
           }
         ]

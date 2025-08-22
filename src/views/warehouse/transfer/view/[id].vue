@@ -122,7 +122,7 @@ onMounted(() => {
     <NCard class="card-wrapper no-print">
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">
-          {{ $t('cancel') }}
+          {{ $t('back') }}
         </NButton>
         <NButton v-if="data?.documentStatus === 'PENDING' && $can('return pending-document')" size="medium"
           type="warning" :loading="loading" @click="confirmAction('returnPendingDocument')">

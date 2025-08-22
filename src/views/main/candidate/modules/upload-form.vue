@@ -71,7 +71,7 @@ const save = async () => {
       formData.append('file', form.value.file);
       formData.append('comment', form.value.comment);
 
-      const { data: response } = await CandidateService.uploadCertificate(serviceId.value, formData);
+      const { data: response } = await CandidateService.medicalDocumentUpload(serviceId.value, formData);
 
       window.$message?.success(response?.message || $t(`messages.create`));
 
@@ -142,7 +142,7 @@ watch(
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">
-          {{ $t('cancel') }}
+          {{ $t('back') }}
         </NButton>
         <NButton size="medium" type="primary" :loading="loading" @click="save">
           {{ $t('save') }}

@@ -35,7 +35,7 @@ declare module "@elegant-router/types" {
     "main": "/main";
     "main_candidate": "/main/candidate";
     "main_candidate_create": "/main/candidate/create";
-    "main_candidate_laboratory": "/main/candidate/laboratory";
+    "main_candidate_illness": "/main/candidate/illness";
     "main_candidate_pending-paid": "/main/candidate/pending-paid";
     "main_candidate_pending-unpaid": "/main/candidate/pending-unpaid";
     "main_candidate_print": "/main/candidate/print/:id";
@@ -44,6 +44,8 @@ declare module "@elegant-router/types" {
     "main_candidate-certificate": "/main/candidate-certificate";
     "main_candidate-certificate_process": "/main/candidate-certificate/process";
     "main_candidate-certificate_view": "/main/candidate-certificate/view/:id";
+    "main_candidate-laboratory": "/main/candidate-laboratory";
+    "main_candidate-laboratory_view": "/main/candidate-laboratory/view/:id";
     "manage": "/manage";
     "manage_role": "/manage/role";
     "manage_role_create": "/manage/role/create";
@@ -155,9 +157,11 @@ declare module "@elegant-router/types" {
     | "main_candidate-certificate"
     | "main_candidate-certificate_process"
     | "main_candidate-certificate_view"
+    | "main_candidate-laboratory"
+    | "main_candidate-laboratory_view"
     | "main_candidate_create"
+    | "main_candidate_illness"
     | "main_candidate"
-    | "main_candidate_laboratory"
     | "main_candidate_pending-paid"
     | "main_candidate_pending-unpaid"
     | "main_candidate_print"

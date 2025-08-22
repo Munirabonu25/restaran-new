@@ -257,7 +257,7 @@ watch(
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">
-          {{ $t('cancel') }}
+          {{ $t('back') }}
         </NButton>
         <NButton size="medium" type="primary" :loading="loading" :disabled="paymentAmount !== 0" @click="save">
           {{ $t('save') }}

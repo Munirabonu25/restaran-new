@@ -3,7 +3,6 @@ import { h, onMounted, ref, watch } from 'vue';
 import { CandidateService } from '@/services/main/candidate.service';
 import { useTable, useTableOperate } from '@/hooks/common/table';
 import { DepartmentService } from '@/services/main/department.service';
-import PaymentForm from '../modules/payment-form.vue';
 import UploadForm from '../modules/upload-form.vue';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
@@ -11,7 +10,6 @@ import { useRouter } from 'vue-router';
 
 const router = useRouter()
 
-const paymentFormModal = ref(false)
 const uploadFormModal = ref(false)
 const departmentList = ref([])
 const activeItem = ref(null)
@@ -37,6 +35,7 @@ const {
       search: {
         ...search.value,
         paymentStatus: null,
+        laboratoryServicesAvailable: null,
         medicalExaminationStatus: 'UNDER_EXAMINATION',
       }
     }
@@ -58,7 +57,13 @@ const {
   },
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
-    { key: 'createdDate', title: $t('createdDate'), minWidth: 100 },
+    { key: 'paymentDate', title: $t('paymentDate'), minWidth: 100 },
+    {
+      key: 'laboratoryTime', title: $t('laboratoryTime'), minWidth: 100,
+      render(row) {
+        return `${row?.laboratoryReceivedDate || ''} / ${row?.laboratoryCompletedDate || ''}`
+      }
+    },
     {
       key: 'fullName', title: $t('fullName'), minWidth: 100,
       render(row) {
@@ -80,15 +85,15 @@ const {
       title: $t('action'),
       align: 'center',
       render(row) {
-        const viewBtn = row?.paymentStatus === 'PAID' && h(ButtonIcon, {
+        const viewBtn = row?.laboratoryStatus === 'COMPLETED' && h(ButtonIcon, {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
           vIf: false,
-          onClick: () => print(row)
+          onClick: () => viewItem(row)
         });
 
-        const uploadBtn = row?.medicalExaminationStatus === 'UNDER_EXAMINATION' && h(ButtonIcon, {
+        const uploadBtn = (row?.medicalExaminationStatus === 'UNDER_EXAMINATION' && !row?.laboratoryStatus) && h(ButtonIcon, {
           size: 'small',
           icon: 'solar:cloud-upload-bold-duotone',
           iconClass: '!text-primary',
@@ -109,26 +114,13 @@ watch(search.value, () => {
   getData()
 })
 
-const createOrUpdate = (item = null) => {
-  if (item) {
-    router.push(`/main/candidate/update/${item?.id}`)
-  } else {
-    router.push(`/main/candidate/create`)
-  }
-};
-
-const successPaymentForm = () => {
-  paymentFormModal.value = false
-  print(activeItem.value)
-}
-
 const successUploadForm = () => {
   uploadFormModal.value = false
   getData()
 }
 
-const print = (item) => {
-  router.push(`/main/candidate/print/${item?.id}`)
+const viewItem = (item) => {
+  router.push(`/main/candidate-laboratory/view/${item?.id}`)
 }
 
 const getDepartmentList = async () => {
@@ -176,8 +168,8 @@ onMounted(() => {
         <div class="flex items-center justify-between">
           <p>{{ $t('candidatePendingPaid') }}</p>
 
-          <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @add="createOrUpdate()"
-            @refresh="getData" :add-button="false" />
+          <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
+            :add-button="false" />
         </div>
       </template>
 
@@ -194,9 +186,6 @@ onMounted(() => {
       </div>
     </NCard>
     <!-- </div> -->
-
-    <payment-form :service-id="activeItem?.id" :isOpen="paymentFormModal" @cancel="paymentFormModal = false"
-      @success="successPaymentForm" />
 
     <upload-form :service-id="activeItem?.id" :isOpen="uploadFormModal" @cancel="uploadFormModal = false"
       @success="successUploadForm" />
