@@ -16,20 +16,30 @@ const getMessages = async () => {
   try {
     const { data: response } = await LangService.getMessages();
 
-    const obj = {} as any;
-
-    response.data.forEach((item: { name: string; code: string }) => {
-      obj[item.code] = item.name;
-    });
-
-    i18n.global.setLocaleMessage(locale.value, obj);
-
-    useStorage('messages', {
+    const messages: Record<string, Record<string, string>> = {
       uz: {},
       ru: {},
       lt: {},
       en: {}
-    }).value[currentLocale] = obj;
+    };
+
+    response.data.forEach((item: { name: string; code: string; localeName: any }) => {
+      messages.uz[item.code] = item.localeName.uz;
+      messages.ru[item.code] = item.localeName.ru;
+      messages.lt[item.code] = item.localeName.lt;
+      messages.en[item.code] = item.localeName.en;
+    });
+
+    Object.keys(messages).forEach((lang) => {
+      i18n.global.setLocaleMessage(lang, messages[lang]);
+    });
+
+    useStorage('messages', {
+      uz: messages.uz,
+      ru: messages.ru,
+      lt: messages.lt,
+      en: messages.en
+    });
   } finally {
   }
 };

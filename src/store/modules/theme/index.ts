@@ -1,6 +1,6 @@
 import { computed, effectScope, onScopeDispose, ref, toRefs, watch } from 'vue';
 import type { Ref } from 'vue';
-import { useEventListener, usePreferredColorScheme } from '@vueuse/core';
+import { useEventListener, usePreferredColorScheme, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { getPaletteColorByNumber } from '@sa/color';
 import { localStg } from '@/utils/storage';
@@ -20,7 +20,7 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
   const osTheme = usePreferredColorScheme();
 
   /** Theme settings */
-  const settings: Ref<App.Theme.ThemeSetting> = ref(initThemeSettings());
+  const settings: Ref<App.Theme.ThemeSetting> = ref(useStorage('settings', initThemeSettings()));
 
   /** Dark mode */
   const darkMode = computed(() => {
@@ -29,6 +29,12 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
     }
     return settings.value.themeScheme === 'dark';
   });
+
+
+  watch(settings.value, () => {
+    localStorage.setItem('settings', JSON.stringify(settings.value))
+  })
+
 
   /** grayscale mode */
   const grayscaleMode = computed(() => settings.value.grayscale);
@@ -62,6 +68,10 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
     const themeStore = useThemeStore();
 
     themeStore.$reset();
+
+    settings.value = initThemeSettings()
+
+    window.location.reload()
   }
 
   /**

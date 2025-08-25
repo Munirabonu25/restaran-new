@@ -485,8 +485,8 @@ export const generatedRoutes: GeneratedRoute[] = [
         path: '/report/service-usage-count',
         component: 'view.report_service-usage-count',
         meta: {
-          title: 'report_service-usage-count',
-          i18nKey: 'report_service-usage-count'
+          title: 'serviceUsageCount',
+          i18nKey: 'serviceUsageCount'
         }
       }
     ]
