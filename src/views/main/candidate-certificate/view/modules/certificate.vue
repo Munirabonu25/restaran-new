@@ -90,7 +90,7 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
         </div>
 
         <div style="grid-column: span 4; display: flex; flex-direction: row; align-items: center;">
-          Сана
+          Тиббий кўрикдан ўтган сана
         </div>
         <div style="grid-column: span 8;">
           <div class="print-bg">
