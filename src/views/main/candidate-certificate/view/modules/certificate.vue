@@ -43,35 +43,63 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
         ${usageData?.candidate?.parentName || ''}` }}
       </div>
 
-      <!-- Info Grid -->
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:16px; font-size:16px;">
-        <div style="display:flex; flex-direction:column;">
-          <span>Паспорт / ID карта серия ва раками</span>
-          <span style="font-weight:500;">{{ usageData?.candidate?.passportNumber }}</span>
+      <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; margin-top: 16px;">
+        <div style="grid-column: span 4; display: flex; flex-direction: row; align-items: center;">
+          ЖШШИР
         </div>
-        <div style="display:flex; flex-direction:column;">
-          <span>ЖШШИР</span>
-          <span style="font-weight:500;">{{ usageData?.candidate?.pinfl }}</span>
+        <div style="grid-column: span 8;">
+          <div class="print-bg">
+            {{ usageData?.candidate?.pinfl }}
+          </div>
         </div>
-        <div style="display:flex; flex-direction:column;">
-          <span>Туғилган сана</span>
-          <span style="font-weight:500;">{{ usageData?.candidate?.birthDate }}</span>
+
+        <div style="grid-column: span 4; display: flex; flex-direction: row; align-items: center;">
+          Паспорт / ID карта серия ва раками
         </div>
-        <div style="display:flex; flex-direction:column;">
-          <span>Яшаш манзили</span>
-          <span style="font-weight:500;">{{ usageData?.candidate?.address }}</span>
+        <div style="grid-column: span 8;">
+          <div class="print-bg">
+            {{ usageData?.candidate?.passportNumber }}
+          </div>
         </div>
-        <div style="display:flex; flex-direction:column;">
-          <span>Иш/ўқиш жойи</span>
-          <span style="font-weight:500;">{{ usageData?.candidate?.workplace }}</span>
+
+        <div style="grid-column: span 4; display: flex; flex-direction: row; align-items: center;">
+          Туғилган сана
         </div>
-        <div style="display:flex; flex-direction:column;">
-          <span>Сана</span>
-          <span style="font-weight:500;">{{ usageData?.createdDate }}</span>
+        <div style="grid-column: span 8;">
+          <div class="print-bg">
+            {{ usageData?.candidate?.birthDate }}
+          </div>
+        </div>
+
+        <div style="grid-column: span 4; display: flex; flex-direction: row; align-items: center;">
+          Яшаш манзили
+        </div>
+        <div style="grid-column: span 8;">
+          <div class="print-bg">
+            {{ usageData?.candidate?.address }}
+          </div>
+        </div>
+
+        <div style="grid-column: span 4; display: flex; flex-direction: row; align-items: center;">
+          Иш/ўқиш жойи
+        </div>
+        <div style="grid-column: span 8;">
+          <div class="print-bg">
+            {{ usageData?.candidate?.workplace }}
+          </div>
+        </div>
+
+        <div style="grid-column: span 4; display: flex; flex-direction: row; align-items: center;">
+          Сана
+        </div>
+        <div style="grid-column: span 8;">
+          <div class="print-bg">
+            {{ usageData?.createdDate }}
+          </div>
         </div>
       </div>
 
-      <div style="border-top:1px solid #ccc; margin:24px 0;"></div>
+      <div style="border-top:1px solid #ccc; margin:16px 0;"></div>
 
       <!-- Summary -->
       <div style="text-align:center; font-size:18px; font-weight:normal; margin-left:auto; margin-right:auto;">
@@ -81,11 +109,11 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
         style="text-align:center; font-size:18px; font-weight:bold; margin-top:16px; margin-left:auto; margin-right:auto;">
         ХУЛОСА
       </div>
-      <div style="text-align:left; font-size:18px; font-weight:normal; margin-top:24px;">
+      <div style="text-align:left; font-size:18px; font-weight:normal; margin-top:16px;">
         {{ usageData?.summary }}
       </div>
 
-      <div style="border-top:1px solid #ccc; margin:24px 0;"></div>
+      <div style="border-top:1px solid #ccc; margin:16px 0;"></div>
 
       <!-- Expire Date -->
       <div
@@ -129,3 +157,21 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
     </div>
   </div>
 </template>
+
+<style lang="scss">
+.print-bg {
+  background-color: #F4F6F8 !important;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+@media print {
+  .print-bg {
+    -webkit-print-color-adjust: exact !important;
+    /* Chrome / Safari */
+    color-adjust: exact !important;
+    /* Firefox */
+    print-color-adjust: exact !important;
+  }
+}
+</style>

@@ -251,7 +251,7 @@ onMounted(() => {
           :label="$t('position')" :options="positionList" :schema="v$.position.id"
           :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
         <CSelect v-model:value="form.gender" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('gender')"
-          :options="genderList" :schema="v$.gender" :render-label="item => item?.name" value-field="id" />
+          :options="genderList" :schema="v$.gender" :render-label="item => $t(`${item?.name}`)" value-field="id" />
         <CInput v-model:value="form.address" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('address')" :schema="v$.address" />
         <div class="col-span-12 md:col-span-6 flex items-center">
