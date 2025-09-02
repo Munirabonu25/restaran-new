@@ -74,7 +74,10 @@ const optionsComp = computed(() => {
       schema?.$error ? 'error' : '',
       light ? 'light' : '',
     ]">
-      <div v-if="label" class="text">{{ label }}</div>
+      <div v-if="label" class="text">
+        {{ label }}
+        <span v-if="schema?.required" class="text-error">*</span>
+      </div>
       <NSelect :id="id" value-field="id" label-field="name" v-bind="props" v-model:value="compVal" filterable clearable
         remote show-on-focus :status="schema?.$error ? 'error' : ''" :render-option="renderOption"
         :options="optionsComp" @search="(s: string) => $emit('search', s)" />

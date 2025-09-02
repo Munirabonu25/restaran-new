@@ -37,6 +37,9 @@ const compVal = computed({
 
 const id = Math.random().toString(36).substring(7);
 
+console.log(props.schema);
+
+
 </script>
 
 <template>
@@ -44,7 +47,10 @@ const id = Math.random().toString(36).substring(7);
     <label :for="id" :class="[
       schema?.$error ? 'error' : '',
     ]">
-      <div v-if="label" class="text">{{ label }}</div>
+      <div v-if="label" class="text">
+        {{ label }}
+        <span v-if="schema?.required" class="text-error">*</span>
+      </div>
       <NInput :id="id" v-bind="props" :placeholder="props.placeholder || ' '" v-model:value="compVal"
         :status="schema?.$error ? 'error' : ''" clearable>
         <template #prefix>

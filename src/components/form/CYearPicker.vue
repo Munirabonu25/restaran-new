@@ -52,7 +52,10 @@ const dateDisabled = (ts: number) => {
     <label :for="id" :class="[
       schema?.$error ? 'error' : '',
     ]">
-      <div v-if="label" class="text">{{ label }}</div>
+      <div v-if="label" class="text">
+        {{ label }}
+        <span v-if="schema?.required" class="text-error">*</span>
+      </div>
       <NDatePicker v-model:formatted-value="compVal" v-maska="'####'" type="year" :actions="null" format="yyyy"
         value-format="yyyy" :status="schema?.$error ? 'error' : 'success'" :first-day-of-week="0" clearable
         :is-date-disabled="dateDisabled" />

@@ -44,7 +44,10 @@ const id = Math.random().toString(36).substring(7);
     <label :for="id" :class="[
       schema?.$error ? 'error' : '',
     ]">
-      <div v-if="label" class="text">{{ label }}</div>
+      <div v-if="label" class="text">
+        {{ label }}
+        <span v-if="schema?.required" class="text-error">*</span>
+      </div>
       <NInputNumber :id="id" v-bind="props" v-model:value="compVal" :status="schema?.$error ? 'error' : ''" clearable>
         <template #prefix>
           <slot name="prefix" />

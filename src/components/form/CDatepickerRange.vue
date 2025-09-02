@@ -43,7 +43,10 @@ const show = ref(false);
       schema?.$error ? 'error' : '',
       light ? 'bg-white' : '',
     ]">
-      <div class="text">{{ $t('tabel.fromDate') }} / {{ $t('tabel.endDate') }}</div>
+      <div class="text">
+        {{ $t('tabel.fromDate') }} / {{ $t('tabel.endDate') }}
+        <span v-if="schema?.required" class="text-error">*</span>
+      </div>
       <NDatePicker ref="datepickerRef" v-model:formatted-value="compVal" v-model:show="show" end-placeholder=" "
         start-placeholder=" " :placeholder="$t('dateFormat')" type="daterange" clearable format="dd.MM.yyyy"
         value-format="dd.MM.yyyy" :actions="null" :update-value-on-close="true" :close-on-select="true"

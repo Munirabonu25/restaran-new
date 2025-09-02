@@ -63,7 +63,10 @@ const findElementById = (tree: any, id: string) => {
       icon ? 'with-icon' : '',
       schema?.$error ? 'error' : '',
     ]">
-      <div v-if="label" class="text">{{ label }}</div>
+      <div v-if="label" class="text">
+        {{ label }}
+        <span v-if="schema?.required" class="text-error">*</span>
+      </div>
       <NTreeSelect :id="id" v-bind="props" v-model:value="compVal" filterable clearable remote key-field="id"
         label-field="name" :status="schema?.$error ? 'error' : ''" />
     </label>

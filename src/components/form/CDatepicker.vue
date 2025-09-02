@@ -42,7 +42,10 @@ const id = Math.random().toString(36).substring(7);
     <label :for="id" :class="[
       schema?.$error ? 'error' : '',
     ]">
-      <div v-if="label" class="text">{{ label }}</div>
+      <div v-if="label" class="text">
+        {{ label }}
+        <span v-if="schema?.required" class="text-error">*</span>
+      </div>
       <NDatePicker v-model:formatted-value="compVal" v-maska="'##.##.####'" type="date" :actions="null"
         format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('dateFormat')"
         :status="schema?.$error ? 'error' : 'success'" :first-day-of-week="0" clearable />
