@@ -225,7 +225,7 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
+        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
           bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
           @update:checked-row-keys="checkedRowKeys = $event" />
       </div>

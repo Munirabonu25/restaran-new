@@ -48,7 +48,7 @@ const {
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
     {
-      key: 'fullName', title: $t('fullName'), width: 100,
+      key: 'fullName', title: $t('fullName'), minWidth: 100,
       render(row) {
         return `${row?.lastName || ''} ${row?.firstName || ''} ${row?.parentName || ''}`
       }
@@ -141,8 +141,8 @@ const viewItem = item => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" />
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">

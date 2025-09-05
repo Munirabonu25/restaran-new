@@ -226,7 +226,7 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size="small" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+        <NDataTable :scroll-x="1000"size="small" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
           :pagination="false" bordered :single-line="false" />
       </div>
 

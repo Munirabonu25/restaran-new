@@ -15,6 +15,8 @@ const isOpen = ref(false)
 const data = ref(null)
 
 const startSale = async () => {
+  if (!cashBox.value?.id) return window.$message?.error($t('cashBoxNotSelected'));
+
   try {
     const { data: response } = await ZetReportService.status(cashBox.value?.id);
 
