@@ -46,7 +46,9 @@ declare module "@elegant-router/types" {
     "main_candidate-certificate_view": "/main/candidate-certificate/view/:id";
     "main_candidate-laboratory": "/main/candidate-laboratory";
     "main_candidate-laboratory_view": "/main/candidate-laboratory/view/:id";
+    "main_sale": "/main/sale";
     "manage": "/manage";
+    "manage_cash-box": "/manage/cash-box";
     "manage_role": "/manage/role";
     "manage_role_create": "/manage/role/create";
     "manage_role_update": "/manage/role/update/:id";
@@ -167,6 +169,8 @@ declare module "@elegant-router/types" {
     | "main_candidate_print"
     | "main_candidate_update"
     | "main_candidate_view"
+    | "main_sale"
+    | "manage_cash-box"
     | "manage_role_create"
     | "manage_role"
     | "manage_role_update"

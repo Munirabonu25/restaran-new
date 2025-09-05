@@ -37,7 +37,7 @@ const rules = {
   comment: { required },
 };
 
-const v$ = useVuelidate(rules, form);
+const v$ = useVuelidate(rules, form, { $scope: false });
 
 const validate = async () => {
   return await v$.value.$validate();
@@ -120,7 +120,8 @@ watch(
     <div class="grid grid-cols-12 gap-2">
       <div class="col-span-12">
         <n-upload directory-dnd :max="1" @change="handleChange">
-          <n-upload-dragger :class="{ 'border-red': v$.file?.$error }" :status="'error'">
+          <n-upload-dragger :class="{ 'border-red-500 bg-red-50 dark:bg-red-900/20': v$.file?.$error }"
+            :status="'error'">
             <div style="margin-bottom: 12px">
               <n-icon size="48" :depth="3">
                 <SvgIcon icon="solar:cloud-upload-bold-duotone" />

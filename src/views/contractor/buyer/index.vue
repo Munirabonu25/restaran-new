@@ -5,7 +5,10 @@ import { useTable, useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import ContractorForm from './modules/form.vue';
+import CandidateForm from '@/views/main/candidate/modules/form-modal.vue';
 import { useRoute } from 'vue-router';
+import { formatNumberWithSpaces } from '@/utils/helper';
+import BalanceTopUpForm from './modules/balance-top-up-form.vue';
 
 const route = useRoute()
 
@@ -57,12 +60,40 @@ const {
     { key: 'phoneNumber', title: $t('phoneNumber'), minWidth: 100 },
     { key: 'address', title: $t('address'), minWidth: 100 },
     { key: 'contractorType', title: $t('contractorType'), minWidth: 100 },
+    {
+      key: 'balance', title: $t('balance'), minWidth: 100,
+      render(row) {
+        return formatNumberWithSpaces(`${row?.balance || ''}`)
+      }
+    },
 
     {
       key: 'operate',
       title: $t('action'),
       align: 'center',
       render(row) {
+        const balanceTopUpBtn = h(ButtonIcon, {
+          size: 'small',
+          icon: 'solar:wallet-money-bold-duotone',
+          iconClass: '!text-success',
+          permission: 'create candidate',
+          onClick: () => {
+            activeItem.value = { contractor: row }
+            isOpen.value = 'balance-top-up-form'
+          }
+        });
+
+        const plusBtn = h(ButtonIcon, {
+          size: 'small',
+          icon: 'tabler:plus',
+          iconClass: '!text-info',
+          permission: 'create candidate',
+          onClick: () => {
+            activeItem.value = { contractor: row }
+            isOpen.value = 'candidate-form'
+          }
+        });
+
         const updateBtn = h(ButtonIcon, {
           size: 'small',
           icon: 'solar:pen-bold-duotone',
@@ -80,7 +111,7 @@ const {
           positiveClick: () => handleDelete(row)
         });
 
-        return [updateBtn, deleteBtn];
+        return [balanceTopUpBtn, plusBtn, updateBtn, deleteBtn];
       }
     }
   ]
@@ -109,7 +140,7 @@ watch(search.value, () => {
 const createOrUpdate = (item = null) => {
   activeItem.value = item;
 
-  isOpen.value = true;
+  isOpen.value = 'buyer-form';
 };
 
 const succesForm = () => {
@@ -161,7 +192,12 @@ const succesForm = () => {
     </NCard>
     <!-- </div> -->
 
-    <ContractorForm :is-open="isOpen" :item="activeItem" @cancel="isOpen = false" @success="succesForm" />
+    <ContractorForm :is-open="Boolean(isOpen === 'buyer-form')" :item="activeItem" @cancel="isOpen = false"
+      @success="succesForm" />
+    <CandidateForm :is-open="Boolean(isOpen === 'candidate-form')" :item="activeItem" @cancel="isOpen = false"
+      @success="isOpen = false" />
+    <BalanceTopUpForm :is-open="Boolean(isOpen === 'balance-top-up-form')" :item="activeItem" @cancel="isOpen = false"
+      @success="succesForm" />
   </NSpace>
 </template>
 

@@ -7,6 +7,9 @@ const CandidateService = {
   list: payload => {
     return api.post('/api/candidate/list', payload)
   },
+  create: payload => {
+    return api.post('/api/candidate/create', payload)
+  },
   registration: payload => {
     return api.post('/api/candidate/registration', payload)
   },

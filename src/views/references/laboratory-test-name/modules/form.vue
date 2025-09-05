@@ -26,6 +26,7 @@ const itemList = ref([])
 
 const initialValue = {
   name: '',
+  price: '',
   orderNumber: '',
   applicableGender: '',
   forLaboratory: false,
@@ -39,6 +40,7 @@ const form = ref(jsonClone(initialValue));
 
 const rules = {
   name: { required },
+  price: { required },
   orderNumber: { required },
   forLaboratory: { required },
   applicableGender: { required },
@@ -51,7 +53,7 @@ const rules = {
   }
 };
 
-const v$ = useVuelidate(rules, form);
+const v$ = useVuelidate(rules, form, { $scope: false });
 
 const validate = async () => {
   return await v$.value.$validate();
@@ -115,6 +117,7 @@ const getUpdatingItem = async id => {
 
     form.value.id = updateItem?.id;
     form.value.name = updateItem?.name || '';
+    form.value.price = updateItem?.price || '';
     form.value.orderNumber = updateItem?.orderNumber || '';
     form.value.forLaboratory = updateItem?.forLaboratory || false;
     form.value.applicableGender = updateItem?.applicableGender || '';
@@ -185,8 +188,10 @@ watch(
           {{ $t('error.empty') }}
         </p>
       </div>
-      <CInputNumber v-model:value="form.orderNumber" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('orderNumber')"
-        :schema="v$.orderNumber" />
+      <CInputNumber v-model:value="form.orderNumber" :disabled="loading" class="col-span-12 md:col-span-6"
+        :label="$t('orderNumber')" :schema="v$.orderNumber" />
+      <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('price')"
+        :schema="v$.price" />
 
       <!-- Laboratory checkbox -->
       <div class="col-span-12 md:col-span-6 flex items-center">

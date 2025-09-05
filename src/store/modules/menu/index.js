@@ -26,6 +26,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       }
     },
     {
+      name: 'main_sale',
+      path: '/main/sale',
+      meta: {
+        title: 'sale',
+        permission: 'view payment',
+        i18nKey: 'sale',
+        icon: 'solar:sale-bold-duotone',
+      }
+    },
+    {
       name: 'main_candidate_pending-unpaid',
       path: '/main/candidate/pending/unpaid',
       meta: {
@@ -235,6 +245,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             i18nKey: 'role',
             icon: 'solar:key-minimalistic-square-3-bold-duotone',
           },
+        },
+        {
+          name: 'manage_cash-box',
+          path: '/manage/cash-box',
+          meta: {
+            title: 'cashBox',
+            permission: 'view cash-box',
+            i18nKey: 'cashBox',
+            icon: 'solar:banknote-2-bold-duotone',
+          }
         },
       ]
     },

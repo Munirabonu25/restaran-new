@@ -2,18 +2,17 @@
 import { h, onMounted, ref, watch } from 'vue';
 import { CandidateService } from '@/services/main/candidate.service';
 import { useTable, useTableOperate } from '@/hooks/common/table';
-import { DepartmentService } from '@/services/main/department.service';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
+import filters from './modules/filters.vue';
 
 const router = useRouter()
-
-const departmentList = ref([])
 
 const search = ref({
   value: '',
   departmentId: null,
+  contractorId: null,
 })
 
 const {
@@ -49,7 +48,7 @@ const {
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
     {
-      key: 'fullName', title: $t('fullName'), minWidth: 100,
+      key: 'fullName', title: $t('fullName'), width: 100,
       render(row) {
         return `${row?.lastName || ''} ${row?.firstName || ''} ${row?.parentName || ''}`
       }
@@ -125,45 +124,11 @@ const viewItem = item => {
   router.push(`/main/candidate/view/${item?.id}`)
 }
 
-const getDepartmentList = async () => {
-  try {
-    const payload = {
-      page: 0,
-      limit: 1000,
-      search: {
-        value: ''
-      }
-    }
-
-    const { data: response } = await DepartmentService.list(payload);
-
-    departmentList.value = response.data.list;
-  } catch (error) {
-    console.log(error);
-
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
-  }
-}
-
-onMounted(() => {
-  getDepartmentList()
-})
 </script>
 
 <template>
   <NSpace vertical :size="16">
-    <!-- <div class="min-h-500px flex-col-stretch gap-16px"> -->
-    <NCard class="card-wrapper">
-      <div class="grid grid-cols-12 gap-2">
-        <div class="col-span-12 md:col-span-4">
-          <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
-            key-field="id" label-field="name" :placeholder="$t('department')" />
-        </div>
-      </div>
-    </NCard>
+    <filters :search="search" />
 
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>
@@ -171,7 +136,7 @@ onMounted(() => {
           <p>{{ $t('candidate') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @add="createOrUpdate()"
-            @refresh="getData" :add-button="$can('create candidate')"/>
+            @refresh="getData" :add-button="$can('registration contractor')" />
         </div>
       </template>
 

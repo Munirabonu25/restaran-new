@@ -110,7 +110,8 @@ onMounted(() => {
 
       <n-tabs v-model:value="activeTab" type="line" animated>
         <n-tab name="profile">
-          <SvgIcon icon="solar:user-circle-bold-duotone" class="w-6 h-6 mr-2" />
+          <SvgIcon icon="solar:user-circle-bold-duotone" class="w-6 h-6 mr-2"
+            :class="{ '!text-primary': activeTab === 'profile' }" />
           {{ $t('profile') }}
         </n-tab>
       </n-tabs>

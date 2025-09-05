@@ -5,6 +5,7 @@ import { useTable, useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import LaboratoryTestNameForm from './modules/form.vue';
+import { formatNumberWithSpaces } from '@/utils/helper';
 
 const activeItem = ref(null);
 const isOpen = ref(false);
@@ -47,9 +48,20 @@ const {
     // { type: 'selection', width: 48 },
     { key: 'index', title: $t('index'), width: 64 },
     { key: 'name', title: $t('name'), minWidth: 100 },
-    { key: 'applicableGender', title: $t('applicableGender'), minWidth: 100 },
+    {
+      key: 'applicableGender', title: $t('applicableGender'), minWidth: 100,
+      render(row) {
+        return $t(row?.applicableGender)
+      }
+    },
     { key: 'forLaboratory', title: $t('forLaboratory'), minWidth: 100 },
     { key: 'orderNumber', title: $t('orderNumber'), minWidth: 100 },
+    {
+      key: 'price', title: $t('price'), minWidth: 100,
+      render(row) {
+        return formatNumberWithSpaces(`${row?.price || ''}`)
+      }
+    },
 
     {
       key: 'operate',

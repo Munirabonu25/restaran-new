@@ -321,6 +321,15 @@ export const generatedRoutes: GeneratedRoute[] = [
             }
           }
         ]
+      },
+      {
+        name: 'main_sale',
+        path: '/main/sale',
+        component: 'view.main_sale',
+        meta: {
+          title: 'sale',
+          i18nKey: 'sale'
+        }
       }
     ]
   },
@@ -334,6 +343,15 @@ export const generatedRoutes: GeneratedRoute[] = [
       order: 2
     },
     children: [
+      {
+        name: 'manage_cash-box',
+        path: '/manage/cash-box',
+        component: 'view.manage_cash-box',
+        meta: {
+          title: 'cashBox',
+          i18nKey: 'cashBox'
+        }
+      },
       {
         name: 'manage_role',
         path: '/manage/role',

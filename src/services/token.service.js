@@ -2,10 +2,12 @@ import { localStg } from '@/utils/storage';
 
 const LAST_LOGIN_USER_ID_KEY = 'lastLoginUserId';
 const REFRESH_TOKEN_KEY = 'refreshToken';
+const ZET_REPORT_ID_KEY = 'zetReportId';
 const ACCES_TOKEN_KEY = 'accessToken';
 const PERMISSIONS_KEY = 'permissions';
 const GLOBAL_TABS_KEY = 'globalTabs';
 const USER_INFO_KEY = 'userInfo';
+const CASH_BOX_KEY = 'cashBox';
 const LOCALE_KEY = 'locale';
 
 /**
@@ -33,6 +35,26 @@ const TokenService = {
   },
   setGlobalTabs(data) {
     localStg.set(GLOBAL_TABS_KEY, data);
+  },
+
+  removeCashBox() {
+    localStg.remove(CASH_BOX_KEY);
+  },
+  getCashBox() {
+    return localStg.get(CASH_BOX_KEY);
+  },
+  setCashBox(data) {
+    localStg.set(CASH_BOX_KEY, data);
+  },
+
+  removeZetReportId() {
+    localStg.remove(ZET_REPORT_ID_KEY);
+  },
+  getZetReportId() {
+    return localStg.get(ZET_REPORT_ID_KEY);
+  },
+  setZetReportId(data) {
+    localStg.set(ZET_REPORT_ID_KEY, data);
   },
 
   removeLastLoginUserId() {

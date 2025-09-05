@@ -237,14 +237,18 @@ const getLabelTranslates = (option: any, defaultName: string) => {
 }
 
 const formatNumberWithSpaces = (value: any, symbol = ' ') => {
-  let numberString = String(value).replace(/[^\d.]/g, '')
+  if (value === null || value === undefined || value === '') return ''
 
-  if (!numberString || isNaN(numberString as any)) {
+  // faqat raqam, nuqta va minus belgini qoldiramiz
+  let numberString = String(value).replace(/[^\d.-]/g, '')
+
+  if (!numberString || isNaN(Number(numberString))) {
     return ''
   }
 
   const rounded = Math.round(Number(numberString))
 
+  // 3 xonadan keyin belgi (space, comma va h.k.)
   return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, symbol)
 }
 

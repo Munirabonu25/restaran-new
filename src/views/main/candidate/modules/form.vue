@@ -7,6 +7,8 @@ import { CandidateService } from '@/services/main/candidate.service';
 import { DistinctiveTraitsService } from '@/services/main/distinctive-traits.service';
 import { ServiceTypeService } from "@/services/main/service-type.service";
 import { LaboratoryTestNameService } from "@/services/main/laboratory-test-name.service";
+import { ContractorService } from '@/services/main/contractor.service';
+import { TokenService } from '@/services/token.service';
 import PaymentForm from '../modules/payment-form.vue';
 import { getSelectLabel } from '@/utils/helper';
 import { $t } from '@/locales';
@@ -23,10 +25,11 @@ const laboratoryTestNameList = ref([]);
 const distinctiveTraitsList = ref([]);
 const paymentFormModal = ref(false)
 const serviceTypeList = ref([]);
+const contractorList = ref([])
 const loading = ref(false);
 
 const passportFormat = helpers.withMessage(
-  'Passport raqami 2 ta katta harf va 7 ta raqamdan iborat bo‘lishi kerak (masalan: AA1234567)',
+  $t('passportValidation'),
   helpers.regex(/^[A-Z]{2}[0-9]{7}$/)
 )
 
@@ -36,7 +39,7 @@ const initialValue = {
   address: '',
   gender: null,
   lastName: '',
-  position: '',
+  // position: '',
   firstName: '',
   workplace: '',
   birthDate: '',
@@ -44,9 +47,12 @@ const initialValue = {
   phoneNumber: '',
   passportNumber: '',
   photoBase64: null,
+  contractor: {
+    id: null
+  },
   service: {
     laboratories: [],
-    serviceTypeId: '',
+    serviceTypeId: null,
     licenseCategories: [],
     distinctiveTraitIds: [],
     laboratoryTestNameIds: [],
@@ -60,7 +66,7 @@ const rules = {
   photoBase64: {},
   pinfl: { required },
   gender: { required },
-  position: { required },
+  // position: { required },
   lastName: { required },
   workplace: { required },
   firstName: { required },
@@ -70,6 +76,9 @@ const rules = {
   passportNumber: {
     required,
     passportFormat
+  },
+  contractor: {
+    id: { required }
   },
 
   service: {
@@ -85,7 +94,7 @@ const rules = {
   }
 };
 
-const v$ = useVuelidate(rules, form);
+const v$ = useVuelidate(rules, form, { $scope: false });
 
 const selectedLaboratories = computed(() => {
   const labs = form.value.service.laboratories ?? []
@@ -152,6 +161,7 @@ const save = async () => {
         ...form.value,
         service: {
           ...form.value.service,
+          cashBoxId: JSON.parse(TokenService.getCashBox())?.id,
           licenseCategories: form.value.service.licenseCategories?.join(','),
           laboratories: form.value.service.laboratories?.map(id => ({ laboratoryServiceTypeId: id }))
         }
@@ -161,7 +171,9 @@ const save = async () => {
 
       window.$message?.success($t(`messages.${route.params?.id ? 'update' : 'create'}`));
 
-      getUpdatingItem(response.data?.id, true)
+      // getUpdatingItem(response.data?.id, true)
+
+      cancel()
     } catch (error) {
       // eslint-disable-next-line no-console
       console.log(error);
@@ -196,7 +208,7 @@ const setItem = (updateItem) => {
   form.value.pinfl = updateItem?.pinfl || '';
   form.value.gender = updateItem?.gender || null;
   form.value.address = updateItem?.address || '';
-  form.value.position = updateItem?.position || '';
+  // form.value.position = updateItem?.position || '';
   form.value.lastName = updateItem?.lastName || '';
   form.value.firstName = updateItem?.firstName || '';
   form.value.workplace = updateItem?.workplace || '';
@@ -205,6 +217,7 @@ const setItem = (updateItem) => {
   form.value.phoneNumber = updateItem?.phoneNumber || '';
   form.value.photoBase64 = updateItem?.photoBase64 || null;
   form.value.passportNumber = updateItem?.passportNumber || '';
+  form.value.contractor.id = updateItem?.contractor.id || null;
 
   form.value.status = updateItem?.status;
 }
@@ -299,6 +312,27 @@ const getDistinctiveTraitsList = async () => {
   }
 }
 
+const getContractorList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: '',
+        contractorType: 'BUYER'
+      }
+    }
+
+    const { data: response } = await ContractorService.list(payload);
+
+    contractorList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
 onMounted(() => {
   setDefault();
 
@@ -306,6 +340,7 @@ onMounted(() => {
     getUpdatingItem(route.params?.id);
   }
 
+  getContractorList()
   getServiceTypeList()
   getDistinctiveTraitsList()
   getLaboratoryTestNameList()
@@ -326,6 +361,10 @@ onMounted(() => {
       </template>
 
       <div class="grid grid-cols-12 gap-2">
+        <CInput class="col-span-12 md:col-span-4" v-model:value="form.pinfl" :disabled="loading" :label="$t('pinfl')"
+          :schema="v$.pinfl" v-maska="'##############'" />
+
+        <div class="col-span-12 border"></div>
         <CInput v-model:value="form.lastName" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('lastName')" :schema="v$.lastName" />
         <CInput v-model:value="form.firstName" :disabled="loading" class="col-span-12 md:col-span-4"
@@ -337,11 +376,15 @@ onMounted(() => {
         <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
           :schema="v$.pinfl" v-maska="'##############'" />
         <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('passportNumber')" :schema="v$.passportNumber" v-maska="'AA#######'" />
+          :label="$t('passportNumber')" :schema="v$.passportNumber"
+          v-maska="{ mask: 'AA#######', tokens: { 'A': { pattern: /[A-Z]/ } } }" />
         <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('phoneNumber')" :schema="v$.phoneNumber" v-maska="'+998 ## ### ## ##'" />
         <CSelect v-model:value="form.gender" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('gender')"
           :options="genderList" :schema="v$.gender" :render-label="item => $t(`${item?.name}`)" value-field="id" />
+        <CSelect v-model:value="form.contractor.id" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('contractor')" :options="contractorList" :schema="v$.contractor.id"
+          :render-label="item => item?.name" value-field="id" />
         <CInput v-model:value="form.address" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('address')" :schema="v$.address" />
 
@@ -359,12 +402,12 @@ onMounted(() => {
           :label="$t('laboratories')" :options="laboratoryServiceTypeList" :schema="v$.service.laboratories"
           :render-label="item => item?.name" value-field="id" multiple />
 
-        <div class="col-span-12 md:col-span-4">
+        <!-- <div class="col-span-12 md:col-span-4">
           <label>
             <div class="text">{{ $t('price') }}</div>
             <NInput v-model:value="serviceAmount" disabled />
           </label>
-        </div>
+        </div> -->
 
         <CSelect v-if="is86" v-model:value="form.service.licenseCategories" :disabled="loading"
           class="col-span-12 md:col-span-4" :label="$t('licenseCategories')" :options="serviceLicenseCategoryList"
@@ -387,7 +430,7 @@ onMounted(() => {
       </template>
     </NCard>
 
-    <payment-form :service-id="form.service?.id" :isOpen="paymentFormModal" @cancel="cancelPayment"
-      @success="successPaymentForm" />
+    <!-- <payment-form :service-id="form.service?.id" :isOpen="paymentFormModal" @cancel="cancelPayment"
+      @success="successPaymentForm" /> -->
   </NSpace>
 </template>

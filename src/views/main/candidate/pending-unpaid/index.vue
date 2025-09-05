@@ -1,19 +1,18 @@
 <script setup>
 import { h, onMounted, ref, watch } from 'vue';
 import { CandidateService } from '@/services/main/candidate.service';
-import { useTable, useTableOperate } from '@/hooks/common/table';
-import { DepartmentService } from '@/services/main/department.service';
+import { useTable } from '@/hooks/common/table';
 import PaymentForm from '../modules/payment-form.vue';
 import UploadForm from '../modules/upload-form.vue';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
+import Filters from '../modules/filters.vue';
 
 const router = useRouter()
 
 const paymentFormModal = ref(false)
 const uploadFormModal = ref(false)
-const departmentList = ref([])
 const activeItem = ref(null)
 
 const search = ref({
@@ -131,45 +130,11 @@ const print = (item) => {
   router.push(`/main/candidate/print/${item?.id}`)
 }
 
-const getDepartmentList = async () => {
-  try {
-    const payload = {
-      page: 0,
-      limit: 1000,
-      search: {
-        value: ''
-      }
-    }
-
-    const { data: response } = await DepartmentService.list(payload);
-
-    departmentList.value = response.data.list;
-  } catch (error) {
-    console.log(error);
-
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
-  }
-}
-
-onMounted(() => {
-  getDepartmentList()
-})
 </script>
 
 <template>
   <NSpace vertical :size="16">
-    <!-- <div class="min-h-500px flex-col-stretch gap-16px"> -->
-    <NCard class="card-wrapper">
-      <div class="grid grid-cols-12 gap-2">
-        <div class="col-span-12 md:col-span-4">
-          <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
-            key-field="id" label-field="name" :placeholder="$t('department')" />
-        </div>
-      </div>
-    </NCard>
+    <Filters :search="search" />
 
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>

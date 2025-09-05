@@ -71,7 +71,7 @@ const rules = {
   },
 };
 
-const v$ = useVuelidate(rules, form);
+const v$ = useVuelidate(rules, form, { $scope: false });
 
 const validate = async () => {
   return await v$.value.$validate();

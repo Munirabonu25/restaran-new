@@ -47,7 +47,7 @@ const {
     // { type: 'selection', width: 48 },
     { key: 'index', title: $t('index'), width: 64 },
     { key: 'name', title: $t('name'), minWidth: 100 },
-    { key: 'price', title: $t('price'), minWidth: 100 },
+    // { key: 'price', title: $t('price'), minWidth: 100 },
     { key: 'code', title: $t('code'), minWidth: 100 },
 
     {

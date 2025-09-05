@@ -23,6 +23,9 @@ const { item, isOpen } = toRefs(props);
 const loading = ref(false);
 
 const initialValue = {
+  code: '',
+  bankTransfer: false,
+
   name: {
     uz: "",
     lt: "",
@@ -36,6 +39,8 @@ const initialValue = {
 const form = ref(jsonClone(initialValue));
 
 const rules = {
+  bankTransfer: {},
+  code: { required },
   name: {
     uz: { required },
     lt: { required },
@@ -44,7 +49,7 @@ const rules = {
   },
 };
 
-const v$ = useVuelidate(rules, form);
+const v$ = useVuelidate(rules, form, { $scope: false });
 
 const validate = async () => {
   return await v$.value.$validate();
@@ -96,10 +101,12 @@ const getUpdatingItem = async id => {
     const updateItem = response.data;
 
     form.value.id = updateItem?.id;
+    form.value.code = updateItem?.code || '';
     form.value.name.uz = updateItem?.name.uz || '';
     form.value.name.lt = updateItem?.name.lt || '';
     form.value.name.en = updateItem?.name.en || '';
     form.value.name.ru = updateItem?.name.ru || '';
+    form.value.bankTransfer = updateItem?.bankTransfer || false;
 
     form.value.status = updateItem?.status;
   } catch (error) {
@@ -126,7 +133,8 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-md" :title="$t(item ? 'update-paymentType' : 'add-paymentType')" :show="isOpen" preset="card" @close="cancel">
+  <NModal class="w-md" :title="$t(item ? 'update-paymentType' : 'add-paymentType')" :show="isOpen" preset="card"
+    @close="cancel">
     <div class="grid grid-cols-12 gap-2">
       <CInput v-model:value="form.name.lt" :disabled="loading" class="col-span-12" :label="$t('uzbekLatin')"
         :schema="v$.lt" translate @translate="form.name.lt = toLatin(form.name.uz)">
@@ -144,6 +152,14 @@ watch(
         :schema="v$.ru" />
       <CInput v-model:value="form.name.en" :disabled="loading" class="col-span-12" :label="$t('english')"
         :schema="v$.en" />
+
+      <CInput v-model:value="form.code" disabled class="col-span-12" :label="$t('code')" :schema="v$.code" />
+
+      <div class="col-span-12 md:col-span-6 flex items-center">
+        <n-checkbox v-model:checked="form.bankTransfer">
+          {{ $t('bankTransfer') }}
+        </n-checkbox>
+      </div>
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">

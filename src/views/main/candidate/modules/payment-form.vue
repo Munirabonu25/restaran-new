@@ -4,6 +4,7 @@ import { maxValue, minValue, required, requiredIf } from '@vuelidate/validators'
 import useVuelidate from '@vuelidate/core';
 import { PaymentTypeService } from "@/services/main/payment-type.service";
 import { CandidateService } from '@/services/main/candidate.service';
+import { TokenService } from '@/services/token.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { formatNumberWithSpaces, getSelectLabel } from '@/utils/helper';
@@ -37,7 +38,7 @@ const discountPrice = computed(() => {
   return 0
 })
 
-const paymentAmount = computed(() => (usageData.value?.servicePrice - form.value.payments?.reduce((a, b) => a + (b?.amount || 0), 0)) - discountPrice.value)
+const paymentAmount = computed(() => ((usageData.value?.servicePrice + (form.value.additionalPrice || 0)) - form.value.payments?.reduce((a, b) => a + (b?.amount || 0), 0)) - discountPrice.value)
 
 const maxFixedValue = computed(() => usageData.value?.servicePrice);
 
@@ -45,6 +46,8 @@ const initialValue = {
   fixed: '',
   payments: [],
   percentage: '',
+  contractorId: null,
+  additionalPrice: '',
   promotionComment: '',
 
   status: "ACTIVE",
@@ -65,12 +68,18 @@ const rules = {
     maxValue: maxValue(100),
   },
 
+  additionalPrice: {
+    minValue: minValue(0),
+  },
+
   promotionComment: {
     required: requiredIf(() => Boolean(form.value.fixed || form.value.percentage))
   },
 };
 
 const v$ = useVuelidate(rules, form, { $scope: false });
+
+const isBank = computed(() => form.value.payments?.find(item => item?.code?.toLowerCase() === 'bank')?.amount)
 
 const validate = async () => {
   return await v$.value.$validate();
@@ -99,6 +108,8 @@ const save = async () => {
     try {
       loading.value = true;
 
+      console.log(form.value);
+
       const payload = {
         id: props.serviceId,
         promotionAmount: form.value.percentage || form.value.fixed || null,
@@ -107,12 +118,10 @@ const save = async () => {
           : form.value.fixed
             ? 'FIXED_AMOUNT'
             : 'NONE',
-        payments: form.value.payments?.map(item => ({
-          amount: item?.amount,
-          paymentType: {
-            id: item?.id
-          },
-        }))
+        servicePrice: usageData.value?.servicePrice,
+        zetReportId: TokenService.getZetReportId(),
+        payments: form.value.payments?.filter(item => item?.amount > 0),
+        afterServicePrice: usageData.value?.servicePrice + (form.value?.additionalPrice || 0),
       };
 
       const { data: response } = await CandidateService.recordPayment(payload);
@@ -135,7 +144,10 @@ const getUsageService = async () => {
   try {
     const { data: response } = await CandidateService.getUsageService(props.serviceId);
 
-    usageData.value = response.data;
+    usageData.value = {
+      ...response.data,
+      servicePrice: response.data?.laboratoryTestNames?.reduce((a, b) => a + (b?.price || 0), 0) + response.data?.laboratories?.reduce((a, b) => a + (b?.laboratoryServicePrice || 0), 0)
+    };
   } catch (error) {
     console.log(error);
 
@@ -153,7 +165,11 @@ const getPaymentTypeList = async () => {
       }
     });
 
-    form.value.payments = response.data.list?.map(item => ({ ...item, amount: 0 }));
+    form.value.payments = response.data.list?.map(item => ({
+      ...item, amount: 0, paymentType: {
+        id: item?.id
+      },
+    }));
   } catch (error) {
     console.log(error);
 
@@ -198,6 +214,13 @@ watch(
       <CInput v-model:value="form.comment" :disabled="loading" class="col-span-12" :label="$t('comment')"
         :schema="v$.comment" type="textarea" />
 
+      <CInputNumber size="large" v-model:value="form.additionalPrice" class="col-span-12" :label="$t('additionalPrice')"
+        :schema="v$.percentage" :disabled="isDisabled || loading">
+        <template #suffix>
+          SO'M
+        </template>
+      </CInputNumber>
+
       <div class="col-span-12 flex flex-col gap-2 mt-3">
         <div v-for="(item, index) in form.payments" :key="index" class="grid grid-cols-12 gap-2">
           <div class="col-span-3 flex items-center justify-end">
@@ -207,7 +230,7 @@ watch(
           </div>
           <div class="col-span-9 flex flex-row items-center gap-2">
             <ButtonIcon :quaternary="false" type="success" size="small" icon="material-symbols:check-rounded"
-              icon-class="!text-light" @click="item.amount = paymentAmount" />
+              icon-class="!text-light" @click="item.amount = paymentAmount" :disabled="!paymentAmount" />
             <NInputNumber size="large" class="text-center" v-model:value="item.amount" clearable
               button-placement="both">
               <template #suffix>
@@ -215,12 +238,16 @@ watch(
               </template>
             </NInputNumber>
             <ButtonIcon :quaternary="false" type="error" size="small" icon="material-symbols:close-rounded"
-              icon-class="!text-light" @click="item.amount = 0" />
+              icon-class="!text-light" @click="item.amount = 0" :disabled="!item.amount" />
           </div>
         </div>
       </div>
 
       <div class="col-span-12 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] rounded-lg">
+        <div v-if="isBank" class="flex flex-row justify-between">
+          <span>{{ $t('contractor') }}</span>
+          <span class="text-info">{{ usageData?.candidate?.contractor?.name }}</span>
+        </div>
         <div class="flex flex-row justify-between">
           <span>{{ $t('service') }}</span>
           <span>{{ usageData?.serviceTypeName }}</span>
@@ -233,7 +260,9 @@ watch(
         </div>
         <div class="flex flex-row justify-between">
           <span>{{ $t('servicePrice') }}</span>
-          <span>{{ formatNumberWithSpaces(usageData?.servicePrice) }} so'm</span>
+          <span>
+            {{ formatNumberWithSpaces((usageData?.servicePrice + (form.additionalPrice || 0))) }} so'm
+          </span>
         </div>
         <div class="flex flex-row justify-between">
           <span>{{ $t('discount') }}</span>
@@ -250,7 +279,9 @@ watch(
         <div class="border"></div>
         <div class="flex flex-row justify-between text-[24px] font-semibold">
           <span>{{ $t('total') }}</span>
-          <span>{{ formatNumberWithSpaces(usageData?.servicePrice - discountPrice) }} so'm</span>
+          <span>
+            {{ formatNumberWithSpaces((usageData?.servicePrice + (form.additionalPrice || 0)) - discountPrice) }} so'm
+          </span>
         </div>
       </div>
     </div>

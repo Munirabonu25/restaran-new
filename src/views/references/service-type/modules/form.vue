@@ -27,7 +27,7 @@ const loading = ref(false);
 const initialValue = {
   name: '',
   code: '',
-  price: '',
+  // price: '',
   laboratoryTestNameIds: [],
 
   status: "ACTIVE",
@@ -38,11 +38,11 @@ const form = ref(jsonClone(initialValue));
 const rules = {
   code: { required },
   name: { required },
-  price: { required },
+  // price: { required },
   laboratoryTestNameIds: {},
 };
 
-const v$ = useVuelidate(rules, form);
+const v$ = useVuelidate(rules, form, { $scope: false });
 
 const validate = async () => {
   return await v$.value.$validate();
@@ -96,7 +96,7 @@ const getUpdatingItem = async id => {
     form.value.id = updateItem?.id;
     form.value.code = updateItem?.code || '';
     form.value.name = updateItem?.name || '';
-    form.value.price = updateItem?.price || '';
+    // form.value.price = updateItem?.price || '';
     form.value.laboratoryTestNameIds = updateItem?.laboratoryTestNames?.map(item => item?.id) || [];
 
     form.value.status = updateItem?.status;
@@ -148,8 +148,8 @@ watch(
     @close="cancel">
     <div class="grid grid-cols-12 gap-2">
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')" :schema="v$.name" />
-      <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12" :label="$t('price')"
-        :schema="v$.price" />
+      <!-- <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12" :label="$t('price')" -->
+      <!--   :schema="v$.price" /> -->
       <CInput v-model:value="form.code" disabled class="col-span-12" :label="$t('code')" :schema="v$.code" />
 
       <CSelect v-model:value="form.laboratoryTestNameIds" :disabled="loading" class="col-span-12"

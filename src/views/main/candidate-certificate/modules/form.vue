@@ -60,7 +60,7 @@ const rules = {
   },
 };
 
-const v$ = useVuelidate(rules, form);
+const v$ = useVuelidate(rules, form, { $scope: false });
 
 const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
 const is83 = computed(() => usageData.value?.serviceTypeCode === '83')
@@ -184,7 +184,8 @@ watch(
       <template v-if="is86">
         <div class="col-span-12">
           <n-upload directory-dnd @change="handleChange" multiple>
-            <n-upload-dragger :class="{ 'border-red': v$.files?.$error }" :status="'error'">
+            <n-upload-dragger :class="{ 'border-red-500 bg-red-50 dark:bg-red-900/20': v$.files?.$error }"
+              :status="'error'">
               <div style="margin-bottom: 12px">
                 <n-icon size="48" :depth="3">
                   <SvgIcon icon="solar:cloud-upload-bold-duotone" />

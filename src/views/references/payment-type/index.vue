@@ -50,6 +50,7 @@ const {
     { key: 'name.uz', title: $t('uzbekKrill'), minWidth: 100 },
     { key: 'name.ru', title: $t('russian'), minWidth: 100 },
     { key: 'name.en', title: $t('english'), minWidth: 100 },
+    { key: 'code', title: $t('code'), minWidth: 100 },
 
     {
       key: 'operate',
