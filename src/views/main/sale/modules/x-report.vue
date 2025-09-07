@@ -45,14 +45,12 @@ const cancel = () => {
         <n-table :single-line="false">
           <thead>
             <tr>
-              <th>№</th>
               <th>{{ $t('paymentType') }}</th>
               <th>{{ $t('value') }}</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="(item, index) in data?.payments" :key="index">
-              <td>{{ index + 1 }}</td>
               <td>
                 {{ getSelectLabel(item, 'name') }}
               </td>
