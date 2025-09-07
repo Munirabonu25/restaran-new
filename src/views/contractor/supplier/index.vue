@@ -56,7 +56,12 @@ const {
     { key: 'inn', title: $t('inn'), minWidth: 100 },
     { key: 'phoneNumber', title: $t('phoneNumber'), minWidth: 100 },
     { key: 'address', title: $t('address'), minWidth: 100 },
-    { key: 'contractorType', title: $t('contractorType'), minWidth: 100 },
+    {
+      key: 'contractorType', title: $t('contractorType'), minWidth: 100,
+      render(row) {
+        return $t(`${row?.contractorType}`)
+      }
+    },
 
     {
       key: 'operate',
@@ -147,8 +152,8 @@ const succesForm = () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
           @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 

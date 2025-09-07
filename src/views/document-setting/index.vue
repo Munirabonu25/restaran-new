@@ -49,8 +49,12 @@ const {
     { key: 'prefix', title: $t('prefix'), minWidth: 100 },
     { key: 'departmentName', title: $t('departmentName'), minWidth: 100 },
     { key: 'dateType', title: $t('dateType'), minWidth: 100 },
-    { key: 'documentType', title: $t('documentType'), minWidth: 100 },
-
+    {
+      key: 'documentType', title: $t('documentType'), minWidth: 100,
+      render(row) {
+        return $t(`${row?.documentType}`)
+      }
+    },
     {
       key: 'operate',
       title: $t('action'),

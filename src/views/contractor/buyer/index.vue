@@ -59,7 +59,12 @@ const {
     { key: 'inn', title: $t('inn'), minWidth: 100 },
     { key: 'phoneNumber', title: $t('phoneNumber'), minWidth: 100 },
     { key: 'address', title: $t('address'), minWidth: 100 },
-    { key: 'contractorType', title: $t('contractorType'), minWidth: 100 },
+    {
+      key: 'contractorType', title: $t('contractorType'), minWidth: 100,
+      render(row) {
+        return $t(`${row?.contractorType}`)
+      }
+    },
     {
       key: 'balance', title: $t('balance'), minWidth: 100,
       render(row) {

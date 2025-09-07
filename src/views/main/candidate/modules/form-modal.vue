@@ -142,6 +142,7 @@ const setItem = (updateItem) => {
   form.value.phoneNumber = updateItem?.phoneNumber || '';
   form.value.photoBase64 = updateItem?.photoBase64 || null;
   form.value.passportNumber = updateItem?.passportNumber || '';
+  form.value.contractor.id = updateItem?.contractor?.id || null;
 
   form.value.status = updateItem?.status;
 }
