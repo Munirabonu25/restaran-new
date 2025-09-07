@@ -29,7 +29,7 @@ const getHtml = ({ usageData }) => {
           <div class="section-subtitle">Тиббий кўрикдан отказиш натижалари бўйича</div>
           <div class="section-title">МАЛУМОТНОМА</div>
           <div class="section-title">
-            № TK0${usageData.serviceTypeCode} <span style="color:#3b82f6;">#${usageData.orderNumber}</span>
+            № TK <span style="color:#3b82f6;">#${usageData.orderNumber}</span>
           </div>
 
           <!-- Candidate -->

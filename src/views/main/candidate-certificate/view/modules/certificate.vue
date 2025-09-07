@@ -33,7 +33,7 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
       </div>
       <div
         style="text-align:center; font-size:18px; font-weight:bold; margin-top:16px; margin-left:auto; margin-right:auto;">
-        № TK0{{ usageData?.serviceTypeCode }}
+        № TK
         <span style="color:#3b82f6;">#{{ usageData?.orderNumber }}</span>
       </div>
 
