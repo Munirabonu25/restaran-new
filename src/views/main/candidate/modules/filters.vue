@@ -40,7 +40,7 @@ const getContractorList = async () => {
       limit: 1000,
       search: {
         value: '',
-        contractorType: 'SUPPLIER'
+        contractorType: 'BUYER'
       }
     }
 
@@ -71,8 +71,8 @@ onMounted(() => {
           key-field="id" label-field="name" :placeholder="$t('department')" />
       </div>
       <div class="col-span-12 md:col-span-4">
-        <NSelect :options="contractorList" v-model:value="search.contractorId" filterable clearable key-field="id"
-          label-field="name" :placeholder="$t('contractor')" />
+        <NSelect v-model:value="search.contractorId" :placeholder="$t('BUYER')" :options="contractorList" label-field="name"
+          value-field="id" filterable clearable remote show-on-focus />
       </div>
     </div>
   </NCard>

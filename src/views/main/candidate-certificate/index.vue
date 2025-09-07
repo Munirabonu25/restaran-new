@@ -12,6 +12,7 @@ const router = useRouter()
 const search = ref({
   value: '',
   departmentId: null,
+  contractorId: null,
   paymentStatus: null,
   medicalExaminationStatus: 'CERTIFICATE_ISSUED',
 })

@@ -13,6 +13,7 @@ const activeItem = ref(null)
 const search = ref({
   value: '',
   departmentId: null,
+  contractorId: null,
   paymentStatus: null,
   medicalExaminationStatus: 'CERTIFICATE_IN_PROGRESS',
 })

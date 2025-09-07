@@ -9,7 +9,7 @@ import { EmployeeService } from '@/services/main/employee.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { useRoute, useRouter } from 'vue-router';
-import { getSelectLabel } from '@/utils/helper';
+import { disableFutureDates, getSelectLabel } from '@/utils/helper';
 
 const router = useRouter()
 const route = useRoute()
@@ -239,7 +239,7 @@ onMounted(() => {
         <CInput v-model:value="form.parentName" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('parentName')" :schema="v$.parentName" />
         <CDatepicker v-model:value="form.birthDate" :schema="v$.birthDate" :label="$t('birthDate')" clearable
-          class="col-span-12 md:col-span-4" />
+          class="col-span-12 md:col-span-4" :is-date-disabled="disableFutureDates" />
         <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
           :schema="v$.pinfl" v-maska="'##############'" />
         <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12 md:col-span-4"

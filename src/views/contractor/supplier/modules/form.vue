@@ -139,8 +139,8 @@ watch(
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')" :schema="v$.name" />
       <CInput v-model:value="form.inn" v-maska="'#######'" :disabled="loading" class="col-span-12" :label="$t('inn')"
         :schema="v$.inn" />
-      <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12" :label="$t('phoneNumber')"
-        :schema="v$.phoneNumber" />
+      <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12"
+        :label="$t('phoneNumber')" :schema="v$.phoneNumber" v-maska="'+998 ## ### ## ##'" />
       <CInput v-model:value="form.address" :disabled="loading" class="col-span-12" :label="$t('address')"
         :schema="v$.address" />
     </div>

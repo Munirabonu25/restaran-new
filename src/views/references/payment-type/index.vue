@@ -51,6 +51,12 @@ const {
     { key: 'name.ru', title: $t('russian'), minWidth: 100 },
     { key: 'name.en', title: $t('english'), minWidth: 100 },
     { key: 'code', title: $t('code'), minWidth: 100 },
+    {
+      key: 'bankTransfer', title: $t('bankTransfer'), minWidth: 100,
+      render(row) {
+        return $t(`paymentType.${row?.bankTransfer || false}`)
+      }
+    },
 
     {
       key: 'operate',
@@ -142,8 +148,8 @@ const succesForm = () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
           @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 

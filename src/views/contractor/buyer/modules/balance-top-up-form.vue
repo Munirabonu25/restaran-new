@@ -128,7 +128,7 @@ watch(
 <template>
   <NModal class="w-md" :title="$t('balanceTopUp')" :show="isOpen" preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CSelect v-model:value="form.contractor.id" :disabled="loading" class="col-span-12" :label="$t('contractor')"
+      <CSelect v-model:value="form.contractor.id" :disabled="loading" class="col-span-12" :label="$t('BUYER')"
         :options="contractorList" :schema="v$.contractor.id" :render-label="item => item?.name" value-field="id" />
       <CInput v-model:value="form.operation" :disabled="loading" class="col-span-12" :label="$t('operation')"
         :schema="v$.operation" />

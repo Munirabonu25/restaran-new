@@ -16,6 +16,7 @@ const activeItem = ref(null)
 const search = ref({
   value: '',
   departmentId: null,
+  contractorId: null,
 })
 
 const {

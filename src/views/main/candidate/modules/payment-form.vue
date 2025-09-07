@@ -4,10 +4,14 @@ import { maxValue, minValue, required, requiredIf } from '@vuelidate/validators'
 import useVuelidate from '@vuelidate/core';
 import { PaymentTypeService } from "@/services/main/payment-type.service";
 import { CandidateService } from '@/services/main/candidate.service';
+import { ZetReportService } from '@/services/main/zet-report.service';
 import { TokenService } from '@/services/token.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { formatNumberWithSpaces, getSelectLabel } from '@/utils/helper';
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
 
 const emit = defineEmits(['cancel', 'success']);
 
@@ -23,14 +27,17 @@ const props = defineProps({
 
 const { serviceId, isOpen } = toRefs(props);
 
+const cashBox = ref(JSON.parse(TokenService.getCashBox()))
+const zetReportId = ref(TokenService.getZetReportId())
 const usageData = ref(null)
 const loading = ref(false);
+const canPay = ref(false);
 
 const isDisabled = computed(() => form.value.payments.some(item => item?.amount > 0))
 
 const discountPrice = computed(() => {
   if (form.value.percentage) {
-    return usageData.value?.servicePrice / 100 * form.value.percentage
+    return (usageData.value?.servicePrice + (form.value.additionalPrice || 0)) / 100 * form.value.percentage
   } else if (form.value.fixed) {
     return form.value.fixed
   }
@@ -103,12 +110,14 @@ const success = async () => {
   setDefault();
 };
 
+const selectedCashBox = () => {
+  router.push(cashBox.value ? '/main/sale' : '/manage/cash-box')
+}
+
 const save = async () => {
   if (await validate()) {
     try {
       loading.value = true;
-
-      console.log(form.value);
 
       const payload = {
         id: props.serviceId,
@@ -118,8 +127,8 @@ const save = async () => {
           : form.value.fixed
             ? 'FIXED_AMOUNT'
             : 'NONE',
+        zetReportId: zetReportId.value,
         servicePrice: usageData.value?.servicePrice,
-        zetReportId: TokenService.getZetReportId(),
         payments: form.value.payments?.filter(item => item?.amount > 0),
         afterServicePrice: usageData.value?.servicePrice + (form.value?.additionalPrice || 0),
       };
@@ -177,11 +186,33 @@ const getPaymentTypeList = async () => {
   }
 }
 
+const checkCashBox = async () => {
+  if (!cashBox.value) return canPay.value = false
+
+  try {
+    const { data: response } = await ZetReportService.status(cashBox.value?.id);
+
+    if (response.data) {
+      canPay.value = true
+      zetReportId.value = response.data
+      TokenService.setZetReportId(response.data)
+    } else {
+      TokenService.removeZetReportId()
+      canPay.value = false
+    }
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
 watch(
   [serviceId, isOpen],
   () => {
     if (serviceId.value && isOpen.value) {
       setDefault()
+      checkCashBox()
       getUsageService()
       getPaymentTypeList()
     }
@@ -200,7 +231,7 @@ watch(
         {{ formatNumberWithSpaces(paymentAmount) }} SO'M
       </h2>
     </template>
-    <div class="grid grid-cols-12 gap-2">
+    <div v-if="canPay" class="grid grid-cols-12 gap-2">
       <CInputNumber size="large" v-model:value="form.percentage" class="col-span-6" :label="$t('discountPercentage')"
         :schema="v$.percentage" :disabled="isDisabled || form.fixed > 0 || loading">
         <template #suffix>
@@ -285,6 +316,16 @@ watch(
         </div>
       </div>
     </div>
+    <NButton v-else class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading"
+      @click="selectedCashBox">
+      <div class="flex flex-col justify-center items-center gap-4">
+        <div class="bg-warning rounded-full p-3">
+          <SvgIcon icon="typcn:warning" class="w-14 h-14 !text-white" />
+        </div>
+
+        <span class="text-2xl font-semibold">{{ $t(cashBox ? 'zReportNotOpened' : 'cashBoxNotSelected') }}</span>
+      </div>
+    </NButton>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">

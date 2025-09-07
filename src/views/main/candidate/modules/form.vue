@@ -10,7 +10,7 @@ import { LaboratoryTestNameService } from "@/services/main/laboratory-test-name.
 import { ContractorService } from '@/services/main/contractor.service';
 import { TokenService } from '@/services/token.service';
 import PaymentForm from '../modules/payment-form.vue';
-import { getSelectLabel } from '@/utils/helper';
+import { disableFutureDates, getSelectLabel } from '@/utils/helper';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { useRoute, useRouter } from 'vue-router';
@@ -41,7 +41,6 @@ const initialValue = {
   lastName: '',
   // position: '',
   firstName: '',
-  workplace: '',
   birthDate: '',
   parentName: '',
   phoneNumber: '',
@@ -68,7 +67,6 @@ const rules = {
   gender: { required },
   // position: { required },
   lastName: { required },
-  workplace: { required },
   firstName: { required },
   birthDate: { required },
   parentName: { required },
@@ -211,7 +209,6 @@ const setItem = (updateItem) => {
   // form.value.position = updateItem?.position || '';
   form.value.lastName = updateItem?.lastName || '';
   form.value.firstName = updateItem?.firstName || '';
-  form.value.workplace = updateItem?.workplace || '';
   form.value.birthDate = updateItem?.birthDate || '';
   form.value.parentName = updateItem?.parentName || '';
   form.value.phoneNumber = updateItem?.phoneNumber || '';
@@ -372,7 +369,7 @@ onMounted(() => {
         <CInput v-model:value="form.parentName" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('parentName')" :schema="v$.parentName" />
         <CDatepicker v-model:value="form.birthDate" :schema="v$.birthDate" :label="$t('birthDate')" clearable
-          class="col-span-12 md:col-span-4" />
+          class="col-span-12 md:col-span-4" :is-date-disabled="disableFutureDates" />
         <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
           :schema="v$.pinfl" v-maska="'##############'" />
         <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
@@ -383,7 +380,7 @@ onMounted(() => {
         <CSelect v-model:value="form.gender" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('gender')"
           :options="genderList" :schema="v$.gender" :render-label="item => $t(`${item?.name}`)" value-field="id" />
         <CSelect v-model:value="form.contractor.id" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('contractor')" :options="contractorList" :schema="v$.contractor.id"
+          :label="$t('BUYER')" :options="contractorList" :schema="v$.contractor.id"
           :render-label="item => item?.name" value-field="id" />
         <CInput v-model:value="form.address" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('address')" :schema="v$.address" />

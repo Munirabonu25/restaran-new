@@ -3,8 +3,10 @@ import { ref, toRefs, watch } from 'vue';
 import { helpers, required } from '@vuelidate/validators';
 import useVuelidate from '@vuelidate/core';
 import { CandidateService } from '@/services/main/candidate.service';
+import { ContractorService } from '@/services/main/contractor.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
+import { disableFutureDates } from '@/utils/helper';
 
 const emit = defineEmits(['cancel', 'success']);
 
@@ -21,6 +23,7 @@ const props = defineProps({
 const { item, isOpen } = toRefs(props);
 
 const genderList = [{ id: 'MALE', name: 'MALE' }, { id: 'FEMALE', name: 'FEMALE' }]
+const contractorList = ref([])
 const loading = ref(false);
 
 const passportFormat = helpers.withMessage(
@@ -36,12 +39,14 @@ const initialValue = {
   lastName: '',
   // position: '',
   firstName: '',
-  workplace: '',
   birthDate: '',
   parentName: '',
   phoneNumber: '',
-  passportNumber: '',
   photoBase64: null,
+  passportNumber: '',
+  contractor: {
+    id: null
+  },
 };
 
 const form = ref(jsonClone(initialValue));
@@ -53,7 +58,6 @@ const rules = {
   gender: { required },
   // position: { required },
   lastName: { required },
-  workplace: { required },
   firstName: { required },
   birthDate: { required },
   parentName: { required },
@@ -61,6 +65,9 @@ const rules = {
   passportNumber: {
     required,
     passportFormat
+  },
+  contractor: {
+    id: { required }
   },
 };
 
@@ -93,14 +100,7 @@ const save = async () => {
     try {
       loading.value = true;
 
-      const payload = {
-        ...form.value,
-        contractor: {
-          id: item.value?.contractor?.id
-        }
-      }
-
-      await CandidateService.create(payload);
+      await CandidateService.create(form.value);
 
       window.$message?.success($t(`messages.create`));
 
@@ -137,7 +137,6 @@ const setItem = (updateItem) => {
   // form.value.position = updateItem?.position || '';
   form.value.lastName = updateItem?.lastName || '';
   form.value.firstName = updateItem?.firstName || '';
-  form.value.workplace = updateItem?.workplace || '';
   form.value.birthDate = updateItem?.birthDate || '';
   form.value.parentName = updateItem?.parentName || '';
   form.value.phoneNumber = updateItem?.phoneNumber || '';
@@ -159,6 +158,28 @@ const getByPinfl = async (pinfl) => {
   }
 }
 
+const getContractorList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: '',
+        contractorType: 'BUYER'
+      }
+    }
+
+    const { data: response } = await ContractorService.list(payload);
+
+    contractorList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+
 watch(() => form.value.pinfl, () => {
   if (form.value.pinfl.length === 14) {
     getByPinfl(form.value.pinfl)
@@ -170,9 +191,14 @@ watch(
   () => {
     if (isOpen.value) {
       setDefault();
+      getContractorList()
 
       if (item.value?.id) {
         getUpdatingItem(item.value?.id);
+      }
+      if (item.value?.contractor?.id) {
+        form.value.contractor.id = item.value?.contractor?.id
+
       }
     }
   },
@@ -194,7 +220,7 @@ watch(
       <CInput v-model:value="form.parentName" :disabled="loading" class="col-span-12 md:col-span-4"
         :label="$t('parentName')" :schema="v$.parentName" />
       <CDatepicker v-model:value="form.birthDate" :schema="v$.birthDate" :label="$t('birthDate')" clearable
-        class="col-span-12 md:col-span-4" />
+        class="col-span-12 md:col-span-4" :is-date-disabled="disableFutureDates" />
       <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
         :schema="v$.pinfl" v-maska="'##############'" />
       <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
@@ -204,8 +230,9 @@ watch(
         :label="$t('phoneNumber')" :schema="v$.phoneNumber" v-maska="'+998 ## ### ## ##'" />
       <CSelect v-model:value="form.gender" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('gender')"
         :options="genderList" :schema="v$.gender" :render-label="item => $t(`${item?.name}`)" value-field="id" />
-      <CInput v-model:value="form.workplace" :disabled="loading" class="col-span-12 md:col-span-4"
-        :label="$t('workplace')" :schema="v$.workplace" />
+      <CSelect v-model:value="form.contractor.id" :disabled="loading" class="col-span-12 md:col-span-4"
+        :label="$t('BUYER')" :options="contractorList" :schema="v$.contractor.id" :render-label="item => item?.name"
+        value-field="id" />
       <CInput v-model:value="form.address" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('address')"
         :schema="v$.address" />
     </div>

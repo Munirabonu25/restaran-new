@@ -129,7 +129,6 @@ const viewItem = item => {
 <template>
   <NSpace vertical :size="16">
     <filters :search="search" />
-
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>
         <div class="flex items-center justify-between">

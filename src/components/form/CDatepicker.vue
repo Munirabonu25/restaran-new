@@ -13,6 +13,7 @@ const props = withDefaults(
     size?: string;
     placeholder?: string;
     errorText?: boolean
+    isDateDisabled?: any
   }>(),
   {
     label: '',
@@ -48,7 +49,7 @@ const id = Math.random().toString(36).substring(7);
       </div>
       <NDatePicker v-model:formatted-value="compVal" v-maska="'##.##.####'" type="date" :actions="null"
         format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('dateFormat')"
-        :status="schema?.$error ? 'error' : 'success'" :first-day-of-week="0" clearable />
+        :status="schema?.$error ? 'error' : 'success'" :first-day-of-week="0" clearable v-bind="props" />
     </label>
     <p v-if="schema?.$error && errorText" class="mt-[2px] text-sm text-error"
       :class="[size === 'small' ? 'text-xs' : '']">

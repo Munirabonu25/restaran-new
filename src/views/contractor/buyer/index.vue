@@ -63,7 +63,7 @@ const {
     {
       key: 'balance', title: $t('balance'), minWidth: 100,
       render(row) {
-        return formatNumberWithSpaces(`${row?.balance || ''}`)
+        return formatNumberWithSpaces(`${row?.balance}`)
       }
     },
 
@@ -178,8 +178,8 @@ const succesForm = () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
           @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 

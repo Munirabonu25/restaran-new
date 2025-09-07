@@ -140,12 +140,12 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-md" :title="$t(item ? 'update-laboratoryTestName' : 'add-laboratoryTestName')" :show="isOpen"
+  <NModal class="w-md" :title="$t(item ? 'update-cashBox' : 'add-cashBox')" :show="isOpen"
     preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')"
+      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')"
         :schema="v$.name" />
-      <CTreeSelect v-model:value="form.departmentId" :disabled="loading" class="col-span-12 md:col-span-4"
+      <CTreeSelect v-model:value="form.departmentId" :disabled="loading" class="col-span-12"
         :label="$t('department')" :options="departmentList" :schema="v$.departmentId"
         :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
     </div>

@@ -118,7 +118,7 @@ const getUpdatingItem = async id => {
     form.value.id = updateItem?.id;
     form.value.name = updateItem?.name || '';
     form.value.price = updateItem?.price || '';
-    form.value.orderNumber = updateItem?.orderNumber || '';
+    form.value.orderNumber = +updateItem?.orderNumber || '';
     form.value.forLaboratory = updateItem?.forLaboratory || false;
     form.value.applicableGender = updateItem?.applicableGender || '';
 
