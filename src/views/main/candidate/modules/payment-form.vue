@@ -89,6 +89,8 @@ const v$ = useVuelidate(rules, form, { $scope: false });
 const isBank = computed(() => form.value.payments?.find(item => item?.code?.toLowerCase() === 'bank')?.amount)
 
 const validate = async () => {
+  console.log(v$.value);
+
   return await v$.value.$validate();
 };
 
@@ -242,8 +244,8 @@ watch(
       <CInputNumber size="large" v-model:value="form.fixed" :disabled="isDisabled || form.percentage > 0 || loading"
         class="col-span-6" :label="$t('discountFixed')" :schema="v$.fixed" />
 
-      <CInput v-model:value="form.comment" :disabled="loading" class="col-span-12" :label="$t('comment')"
-        :schema="v$.comment" type="textarea" />
+      <CInput v-model:value="form.promotionComment" :disabled="loading" class="col-span-12" :label="$t('comment')"
+        :schema="v$.promotionComment" type="textarea" />
 
       <CInputNumber size="large" v-model:value="form.additionalPrice" class="col-span-12" :label="$t('additionalPrice')"
         :schema="v$.percentage" :disabled="isDisabled || loading">
