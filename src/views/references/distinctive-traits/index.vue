@@ -61,6 +61,7 @@ const {
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
           permission: 'update distinctive-traits',
+          tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -70,6 +71,7 @@ const {
           withConfirm: true,
           iconClass: '!text-error',
           permission: 'delete distinctive-traits',
+          tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
 

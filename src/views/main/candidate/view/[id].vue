@@ -182,17 +182,17 @@ onMounted(() => {
             </td>
             <td>
               <div class="flex items-center justify-center gap-2">
-                <ButtonIcon v-if="item?.paymentStatus === 'UNPAID' && $can('record payment')" size="small"
-                  icon="solar:card-bold-duotone" icon-class="!text-success"
-                  @click="activeItem = item, paymentFormModal = true" />
+                <ButtonIcon v-if="item?.paymentStatus === 'UNPAID' && $can('record payment')"
+                  icon="solar:card-bold-duotone" iconClass="!text-success" :tooltipContent="$t('paymentBtn')"
+                  @click="activeItem = item, paymentFormModal = true" size="small" />
 
                 <ButtonIcon
                   v-if="(item?.medicalExaminationStatus === 'UNDER_EXAMINATION' && !item?.laboratoryStatus) && $can('upload certificate')"
-                  size="small" icon="solar:cloud-upload-bold-duotone" icon-class="!text-primary"
-                  @click="activeItem = item, uploadFormModal = true" />
+                  icon="solar:cloud-upload-bold-duotone" iconClass="!text-primary" :tooltipContent="$t('paymentBtn')"
+                  @click="activeItem = item, uploadFormModal = true" size="small" />
 
-                <ButtonIcon v-if="item?.paymentStatus === 'PAID'" size="small" icon="solar:eye-bold-duotone"
-                  icon-class="!text-info" @click="print(item)" />
+                <ButtonIcon v-if="item?.paymentStatus === 'PAID'" icon="solar:eye-bold-duotone" iconClass="!text-info"
+                  :tooltipContent="$t('viewBtn')" @click="print(item)" size="small" />
               </div>
             </td>
           </tr>

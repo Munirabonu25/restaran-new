@@ -82,6 +82,7 @@ const {
           icon: 'solar:wallet-money-bold-duotone',
           iconClass: '!text-success',
           permission: 'create candidate',
+          tooltipContent: $t('balanceTopUpBtn'),
           onClick: () => {
             activeItem.value = { contractor: row }
             isOpen.value = 'balance-top-up-form'
@@ -93,6 +94,7 @@ const {
           icon: 'tabler:plus',
           iconClass: '!text-info',
           permission: 'create candidate',
+          tooltipContent: $t('addCandidateBtn'),
           onClick: () => {
             activeItem.value = { contractor: row }
             isOpen.value = 'candidate-form'
@@ -104,6 +106,7 @@ const {
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
           permission: 'update contractor',
+          tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -113,6 +116,7 @@ const {
           withConfirm: true,
           iconClass: '!text-error',
           permission: 'delete contractor',
+          tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
 

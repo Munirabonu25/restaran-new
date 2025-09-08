@@ -61,6 +61,7 @@ const {
           size: 'small',
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
+          tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -69,6 +70,7 @@ const {
           icon: 'solar:trash-bin-trash-bold-duotone',
           withConfirm: true,
           iconClass: '!text-error',
+          tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
 

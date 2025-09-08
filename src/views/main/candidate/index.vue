@@ -66,6 +66,7 @@ const {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
+          tooltipContent: $t('viewBtn'),
           onClick: () => viewItem(row)
         });
 
@@ -74,6 +75,7 @@ const {
           icon: 'tabler:plus',
           iconClass: '!text-info',
           permission: 'create candidate',
+          tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -83,6 +85,7 @@ const {
           withConfirm: true,
           iconClass: '!text-error',
           permission: 'delete candidate',
+          tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
 

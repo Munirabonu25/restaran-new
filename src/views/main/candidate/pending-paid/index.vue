@@ -107,7 +107,7 @@ const {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
-          vIf: false,
+          tooltipContent: $t('viewBtn'),
           onClick: () => viewItem(row)
         });
 
@@ -116,6 +116,7 @@ const {
           icon: 'solar:cloud-upload-bold-duotone',
           iconClass: '!text-primary',
           permission: 'upload certificate',
+          tooltipContent: $t('uploadBtn'),
           onClick: () => {
             activeItem.value = row
             uploadFormModal.value = true

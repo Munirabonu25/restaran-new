@@ -78,6 +78,7 @@ const {
           icon: 'material-symbols:check-rounded',
           iconClass: '!text-info',
           permission: 'certificate-issued',
+          tooltipContent: $t('acceptCertificateBtn'),
           onClick: () => {
             activeItem.value = row
             certificateFormModal.value = true

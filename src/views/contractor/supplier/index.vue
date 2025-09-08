@@ -73,6 +73,7 @@ const {
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
           permission: 'update contractor',
+          tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -82,6 +83,7 @@ const {
           withConfirm: true,
           iconClass: '!text-error',
           permission: 'delete contractor',
+          tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
 

@@ -81,6 +81,7 @@ const {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
+          tooltipContent: $t('viewBtn'),
           onClick: () => viewItem(row)
         });
 
@@ -89,6 +90,7 @@ const {
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
           permission: 'update income',
+          tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -98,6 +100,7 @@ const {
           withConfirm: true,
           iconClass: '!text-error',
           permission: 'delete income',
+          tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
 

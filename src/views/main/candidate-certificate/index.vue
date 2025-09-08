@@ -76,7 +76,7 @@ const {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
-          vIf: false,
+          tooltipContent: $t('viewBtn'),
           onClick: () => print(row)
         });
 

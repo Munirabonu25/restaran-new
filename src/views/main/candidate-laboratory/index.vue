@@ -85,6 +85,7 @@ const {
           icon: 'solar:cloud-upload-bold-duotone',
           iconClass: '!text-primary',
           permission: 'upload certificate',
+          tooltipContent: $t('uploadCertificateBtn'),
           onClick: () => {
             activeItem.value = row
             uploadFormModal.value = true

@@ -84,22 +84,23 @@ const {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
-          vIf: false,
+          tooltipContent: $t('viewBtn'),
           onClick: () => print(row)
         });
 
-        const cardBtn = row?.paymentStatus === 'UNPAID' && h(ButtonIcon, {
+        const paymentBtn = row?.paymentStatus === 'UNPAID' && h(ButtonIcon, {
           size: 'small',
           icon: 'solar:card-bold-duotone',
           iconClass: '!text-success',
           permission: 'record payment',
+          tooltipContent: $t('paymentBtn'),
           onClick: () => {
             activeItem.value = row
             paymentFormModal.value = true
           }
         });
 
-        return [viewBtn, cardBtn];
+        return [viewBtn, paymentBtn];
       }
     }
   ]

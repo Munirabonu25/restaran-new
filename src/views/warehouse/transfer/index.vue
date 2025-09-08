@@ -83,6 +83,7 @@ const {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
+          tooltipContent: $t('viewBtn'),
           onClick: () => viewItem(row)
         });
 
@@ -91,6 +92,7 @@ const {
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
           permission: 'update transfer',
+          tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -100,6 +102,7 @@ const {
           withConfirm: true,
           iconClass: '!text-error',
           permission: 'delete transfer',
+          tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
 

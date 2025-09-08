@@ -64,7 +64,8 @@ const {
           size: 'small',
           icon: 'lets-icons:save-fill',
           iconClass: '!text-success',
-          permission: 'update laboratory test-name',
+          // permission: 'update cash-box',
+          tooltipContent: $t('saveBtn'),
           onClick: () => {
             window.$message?.success($t(`messages.saved`));
             TokenService.setCashBox(JSON.stringify(row))
@@ -75,7 +76,8 @@ const {
           size: 'small',
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
-          permission: 'update laboratory test-name',
+          permission: 'update cash-box',
+          tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -84,7 +86,8 @@ const {
           icon: 'solar:trash-bin-trash-bold-duotone',
           withConfirm: true,
           iconClass: '!text-error',
-          permission: 'delete laboratory test-name',
+          permission: 'delete cash-box',
+          tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
 

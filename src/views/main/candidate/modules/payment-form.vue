@@ -224,7 +224,7 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-md" :show="isOpen" preset="card" @close="cancel">
+  <NModal class="w-xl" :show="isOpen" preset="card" @close="cancel">
     <template #header>
       <h2 class="mr-auto text-[18px] font-semibold">
         <span class="text-success">
@@ -256,12 +256,12 @@ watch(
 
       <div class="col-span-12 flex flex-col gap-2 mt-3">
         <div v-for="(item, index) in form.payments" :key="index" class="grid grid-cols-12 gap-2">
-          <div class="col-span-3 flex items-center justify-end">
+          <div class="col-span-4 flex items-center justify-end">
             <span class="font-semibold text-[18px]">
               {{ getSelectLabel(item, 'name', true) }}:
             </span>
           </div>
-          <div class="col-span-9 flex flex-row items-center gap-2">
+          <div class="col-span-8 flex flex-row items-center gap-2">
             <ButtonIcon :quaternary="false" type="success" size="small" icon="material-symbols:check-rounded"
               icon-class="!text-light" @click="item.amount = paymentAmount" :disabled="!paymentAmount" />
             <NInputNumber size="large" class="text-center" v-model:value="item.amount" clearable
