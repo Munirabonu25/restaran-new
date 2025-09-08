@@ -96,18 +96,19 @@ onMounted(() => {
           <p>{{ $t('department') }}</p>
 
           <div class="flex flex-row">
-            <ButtonIcon v-if="$can('create department')" size="small" icon="ic-round-plus" icon-class="!text-info"
+            <ButtonIcon v-if="$can('create department')" :tooltip-content="$t('addBtn')" size="small"
+              icon="ic-round-plus" icon-class="!text-info"
               @click="createOrUpdate(activeItem ? { parentId: activeItem?.id } : null)" />
 
-            <ButtonIcon v-if="$can('update department')" :disabled="!activeItem" size="small"
-              icon="solar:pen-bold-duotone" icon-class="!text-info" @click="createOrUpdate(activeItem)" />
+            <ButtonIcon v-if="$can('update department')" :tooltip-content="$t('updateBtn')" :disabled="!activeItem"
+              size="small" icon="solar:pen-bold-duotone" icon-class="!text-info" @click="createOrUpdate(activeItem)" />
 
-            <ButtonIcon v-if="$can('delete department')" withConfirm :disabled="!activeItem" size="small"
-              icon="solar:trash-bin-trash-bold-duotone" icon-class="!text-error"
+            <ButtonIcon v-if="$can('delete department')" :tooltip-content="$t('deleteBtn')" withConfirm
+              :disabled="!activeItem" size="small" icon="solar:trash-bin-trash-bold-duotone" icon-class="!text-error"
               :positiveClick="() => handleDelete(activeItem)" />
 
-            <ButtonIcon :disabled="!activeItem" size="small" icon="ic-round-close" icon-class="!text-warning"
-              @click="activeItem = null" />
+            <ButtonIcon :disabled="!activeItem" :tooltip-content="$t('closeBtn')" size="small" icon="ic-round-close"
+              icon-class="!text-warning" @click="activeItem = null" />
           </div>
         </div>
       </template>
