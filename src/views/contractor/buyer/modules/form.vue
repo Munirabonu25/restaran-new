@@ -32,7 +32,9 @@ const initialValue = {
   name: '',
   address: '',
   phoneNumber: '',
+  contractNumber: '',
   departmentId: null,
+  organizationInformation: '',
   // contractorType: '',
 
   status: "ACTIVE",
@@ -46,6 +48,8 @@ const rules = {
   address: { required },
   phoneNumber: { required },
   departmentId: { required },
+  contractNumber: { required },
+  organizationInformation: { required },
   // contractorType: { required },
 };
 
@@ -111,6 +115,8 @@ const getUpdatingItem = async id => {
     form.value.address = updateItem?.address || '';
     form.value.phoneNumber = updateItem?.phoneNumber || '';
     form.value.departmentId = updateItem?.departmentId || null;
+    form.value.contractNumber = updateItem?.contractNumber || '';
+    form.value.organizationInformation = updateItem?.organizationInformation || '';
     // form.value.contractorType = updateItem?.contractorType || '';
 
     form.value.status = updateItem?.status;
@@ -163,6 +169,9 @@ watch(
   <NModal class="w-md" :title="$t(item ? 'update-contractor' : 'add-contractor')" :show="isOpen" preset="card"
     @close="cancel">
     <div class="grid grid-cols-12 gap-2">
+      <CTreeSelect v-model:value="form.departmentId" :disabled="loading" class="col-span-12" :label="$t('department')"
+        :options="departmentList" :schema="v$.departmentId" :render-label="item => getSelectLabel(item, 'name')"
+        value-field="id" />
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')" :schema="v$.name" />
       <CInput v-model:value="form.inn" v-maska="'#######'" :disabled="loading" class="col-span-12" :label="$t('inn')"
         :schema="v$.inn" />
@@ -170,9 +179,10 @@ watch(
         :schema="v$.phoneNumber" v-maska="'+998 ## ### ## ##'" />
       <CInput v-model:value="form.address" :disabled="loading" class="col-span-12" :label="$t('address')"
         :schema="v$.address" />
-      <CTreeSelect v-model:value="form.departmentId" :disabled="loading" class="col-span-12" :label="$t('department')"
-        :options="departmentList" :schema="v$.departmentId" :render-label="item => getSelectLabel(item, 'name')"
-        value-field="id" />
+      <CInput v-model:value="form.contractNumber" :disabled="loading" class="col-span-12" :label="$t('contractNumber')"
+        :schema="v$.contractNumber" />
+      <CInput v-model:value="form.organizationInformation" :disabled="loading" class="col-span-12"
+        :label="$t('organizationInformation')" :schema="v$.organizationInformation" />
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">

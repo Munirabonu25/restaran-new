@@ -62,6 +62,8 @@ const {
         return $t(`${row?.contractorType}`)
       }
     },
+    { key: 'contractNumber', title: $t('contractNumber'), minWidth: 100 },
+    { key: 'organizationInformation', title: $t('organizationInformation'), minWidth: 100 },
 
     {
       key: 'operate',

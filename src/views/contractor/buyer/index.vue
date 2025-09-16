@@ -71,6 +71,8 @@ const {
         return formatNumberWithSpaces(`${row?.balance}`)
       }
     },
+    { key: 'contractNumber', title: $t('contractNumber'), minWidth: 100 },
+    { key: 'organizationInformation', title: $t('organizationInformation'), minWidth: 100 },
 
     {
       key: 'operate',
