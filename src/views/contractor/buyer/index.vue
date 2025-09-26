@@ -6,10 +6,11 @@ import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import ContractorForm from './modules/form.vue';
 import CandidateForm from '@/views/main/candidate/modules/form-modal.vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { formatNumberWithSpaces } from '@/utils/helper';
 import BalanceTopUpForm from './modules/balance-top-up-form.vue';
 
+const router = useRouter()
 const route = useRoute()
 
 const activeItem = ref(null);
@@ -79,11 +80,19 @@ const {
       title: $t('action'),
       align: 'center',
       render(row) {
+        const viewBtn = h(ButtonIcon, {
+          size: 'small',
+          icon: 'solar:eye-bold-duotone',
+          iconClass: '!text-info',
+          tooltipContent: $t('viewBtn'),
+          onClick: () => viewItem(row)
+        });
+
         const balanceTopUpBtn = h(ButtonIcon, {
           size: 'small',
           icon: 'solar:wallet-money-bold-duotone',
           iconClass: '!text-success',
-          permission: 'create candidate',
+          permission: 'balance top-up',
           tooltipContent: $t('balanceTopUpBtn'),
           onClick: () => {
             activeItem.value = { contractor: row }
@@ -122,7 +131,7 @@ const {
           positiveClick: () => handleDelete(row)
         });
 
-        return [balanceTopUpBtn, plusBtn, updateBtn, deleteBtn];
+        return [viewBtn, balanceTopUpBtn, plusBtn, updateBtn, deleteBtn];
       }
     }
   ]
@@ -153,6 +162,10 @@ const createOrUpdate = (item = null) => {
 
   isOpen.value = 'buyer-form';
 };
+
+const viewItem = item => {
+  router.push(`/contractor/buyer/view/${item?.id}`)
+}
 
 const succesForm = () => {
   if (activeItem.value) {

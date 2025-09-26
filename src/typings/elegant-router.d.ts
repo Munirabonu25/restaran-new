@@ -23,6 +23,7 @@ declare module "@elegant-router/types" {
     "check": "/check/:id";
     "contractor": "/contractor";
     "contractor_buyer": "/contractor/buyer";
+    "contractor_buyer_view": "/contractor/buyer/view/:id";
     "contractor_supplier": "/contractor/supplier";
     "document-setting": "/document-setting";
     "home": "/home";
@@ -150,6 +151,7 @@ declare module "@elegant-router/types" {
     | "login"
     | "check"
     | "contractor_buyer"
+    | "contractor_buyer_view"
     | "contractor_supplier"
     | "document-setting"
     | "home"

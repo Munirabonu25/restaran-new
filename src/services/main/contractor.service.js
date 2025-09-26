@@ -19,6 +19,9 @@ const ContractorService = {
   saldoBalanceTopUp: data => {
     return api.post(`/api/saldo/balance/top-up`, data)
   },
+  saldoContractorBalanceHistory: data => {
+    return api.post(`/api/saldo/contractor-balance-history`, data)
+  },
 }
 
 export { ContractorService }

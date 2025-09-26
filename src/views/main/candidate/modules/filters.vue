@@ -8,6 +8,10 @@ const props = defineProps({
   search: {
     type: Object
   },
+  hiddenContractor: {
+    type: Boolean,
+    default: false
+  }
 });
 
 const departmentList = ref([])
@@ -70,9 +74,9 @@ onMounted(() => {
         <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
           key-field="id" label-field="name" :placeholder="$t('department')" />
       </div>
-      <div class="col-span-12 md:col-span-4">
-        <NSelect v-model:value="search.contractorId" :placeholder="$t('BUYER')" :options="contractorList" label-field="name"
-          value-field="id" filterable clearable remote show-on-focus />
+      <div v-if="!hiddenContractor" class="col-span-12 md:col-span-4">
+        <NSelect v-model:value="search.contractorId" :placeholder="$t('BUYER')" :options="contractorList"
+          label-field="name" value-field="id" filterable clearable remote show-on-focus />
       </div>
     </div>
   </NCard>

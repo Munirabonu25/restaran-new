@@ -9,10 +9,16 @@ import filters from './modules/filters.vue';
 
 const router = useRouter()
 
+const props = defineProps({
+  contractorId: {
+    type: String
+  },
+});
+
 const search = ref({
   value: '',
   departmentId: null,
-  contractorId: null,
+  contractorId: props.contractorId || null,
 })
 
 const {
@@ -131,14 +137,15 @@ const viewItem = item => {
 
 <template>
   <NSpace vertical :size="16">
-    <filters :search="search" />
+    <filters :search="search" :hiddenContractor="props.contractorId" />
+
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>
         <div class="flex items-center justify-between">
           <p>{{ $t('candidate') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @add="createOrUpdate()"
-            @refresh="getData" :add-button="$can('registration candidate')" />
+            @refresh="getData" :add-button="props.contractorId ? false : $can('registration candidate')" />
         </div>
       </template>
 

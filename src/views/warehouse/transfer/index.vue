@@ -68,6 +68,7 @@ const {
       render(row) {
         const status = h(StatusTag, {
           item: row,
+          key: 'transfer',
           paramName: 'documentStatus',
         });
 
@@ -79,7 +80,7 @@ const {
       title: $t('action'),
       align: 'center',
       render(row) {
-        const viewBtn = row?.documentStatus === 'READY' && h(ButtonIcon, {
+        const viewBtn = h(ButtonIcon, {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
@@ -250,8 +251,8 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000"size="small" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
-          :pagination="false" bordered :single-line="false" />
+        <NDataTable :scroll-x="1000" size="small" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">
