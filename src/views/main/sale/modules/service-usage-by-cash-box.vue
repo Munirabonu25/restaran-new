@@ -93,13 +93,13 @@ const cancel = () => {
 };
 
 watch(
-  [isOpen],
+  [isOpen, search],
   () => {
     if (isOpen.value) {
       getData()
     }
   },
-  { immediate: true }
+  { immediate: true, deep: true }
 );
 </script>
 
