@@ -79,8 +79,8 @@ const optionsComp = computed(() => {
         <span v-if="schema?.required" class="text-error">*</span>
       </div>
       <NSelect :id="id" value-field="id" label-field="name" v-bind="props" v-model:value="compVal" filterable clearable
-        remote show-on-focus :status="schema?.$error ? 'error' : ''" :render-option="renderOption"
-        :options="optionsComp" @search="(s: string) => $emit('search', s)" />
+        show-on-focus :status="schema?.$error ? 'error' : ''" :render-option="renderOption" :options="optionsComp"
+        @search="(s: string) => $emit('search', s)" />
     </label>
     <p v-if="schema?.$error && errorText" class="mt-[2px] text-sm text-error"
       :class="[size === 'small' ? 'text-xs' : '']">

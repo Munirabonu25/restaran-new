@@ -219,7 +219,7 @@ onMounted(() => {
         </div>
         <div class="col-span-12 md:col-span-4">
           <NSelect v-model:value="search.roleId" :placeholder="$t('roles')" :options="roleList" label-field="name"
-            value-field="id" filterable clearable remote show-on-focus />
+            value-field="id" filterable clearable show-on-focus />
         </div>
       </div>
     </NCard>
