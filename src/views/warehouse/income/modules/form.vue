@@ -124,7 +124,7 @@ const getUpdatingItem = async id => {
 };
 
 const addItem = () => {
-  form.value.whDocumentItems.push({
+  form.value.whDocumentItems.unshift({
     count: '',
     itemId: null,
     priceSale: '',

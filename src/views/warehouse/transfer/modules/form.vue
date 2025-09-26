@@ -92,7 +92,7 @@ const setDefaultNewItem = () => {
 const addItem = () => {
   newItemV$.value.$touch();
   if (!newItemV$.value.$invalid) {
-    form.value.whDocumentItems.push({
+    form.value.whDocumentItems.unshift({
       item: newItem.value.item,
       count: newItem.value.count,
       priceSale: newItem.value.price,
@@ -285,12 +285,10 @@ onMounted(() => {
     </NCard>
 
     <NCard class="card-wrapper">
-      <pre>{{
-        newItemComputed }}</pre>
       <div class="grid grid-cols-12 gap-2">
         <CSelect v-model:value="newItem.itemId" :disabled="loading" :label="$t('item')" :options="itemList"
           :schema="newItemV$.itemId" :render-label="item => `${item?.name} / ${item?.remaining} / ${item?.priceSale}`"
-          value-field="value" class="col-span-12 md:col-span-4" @update:value="handleUpdateValue" />
+          value-field="value" class="col-span-12 md:col-span-4" @update:value="handleUpdateValue" filterable />
 
         <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-4" :label="$t('price')"
           :schema="newItemV$.price" />
@@ -325,9 +323,7 @@ onMounted(() => {
                 value-field="id" :error-text="false" />
             </td>
             <td>
-              <CDatepicker v-model:value="item.termOfItem"
-                :schema="v$.whDocumentItems.$each.$response.$data[index].termOfItem" :placeholder="$t('termOfItem')"
-                clearable :error-text="false" />
+              {{ item.termOfItem }}
             </td>
             <td>
               <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
