@@ -222,8 +222,8 @@ watch(
         :label="$t('parentName')" :schema="v$.parentName" />
       <CDatepicker v-model:value="form.birthDate" :schema="v$.birthDate" :label="$t('birthDate')" clearable
         class="col-span-12 md:col-span-4" :is-date-disabled="disableFutureDates" />
-      <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
-        :schema="v$.pinfl" v-maska="'##############'" />
+      <!-- <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
+        :schema="v$.pinfl" v-maska="'##############'" /> -->
       <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
         :label="$t('passportNumber')" :schema="v$.passportNumber"
         v-maska="{ mask: 'AA#######', tokens: { 'A': { pattern: /[A-Z]/ } } }" />

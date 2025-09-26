@@ -19,6 +19,8 @@ const props = defineProps({
   }
 });
 
+let baseUrl = import.meta.env.VITE_SERVICE_BASE_URL;
+
 const { serviceId, isOpen } = toRefs(props);
 
 const commissionMemberList = ref([])
@@ -135,6 +137,14 @@ const handleChange = (data) => {
   form.value.files = data?.fileList?.length ? data?.fileList?.map(item => item?.file) : null
 }
 
+const downloadFile = (url) => {
+  const link = document.createElement('a');
+  link.href = `${baseUrl}/${url}`;
+  link.download = `${baseUrl}/${url}`;
+  link.target = "_blank";
+  link.click();
+};
+
 const getUsageService = async () => {
   try {
     const { data: response } = await CandidateService.getUsageService(props.serviceId);
@@ -181,7 +191,45 @@ watch(
 <template>
   <NModal class="w-md" :title="usageData?.serviceTypeName" :show="isOpen" preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <template v-if="is86">
+      <div class="col-span-12">
+        <!-- Tibbiy ko‘rik fayllari -->
+        <div v-if="usageData?.fileUrls?.length">
+          <h3 class="mb-2 font-semibold">{{ $t('medicalExaminationFiles') }}</h3>
+          <div class="space-y-2">
+            <div v-for="(url, index) in usageData?.fileUrls" :key="index"
+              class="flex items-center justify-between border rounded ps-2 bg-gray-50 dark:bg-gray-800">
+              <div class="flex items-center flex-row space-x-2">
+                <SvgIcon icon="el:paper-clip" />
+                <span class="truncate">
+                  {{ $t('file') }} - {{ index + 1 }}
+                </span>
+              </div>
+              <ButtonIcon icon="solar:download-bold-duotone" iconClass="!text-success" :tooltipContent="$t('download')"
+                size="small" @click="downloadFile(url)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Laboratoriya fayllari -->
+        <div v-if="usageData?.laboratoryAnswerUrl?.length" class="mt-4">
+          <h3 class="mb-2 font-semibold">{{ $t('laboratoryFiles') }}</h3>
+          <div class="space-y-2">
+            <div v-for="(url, index) in usageData?.laboratoryAnswerUrl" :key="index"
+              class="flex items-center justify-between border rounded ps-2 bg-gray-50 dark:bg-gray-800">
+              <div class="flex items-center flex-row space-x-2">
+                <SvgIcon icon="el:paper-clip" />
+                <span class="truncate">
+                  {{ $t('file') }} - {{ index + 1 }}
+                </span>
+              </div>
+              <ButtonIcon icon="solar:download-bold-duotone" iconClass="!text-success" :tooltipContent="$t('download')"
+                size="small" @click="downloadFile(url)" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 border" />
+      <template v-if="!is86">
         <div class="col-span-12">
           <n-upload directory-dnd @change="handleChange" multiple>
             <n-upload-dragger :class="{ 'border-red-500 bg-red-50 dark:bg-red-900/20': v$.files?.$error }"

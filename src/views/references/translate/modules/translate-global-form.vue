@@ -153,6 +153,8 @@ onMounted(() => {
           :schema="v$.ru" />
         <CInput v-model:value="form.en" :disabled="loading" class="col-span-12" :label="$t('english')"
           :schema="v$.en" />
+
+        <NInput :placeholder="$t('code')" class="col-span-12" :value="textKey" disabled />
       </div>
       <template #footer>
         <div class="flex flex-row justify-end space-x-2">
