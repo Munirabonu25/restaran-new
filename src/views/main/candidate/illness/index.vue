@@ -40,7 +40,7 @@ const {
       }
     }
 
-    const { data: response } = await CandidateService.listServiceUsages(payload);
+    const { data: response } = await CandidateService.serviceUsageList(payload);
 
     return {
       data: {

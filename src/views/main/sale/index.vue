@@ -6,6 +6,7 @@ import { useRouter } from 'vue-router';
 import { $t } from '@/locales';
 import ZReportForm from './modules/z-report-form.vue';
 import XReport from './modules/x-report.vue';
+import ServiceUsageByCashBox from './modules/service-usage-by-cash-box.vue';
 
 const router = useRouter()
 
@@ -60,6 +61,16 @@ const getXReport = async () => {
 
     data.value = response.data
     isOpen.value = 'x-report'
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const getServiceUsageByCashBox = async () => {
+  try {
+    isOpen.value = 'service-usage-by-cash-box'
   } catch (error) {
     console.log(error);
 
@@ -134,12 +145,25 @@ const confirmAction = (type) => {
             </div>
           </NButton>
         </div>
+        <div class="col-span-12 md:col-span-4">
+          <NButton class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading"
+            @click="getServiceUsageByCashBox">
+            <div class="flex flex-col justify-center items-center gap-4">
+              <div class="bg-info rounded-full p-3">
+                <SvgIcon icon="solar:bill-list-bold-duotone" class="w-14 h-14 !text-white" />
+              </div>
+
+              <span class="text-2xl font-semibold">{{ $t('salesList') }}</span>
+            </div>
+          </NButton>
+        </div>
       </div>
     </template>
     <template v-else>
       <div class="grid grid-cols-12 gap-4">
         <div class="col-span-12 md:col-span-4 md:col-start-5">
-          <NButton class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading" @click="selectedCashBox">
+          <NButton class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading"
+            @click="selectedCashBox">
             <div class="flex flex-col justify-center items-center gap-4">
               <div class="bg-warning rounded-full p-3">
                 <SvgIcon icon="typcn:warning" class="w-14 h-14 !text-white" />
@@ -155,5 +179,7 @@ const confirmAction = (type) => {
     <ZReportForm :is-open="Boolean(isOpen === 'z-report-form')" :item="cashBox" @cancel="isOpen = false"
       @success="isOpen = false" />
     <XReport :is-open="Boolean(isOpen === 'x-report')" :data="data" @cancel="isOpen = false" />
+    <ServiceUsageByCashBox :is-open="Boolean(isOpen === 'service-usage-by-cash-box')" @cancel="isOpen = false"
+      :cashBoxId="cashBox?.id" />
   </div>
 </template>

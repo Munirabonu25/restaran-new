@@ -37,11 +37,14 @@ const CandidateService = {
   uploadAndIssued: (serviceId, data) => {
     return api.post(`/api/candidate/upload-and-issued/${serviceId}`, data)
   },
-  listServiceUsages: payload => {
-    return api.post('/api/candidate/list-service-usages', payload)
+  serviceUsageList: payload => {
+    return api.post('/api/candidate-service-usage/list', payload)
   },
   certificateIssued: (data) => {
     return api.post(`/api/candidate/certificate-issued`, data)
+  },
+  serviceUsageByCashBox: (data) => {
+    return api.post(`/api/candidate-service-usage/by-cash-box`, data)
   },
 }
 

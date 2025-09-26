@@ -33,7 +33,7 @@ const {
       search: search.value
     }
 
-    const { data: response } = await CandidateService.listServiceUsages(payload);
+    const { data: response } = await CandidateService.serviceUsageList(payload);
 
     return {
       data: {
