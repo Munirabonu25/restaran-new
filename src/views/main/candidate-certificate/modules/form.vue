@@ -229,7 +229,7 @@ watch(
         </div>
       </div>
       <div class="col-span-12 border" />
-      <template v-if="!is86">
+      <template v-if="is86">
         <div class="col-span-12">
           <n-upload directory-dnd @change="handleChange" multiple>
             <n-upload-dragger :class="{ 'border-red-500 bg-red-50 dark:bg-red-900/20': v$.files?.$error }"
