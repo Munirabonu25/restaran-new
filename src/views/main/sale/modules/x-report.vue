@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { getSelectLabel } from '@/utils/helper';
+import { formatNumberWithSpaces, getSelectLabel } from '@/utils/helper';
 import { $t } from '@/locales';
 
 const emit = defineEmits(['cancel', 'success']);
@@ -55,7 +55,7 @@ const cancel = () => {
                 {{ getSelectLabel(item, 'name') }}
               </td>
               <td>
-                {{ item?.value }}
+                {{ formatNumberWithSpaces(item?.value) }}
               </td>
             </tr>
           </tbody>
