@@ -3,6 +3,7 @@ import { CandidateService } from '@/services/main/candidate.service'
 import { useRoute, useRouter } from 'vue-router';
 import { onMounted, ref } from 'vue';
 import { computed } from 'vue';
+import { getSelectLabel } from '@/utils/helper';
 
 const router = useRouter()
 const route = useRoute()
@@ -104,7 +105,9 @@ onMounted(() => {
             </div>
             <div v-if="is86" class="col-span-3 flex flex-col">
               <span>Алохида белгилари</span>
-              <span class="font-medium">{{ usageData?.specialMarks }}</span>
+              <span class="font-medium">
+                {{usageData?.distinctiveTraits?.map(item => getSelectLabel(item, 'name', true))?.join(', ')}}
+              </span>
             </div>
           </div>
 
