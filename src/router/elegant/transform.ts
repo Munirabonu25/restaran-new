@@ -166,6 +166,7 @@ const routeMap: RouteMap = {
   "403": "/403",
   "404": "/404",
   "500": "/500",
+  "check": "/check/:id",
   "contractor": "/contractor",
   "contractor_buyer": "/contractor/buyer",
   "contractor_supplier": "/contractor/supplier",
@@ -210,6 +211,7 @@ const routeMap: RouteMap = {
   "references_service-type": "/references/service-type",
   "references_translate": "/references/translate",
   "report": "/report",
+  "report_certificate-expiring": "/report/certificate-expiring",
   "report_service-usage-count": "/report/service-usage-count",
   "sign": "/sign",
   "warehouse": "/warehouse",
@@ -223,8 +225,7 @@ const routeMap: RouteMap = {
   "warehouse_transfer": "/warehouse/transfer",
   "warehouse_transfer_create": "/warehouse/transfer/create",
   "warehouse_transfer_update": "/warehouse/transfer/update/:id",
-  "warehouse_transfer_view": "/warehouse/transfer/view/:id",
-  "check": "/check/:id"
+  "warehouse_transfer_view": "/warehouse/transfer/view/:id"
 };
 
 /**

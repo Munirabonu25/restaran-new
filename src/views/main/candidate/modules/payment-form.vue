@@ -7,6 +7,7 @@ import { CandidateService } from '@/services/main/candidate.service';
 import { ZetReportService } from '@/services/main/zet-report.service';
 import { TokenService } from '@/services/token.service';
 import { $t } from '@/locales';
+import { ContractorService } from '@/services/main/contractor.service';
 import { jsonClone } from '~/packages/utils/src';
 import { formatNumberWithSpaces, getSelectLabel } from '@/utils/helper';
 import { useRouter } from 'vue-router';
@@ -29,6 +30,7 @@ const { serviceId, isOpen } = toRefs(props);
 
 const cashBox = ref(JSON.parse(TokenService.getCashBox()))
 const zetReportId = ref(TokenService.getZetReportId())
+const contractorList = ref([])
 const usageData = ref(null)
 const loading = ref(false);
 const canPay = ref(false);
@@ -77,6 +79,10 @@ const rules = {
 
   additionalPrice: {
     minValue: minValue(0),
+  },
+
+  contractorId: {
+    required: requiredIf(() => isBank.value)
   },
 
   promotionComment: {
@@ -131,6 +137,7 @@ const save = async () => {
             : 'NONE',
         zetReportId: zetReportId.value,
         servicePrice: usageData.value?.servicePrice,
+        contractorId: isBank.value ? form.value.contractorId : null,
         payments: form.value.payments?.filter(item => item?.amount > 0),
         afterServicePrice: usageData.value?.servicePrice + (form.value?.additionalPrice || 0),
       };
@@ -159,6 +166,8 @@ const getUsageService = async () => {
       ...response.data,
       servicePrice: response.data?.laboratoryTestNames?.reduce((a, b) => a + (b?.price || 0), 0) + response.data?.laboratories?.reduce((a, b) => a + (b?.laboratoryServicePrice || 0), 0)
     };
+
+    form.value.contractorId = response.data?.candidate?.contractor?.id || null
   } catch (error) {
     console.log(error);
 
@@ -209,6 +218,27 @@ const checkCashBox = async () => {
   }
 }
 
+const getContractorList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: '',
+        contractorType: 'BUYER'
+      }
+    }
+
+    const { data: response } = await ContractorService.list(payload);
+
+    contractorList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
 watch(
   [serviceId, isOpen],
   () => {
@@ -216,6 +246,7 @@ watch(
       setDefault()
       checkCashBox()
       getUsageService()
+      getContractorList()
       getPaymentTypeList()
     }
   },
@@ -254,6 +285,10 @@ watch(
         </template>
       </CInputNumber>
 
+      <CSelect v-if="isBank" v-model:value="form.contractorId" :disabled="loading" class="col-span-12"
+        :label="$t('BUYER')" :options="contractorList" :schema="v$.contractorId" :render-label="item => item?.name"
+        value-field="id" />
+
       <div class="col-span-12 flex flex-col gap-2 mt-3">
         <div v-for="(item, index) in form.payments" :key="index" class="grid grid-cols-12 gap-2">
           <div class="col-span-4 flex items-center justify-end">
@@ -277,10 +312,10 @@ watch(
       </div>
 
       <div class="col-span-12 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] rounded-lg">
-        <div v-if="isBank" class="flex flex-row justify-between">
+        <!-- <div v-if="isBank" class="flex flex-row justify-between">
           <span>{{ $t('contractor') }}</span>
           <span class="text-info">{{ usageData?.candidate?.contractor?.name }}</span>
-        </div>
+        </div> -->
         <div class="flex flex-row justify-between">
           <span>{{ $t('service') }}</span>
           <span>{{ usageData?.serviceTypeName }}</span>

@@ -40,6 +40,17 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
+    name: 'check',
+    path: '/check/:id',
+    component: 'layout.blank$view.check',
+    props: true,
+    meta: {
+      title: 'check',
+      constant: true,
+      i18nKey: 'check'
+    }
+  },
+  {
     name: 'contractor',
     path: '/contractor',
     component: 'layout.base',
@@ -499,6 +510,15 @@ export const generatedRoutes: GeneratedRoute[] = [
     },
     children: [
       {
+        name: 'report_certificate-expiring',
+        path: '/report/certificate-expiring',
+        component: 'view.report_certificate-expiring',
+        meta: {
+          title: 'certificateExpiring',
+          i18nKey: 'certificateExpiring'
+        }
+      },
+      {
         name: 'report_service-usage-count',
         path: '/report/service-usage-count',
         component: 'view.report_service-usage-count',
@@ -631,16 +651,5 @@ export const generatedRoutes: GeneratedRoute[] = [
         ]
       }
     ]
-  },
-  {
-    name: 'check',
-    path: '/check/:id',
-    component: 'layout.blank$view.check',
-    props: true,
-    meta: {
-      title: 'check',
-      constant: true,
-      i18nKey: 'check'
-    }
   }
 ];

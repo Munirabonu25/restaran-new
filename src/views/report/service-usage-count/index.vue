@@ -1,9 +1,8 @@
 <script setup>
 import { h, ref, watch } from 'vue';
 import { ReportService } from '@/services/main/report.service';
-import { useTable, useTableOperate } from '@/hooks/common/table';
+import { useTable } from '@/hooks/common/table';
 import { $t } from '@/locales';
-import ButtonIcon from '@/components/custom/button-icon.vue';
 
 const search = ref({
   endDate: null,
@@ -79,8 +78,8 @@ watch(search.value, () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
           @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 

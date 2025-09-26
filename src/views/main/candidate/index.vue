@@ -138,7 +138,7 @@ const viewItem = item => {
           <p>{{ $t('candidate') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @add="createOrUpdate()"
-            @refresh="getData" :add-button="$can('registration contractor')" />
+            @refresh="getData" :add-button="$can('registration candidate')" />
         </div>
       </template>
 

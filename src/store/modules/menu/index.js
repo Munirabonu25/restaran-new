@@ -378,6 +378,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             icon: 'solar:document-bold-duotone',
           }
         },
+        {
+          name: 'report_certificate-expiring',
+          path: '/report/certificate-expiring',
+          meta: {
+            title: 'certificateExpiring',
+            i18nKey: 'certificateExpiring',
+            permission: 'view report certificate-expiration',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
       ]
     },
   ])

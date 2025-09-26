@@ -55,6 +55,14 @@ const {
     { key: 'index', title: $t('index'), width: 64 },
     { key: 'username', title: $t('username'), minWidth: 100 },
     {
+      key: 'fullName',
+      title: $t('fullName'),
+      minWidth: 100,
+      render(row) {
+        return `${row?.employeeLastName || ''} ${row?.employeeFirstName || ''} ${row?.employeeParentName || ''}`;
+      }
+    },
+    {
       key: 'roles',
       title: $t('role.multiple'),
       minWidth: 100,
@@ -227,8 +235,8 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
           @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 

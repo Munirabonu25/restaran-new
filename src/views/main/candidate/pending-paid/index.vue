@@ -90,10 +90,10 @@ const {
           NTag,
           {
             bordered: false,
-            type: row?.laboratoryStatus === 'IN_LABORATORY' ? 'warning' : item?.laboratoryStatus === 'COMPLETED' ? 'info' : 'success'
+            type: row?.laboratoryStatus === 'IN_LABORATORY' ? 'warning' : row?.laboratoryStatus === 'COMPLETED' ? 'info' : 'success'
           },
           {
-            default: () => $t(row?.laboratoryStatus || row?.medicalExaminationStatus)
+            default: () => $t(`${row?.laboratoryStatus || row?.medicalExaminationStatus}`)
           }
         )
       }

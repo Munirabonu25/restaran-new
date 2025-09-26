@@ -44,7 +44,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <div class="h-[60vh]">
+    <div class="h-[70vh]">
       <iframe :src="`${baseUrl}/${usageData?.laboratoryAnswerUrl?.[0]}`" type="" class="w-full h-full" />
     </div>
 

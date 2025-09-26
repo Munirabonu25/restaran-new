@@ -9,7 +9,6 @@ import { ServiceTypeService } from "@/services/main/service-type.service";
 import { LaboratoryTestNameService } from "@/services/main/laboratory-test-name.service";
 import { ContractorService } from '@/services/main/contractor.service';
 import { TokenService } from '@/services/token.service';
-import PaymentForm from '../modules/payment-form.vue';
 import { disableFutureDates, getSelectLabel } from '@/utils/helper';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
@@ -76,7 +75,7 @@ const rules = {
     passportFormat
   },
   contractor: {
-    id: { required }
+    id: {}
   },
 
   service: {
@@ -370,8 +369,8 @@ onMounted(() => {
           :label="$t('parentName')" :schema="v$.parentName" />
         <CDatepicker v-model:value="form.birthDate" :schema="v$.birthDate" :label="$t('birthDate')" clearable
           class="col-span-12 md:col-span-4" :is-date-disabled="disableFutureDates" />
-        <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
-          :schema="v$.pinfl" v-maska="'##############'" />
+        <!-- <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
+          :schema="v$.pinfl" v-maska="'##############'" /> -->
         <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('passportNumber')" :schema="v$.passportNumber"
           v-maska="{ mask: 'AA#######', tokens: { 'A': { pattern: /[A-Z]/ } } }" />
@@ -380,8 +379,8 @@ onMounted(() => {
         <CSelect v-model:value="form.gender" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('gender')"
           :options="genderList" :schema="v$.gender" :render-label="item => $t(`${item?.name}`)" value-field="id" />
         <CSelect v-model:value="form.contractor.id" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('BUYER')" :options="contractorList" :schema="v$.contractor.id"
-          :render-label="item => item?.name" value-field="id" />
+          :label="$t('BUYER')" :options="contractorList" :schema="v$.contractor.id" :render-label="item => item?.name"
+          value-field="id" />
         <CInput v-model:value="form.address" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('address')" :schema="v$.address" />
 
