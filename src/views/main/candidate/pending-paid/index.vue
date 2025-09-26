@@ -62,7 +62,7 @@ const {
     {
       key: 'laboratoryTime', title: $t('laboratoryTime'), minWidth: 100,
       render(row) {
-        return `${row?.laboratoryReceivedDate || ''} / ${row?.laboratoryCompletedDate || ''}`
+        return `${row?.laboratoryCompletedDate || ''}`
       }
     },
     {

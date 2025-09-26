@@ -193,19 +193,18 @@ watch(
     <div class="grid grid-cols-12 gap-2">
       <div class="col-span-12">
         <!-- Tibbiy ko‘rik fayllari -->
-        <div v-if="usageData?.fileUrls?.length">
+        <div v-if="usageData?.certificateUrl">
           <h3 class="mb-2 font-semibold">{{ $t('medicalExaminationFiles') }}</h3>
           <div class="space-y-2">
-            <div v-for="(url, index) in usageData?.fileUrls" :key="index"
-              class="flex items-center justify-between border rounded ps-2 bg-gray-50 dark:bg-gray-800">
+            <div class="flex items-center justify-between border rounded ps-2 bg-gray-50 dark:bg-gray-800">
               <div class="flex items-center flex-row space-x-2">
                 <SvgIcon icon="el:paper-clip" />
                 <span class="truncate">
-                  {{ $t('file') }} - {{ index + 1 }}
+                  {{ $t('file') }} - 1
                 </span>
               </div>
               <ButtonIcon icon="solar:download-bold-duotone" iconClass="!text-success" :tooltipContent="$t('download')"
-                size="small" @click="downloadFile(url)" />
+                size="small" @click="downloadFile(usageData?.certificateUrl)" />
             </div>
           </div>
         </div>

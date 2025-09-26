@@ -74,8 +74,8 @@ export const generatedRoutes: GeneratedRoute[] = [
             path: '/contractor/buyer/view/:id',
             component: 'view.contractor_buyer_view',
             meta: {
-              title: 'contractor_buyer_view',
-              i18nKey: 'contractor_buyer_view'
+              title: 'contractorBuyerView',
+              i18nKey: 'contractorBuyerView'
             }
           }
         ]
