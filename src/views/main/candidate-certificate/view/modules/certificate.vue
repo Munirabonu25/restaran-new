@@ -1,35 +1,60 @@
 <script setup>
+import { ref, onMounted } from "vue";
+import QRCodeStyling from "qr-code-styling";
 
 const props = defineProps({
-  usageData: {
-    type: Object
-  },
+  usageData: Object,
 });
 
 let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
+const qrRef = ref(null);
 
+onMounted(() => {
+  const qrCode = new QRCodeStyling({
+    width: 150,
+    height: 150,
+    data: `${qrUrl}/check/${props.usageData?.uuid}`,
+    image: "/logo-full.png",
+    dotsOptions: {
+      color: "#333333",
+      type: "rounded"
+    },
+    backgroundOptions: {
+      color: "#ffffff"
+    },
+    cornersSquareOptions: {
+      color: "#000000",
+      type: "extra-rounded"
+    },
+    cornersDotOptions: {
+      color: "#2563eb"
+    }
+  });
+
+  qrCode.append(qrRef.value);
+});
 </script>
 
 <template>
   <div class="shadow-md"
-    style="width: 200mm;background-color: #fff; padding:16px; color:#000; display:flex; flex-direction:column; justify-content:space-between; height:1060px; font-family:Arial, sans-serif;">
+    style="width: 200mm;background-color: #fff; padding:16px; color:#000; display:flex; flex-direction:column; justify-content:space-between; height:1040px; font-family:Arial, sans-serif;">
     <div>
       <!-- Header -->
       <div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center;">
         <div style="width:320px; font-size:20px; font-weight:normal;">
-          "ТОШКЕНТ ШАХАР СОГЛИКНИ САКЛАШ ТИББИЙ КЎРИК" МЧЖ
+          "ТОШКЕНТ ШАҲАР СОҒЛИҚНИ САҚЛАШ ТИББИЙ КЎРИК" МЧЖ
         </div>
-        <img alt="Tibbiy ko'rik" style="width:200px;" src="/logo-full.png" />
+        <img alt="Tibbiy ko‘rik" style="width:200px;" src="/logo-full.png" />
       </div>
 
       <!-- Title -->
       <div
         style="text-align:center; font-size:18px; font-weight:normal; margin-top:32px; width:440px; margin-left:auto; margin-right:auto;">
-        Тиббий кўрикдан отказиш натижалари бўйича
+        Тиббий кўрикдан ўтказиш натижалари бўйича
       </div>
       <div
         style="text-align:center; font-size:18px; font-weight:bold; margin-top:16px; margin-left:auto; margin-right:auto;">
-        МАЛУМОТНОМА
+        МАЪЛУМОТНОМА
       </div>
       <div
         style="text-align:center; font-size:18px; font-weight:bold; margin-top:16px; margin-left:auto; margin-right:auto;">
@@ -54,7 +79,7 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
         </div>
 
         <div style="grid-column: span 4; display: flex; flex-direction: row; align-items: center;">
-          Паспорт / ID карта серия ва раками
+          Паспорт / ID-карта серия ва рақами
         </div>
         <div style="grid-column: span 8;">
           <div class="print-bg">
@@ -118,7 +143,7 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
       <!-- Expire Date -->
       <div
         style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; margin-top:24px;">
-        <span style="font-size:18px; font-weight:normal;">Ушбу маълумотнинг амал қилиш муддати</span>
+        <span style="font-size:18px; font-weight:normal;">Ушбу маълумотноманинг амал қилиш муддати</span>
         <span style="font-size:18px; font-weight:500;">
           {{ usageData?.certificateExpireDate }} гача
         </span>
@@ -129,9 +154,7 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
         style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; margin-top:24px;">
         <span style="font-size:18px; font-weight:normal;">Комиссия раиси Ф.И.О</span>
         <span style="font-size:18px; font-weight:500;">
-          {{ `${usageData?.commissionMember?.lastName || ''} ${usageData?.commissionMember?.firstName
-            ||
-            ''}
+          {{ `${usageData?.commissionMember?.lastName || ''} ${usageData?.commissionMember?.firstName || ''}
           ${usageData?.commissionMember?.parentName || ''}` }}
         </span>
       </div>
@@ -139,9 +162,8 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
 
     <!-- Footer -->
     <div style="display:flex; flex-direction:row; align-items:center; gap:16px;">
-      <div style="min-width: 130px; min-height: 130px;">
-        <n-qr-code :value="`${qrUrl}/check/${usageData?.uuid}`"
-          style="padding: 0px !important; min-width: 100%; min-height: 100%;" :size="130" />
+      <div style="min-width: 150px; min-height: 150px; max-width: 150px; max-height: 150px;">
+        <div ref="qrRef"></div>
       </div>
 
       <span style="font-size:40px; color:#9ca3af; font-weight:500;">
@@ -149,10 +171,9 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
       </span>
 
       <div style="display:flex; white-space: wrap; font-size:14px; line-height:1.4;">
-        QR-код сканер қилинганда, ушбу ҳужжатнинг нусхаси “ТОШКЕНТ ШАҲАР СОҒЛИҚНИ САКЛАШ ТИББИЙ КЎРИК”
-        МЧЖнинг
-        расмий ахборот ресурсидан tshtk.uz домени орқали генерация қилинади. 083/х шаклидаги тиббий
-        маълумотнома.
+        QR-код сканер қилинганда, ушбу ҳужжатнинг нусхаси “ТОШКЕНТ ШАҲАР СОҒЛИҚНИ САҚЛАШ ТИББИЙ КЎРИК”
+        МЧЖнинг расмий ахборот ресурсидан tshtk.uz домени орқали генерация қилинади.
+        083/Х шаклидаги тиббий маълумотнома.
       </div>
     </div>
   </div>
@@ -166,11 +187,18 @@ let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+  }
+
   .print-bg {
     -webkit-print-color-adjust: exact !important;
-    /* Chrome / Safari */
     color-adjust: exact !important;
-    /* Firefox */
     print-color-adjust: exact !important;
   }
 }

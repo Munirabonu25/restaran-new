@@ -80,7 +80,7 @@ const { onDeleted } = useTableOperate(getData);
 
 const handleDelete = async item => {
   try {
-    await UserService.delete(item?.id);
+    await RoleService.delete(item?.id);
 
     onDeleted();
 

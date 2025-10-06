@@ -13,6 +13,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         title: 'home',
         i18nKey: 'home',
         icon: 'mdi:monitor-dashboard',
+        permission: 'view dashboard',
       }
     },
     {
@@ -273,7 +274,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           meta: {
             title: 'translate',
             i18nKey: 'translate',
-            // permission: 'view language',
+            permission: 'view translation',
             icon: 'heroicons:language',
           }
         },

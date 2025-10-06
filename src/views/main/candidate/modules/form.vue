@@ -9,7 +9,7 @@ import { ServiceTypeService } from "@/services/main/service-type.service";
 import { LaboratoryTestNameService } from "@/services/main/laboratory-test-name.service";
 import { ContractorService } from '@/services/main/contractor.service';
 import { TokenService } from '@/services/token.service';
-import { disableFutureDates, getSelectLabel } from '@/utils/helper';
+import { disableFutureDates, formatNumberWithSpaces, getSelectLabel } from '@/utils/helper';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { useRoute, useRouter } from 'vue-router';
@@ -392,11 +392,11 @@ onMounted(() => {
 
         <CSelect v-model:value="form.service.laboratoryTestNameIds" :disabled="loading"
           class="col-span-12 md:col-span-4" :label="$t('laboratoryTestName')" :options="laboratoryTestNameList"
-          :schema="v$.service.laboratoryTestNameIds" :render-label="item => item?.name" value-field="id" multiple />
+          :schema="v$.service.laboratoryTestNameIds" :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
 
         <CSelect v-model:value="form.service.laboratories" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('laboratories')" :options="laboratoryServiceTypeList" :schema="v$.service.laboratories"
-          :render-label="item => item?.name" value-field="id" multiple />
+          :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
 
         <!-- <div class="col-span-12 md:col-span-4">
           <label>
