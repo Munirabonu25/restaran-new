@@ -3,7 +3,6 @@ import { h, onMounted, ref, watch } from 'vue';
 import { useTable, useTableOperate } from '@/hooks/common/table';
 import { DepartmentService } from '@/services/main/department.service';
 import { ReportService } from '@/services/main/report.service';
-import { ContractorService } from '@/services/main/contractor.service';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
@@ -12,7 +11,6 @@ const router = useRouter()
 
 const activeTab = ref('expiring')
 const departmentList = ref([])
-const contractorList = ref([]);
 
 const search = ref({
   value: '',
@@ -121,30 +119,8 @@ const getDepartmentList = async () => {
   }
 }
 
-const getContractorList = async () => {
-  try {
-    const payload = {
-      page: 0,
-      limit: 1000,
-      search: {
-        value: '',
-        contractorType: 'SUPPLIER'
-      }
-    }
-
-    const { data: response } = await ContractorService.list(payload);
-
-    contractorList.value = response.data.list;
-  } catch (error) {
-    console.log(error);
-
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
-  }
-}
-
 onMounted(() => {
   getDepartmentList()
-  getContractorList()
 })
 </script>
 

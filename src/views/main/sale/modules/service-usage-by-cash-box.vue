@@ -77,6 +77,11 @@ const {
       render: (row) => formatNumberWithSpaces(row?.afterServicePrice)
     },
     {
+      key: 'promotionAmount', title: $t('promotionAmount'), minWidth: 100,
+      render: (row) => row?.promotionType === 'PERCENTAGE' ? `${row?.promotionAmount || 0}%` : formatNumberWithSpaces(row?.promotionAmount)
+    },
+    { key: 'promotionComment', title: $t('promotionComment'), minWidth: 100 },
+    {
       key: 'payments', title: $t('payments'), minWidth: 100,
       render: (row) => {
         const payments = row?.payments || [];

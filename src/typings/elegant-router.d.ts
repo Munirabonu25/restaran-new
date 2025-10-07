@@ -76,6 +76,7 @@ declare module "@elegant-router/types" {
     "warehouse_income_view": "/warehouse/income/view/:id";
     "warehouse_item": "/warehouse/item";
     "warehouse_item-category": "/warehouse/item-category";
+    "warehouse_min-max": "/warehouse/min-max";
     "warehouse_report": "/warehouse/report";
     "warehouse_transfer": "/warehouse/transfer";
     "warehouse_transfer_create": "/warehouse/transfer/create";
@@ -198,6 +199,7 @@ declare module "@elegant-router/types" {
     | "warehouse_income_view"
     | "warehouse_item-category"
     | "warehouse_item"
+    | "warehouse_min-max"
     | "warehouse_report"
     | "warehouse_transfer_create"
     | "warehouse_transfer"

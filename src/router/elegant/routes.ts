@@ -615,6 +615,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'warehouse_min-max',
+        path: '/warehouse/min-max',
+        component: 'view.warehouse_min-max',
+        meta: {
+          title: 'minMaxValue',
+          i18nKey: 'minMaxValue'
+        }
+      },
+      {
         name: 'warehouse_report',
         path: '/warehouse/report',
         component: 'view.warehouse_report',

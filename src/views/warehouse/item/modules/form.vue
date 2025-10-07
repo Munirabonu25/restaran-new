@@ -1,9 +1,10 @@
 <script setup>
 import { ref, toRefs, watch } from 'vue';
-import { required } from '@vuelidate/validators';
+import { helpers, maxValue, required } from '@vuelidate/validators';
 import useVuelidate from '@vuelidate/core';
 import { ItemCategoryService } from '@/services/main/item-category.service';
 import { ItemService } from '@/services/main/item.service';
+import { DepartmentService } from '@/services/main/department.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { getSelectLabel } from '@/utils/helper';
@@ -23,6 +24,7 @@ const props = defineProps({
 const { item, isOpen } = toRefs(props);
 
 const itemCategoryList = ref([])
+const departmentList = ref([])
 const loading = ref(false);
 
 const initialValue = {
@@ -30,6 +32,7 @@ const initialValue = {
   category: {
     id: null
   },
+  itemMinMaxValues: [],
 
   status: "ACTIVE",
 };
@@ -39,6 +42,13 @@ const form = ref(jsonClone(initialValue));
 const rules = {
   name: { required },
   category: { id: { required } },
+  itemMinMaxValues: {
+    $each: helpers.forEach({
+      minValue: { required },
+      maxValue: { required },
+      departmentId: { required },
+    })
+  }
 };
 
 const v$ = useVuelidate(rules, form, { $scope: false });
@@ -95,6 +105,7 @@ const getUpdatingItem = async id => {
     form.value.id = updateItem?.id;
     form.value.name = updateItem?.name || '';
     form.value.category.id = updateItem?.category?.id || null;
+    form.value.itemMinMaxValues = updateItem?.itemMinMaxValues || [];
 
     form.value.status = updateItem?.status;
   } catch (error) {
@@ -104,6 +115,18 @@ const getUpdatingItem = async id => {
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
   }
 };
+
+const addItem = () => {
+  form.value.itemMinMaxValues.push({
+    minValue: '',
+    maxValue: '',
+    departmentId: null,
+  })
+}
+
+const removeItem = (index) => {
+  form.value.itemMinMaxValues.splice(index, 1)
+}
 
 const getItemCategoryList = async () => {
   try {
@@ -123,6 +146,26 @@ const getItemCategoryList = async () => {
   }
 }
 
+const getDepartmentList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: ''
+      }
+    }
+
+    const { data: response } = await DepartmentService.list(payload);
+
+    departmentList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
 watch(
   [item, isOpen],
   () => {
@@ -134,6 +177,7 @@ watch(
       }
 
       getItemCategoryList()
+      getDepartmentList()
     }
   },
   { immediate: true }
@@ -141,12 +185,59 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-md" :title="$t(item ? 'update-item' : 'add-item')" :show="isOpen" preset="card" @close="cancel">
+  <NModal class="w-4xl" :title="$t(item ? 'update-item' : 'add-item')" :show="isOpen" preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CTreeSelect v-model:value="form.category.id" :disabled="loading" class="col-span-12" :label="$t('itemCategory')"
+      <CTreeSelect v-model:value="form.category.id" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('itemCategory')"
         :options="itemCategoryList" :schema="v$.category.id" :render-label="item => getSelectLabel(item, 'name')"
         value-field="id" />
-      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')" :schema="v$.name" />
+      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')" :schema="v$.name" />
+
+      <n-table :single-line="false" class="col-span-12">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>{{ $t('minValue') }}</th>
+            <th>{{ $t('maxValue') }}</th>
+            <th>{{ $t('department') }}</th>
+            <th style="text-align: center;">{{ $t('actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template v-if="form.itemMinMaxValues?.length">
+            <tr v-for="(item, index) in form.itemMinMaxValues" :key="index">
+              <td>{{ index + 1 }}</td>
+              <td>
+                <CInputNumber v-model:value="item.minValue" :disabled="loading" :placeholder="$t('minValue')"
+                  :schema="v$.itemMinMaxValues.$each.$response.$data[index].minValue" :error-text="false" />
+              </td>
+              <td>
+                <CInputNumber v-model:value="item.maxValue" :disabled="loading" :placeholder="$t('maxValue')"
+                  :schema="v$.itemMinMaxValues.$each.$response.$data[index].maxValue" :error-text="false" />
+              </td>
+              <td>
+                <CTreeSelect v-model:value="item.departmentId" :disabled="loading" :options="departmentList"
+                  :schema="v$.itemMinMaxValues.$each.$response.$data[index].departmentId"
+                  :render-label="item => getSelectLabel(item, 'name')" value-field="id" :error-text="false" />
+              </td>
+              <td class="flex flex-row justify-center">
+                <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
+                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
+                  :disabled="form.itemMinMaxValues?.length === 1" />
+              </td>
+            </tr>
+          </template>
+          <template v-else>
+            <tr>
+              <td colspan="100">
+                <NButton class="w-full" size="medium" strong secondary type="primary" :loading="loading"
+                  @click="addItem">
+                  {{ $t('addMinMaxValue') }}
+                </NButton>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </n-table>
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">

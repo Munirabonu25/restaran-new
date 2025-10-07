@@ -16,8 +16,10 @@ const props = withDefaults(
     medium?: boolean;
     multiple?: boolean;
     small?: boolean;
+    errorText?: boolean
   }>(),
   {
+    errorText: true,
     medium: true
   }
 );
@@ -70,7 +72,7 @@ const findElementById = (tree: any, id: string) => {
       <NTreeSelect :id="id" v-bind="props" v-model:value="compVal" filterable clearable remote key-field="id"
         label-field="name" :status="schema?.$error ? 'error' : ''" />
     </label>
-    <p v-if="schema?.$error" class="mt-[2px] text-sm text-error" :class="[size === 'small' ? 'text-xs' : '']">
+    <p v-if="schema?.$error && errorText" class="mt-[2px] text-sm text-error" :class="[size === 'small' ? 'text-xs' : '']">
       {{ $t('error.empty') }}
     </p>
   </div>

@@ -108,7 +108,7 @@ onMounted(() => {
             key-field="id" label-field="name" :placeholder="$t('department')" />
         </div>
         <div class="col-span-12 md:col-span-4">
-          <NTreeSelect :options="departmentList" v-model:value="search.itemCategoryIds" filterable clearable multiple
+          <NTreeSelect :options="itemCategoryList" v-model:value="search.itemCategoryIds" filterable clearable multiple
             key-field="id" label-field="name" :placeholder="$t('itemCategory')" />
         </div>
 

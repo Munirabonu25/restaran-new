@@ -129,6 +129,7 @@ const save = async () => {
 
       const payload = {
         id: props.serviceId,
+        promotionComment: form.value.promotionComment,
         promotionAmount: form.value.percentage || form.value.fixed || null,
         promotionType: form.value.percentage
           ? 'PERCENTAGE'

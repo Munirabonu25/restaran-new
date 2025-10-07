@@ -207,6 +207,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
+          name: 'warehouse_min-max',
+          path: '/warehouse/min-max',
+          meta: {
+            title: 'minMaxValue',
+            permission: 'view min-max-value',
+            i18nKey: 'minMaxValue',
+            icon: 'solar:pipette-bold-duotone',
+          }
+        },
+        {
           name: 'document-setting',
           path: '/document-setting',
           meta: {

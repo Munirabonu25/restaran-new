@@ -69,6 +69,7 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   warehouse_income_view: () => import("@/views/warehouse/income/view/[id].vue"),
   "warehouse_item-category": () => import("@/views/warehouse/item-category/index.vue"),
   warehouse_item: () => import("@/views/warehouse/item/index.vue"),
+  "warehouse_min-max": () => import("@/views/warehouse/min-max/index.vue"),
   warehouse_report: () => import("@/views/warehouse/report/index.vue"),
   warehouse_transfer_create: () => import("@/views/warehouse/transfer/create/index.vue"),
   warehouse_transfer: () => import("@/views/warehouse/transfer/index.vue"),
