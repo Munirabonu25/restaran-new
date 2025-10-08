@@ -9,7 +9,7 @@ import { WdTransferService } from '@/services/main/wd-transfer.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { useRoute, useRouter } from 'vue-router';
-import { getSelectLabel } from '@/utils/helper';
+import { formatDate, getSelectLabel } from '@/utils/helper';
 
 const router = useRouter()
 const route = useRoute()
@@ -22,11 +22,11 @@ const itemList = ref([]);
 const initialValue = {
   id: '',
   comment: '',
-  regDate: '',
   regNumber: '',
   documentStatus: '',
   toDepartmentId: null,
   fromDepartmentId: null,
+  regDate: formatDate(new Date().toISOString(), 'DD.MM.YYYY'),
 
   whDocumentItems: [],
 };
@@ -287,7 +287,7 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <CSelect v-model:value="newItem.itemId" :disabled="loading" :label="$t('item')" :options="itemList"
-          :schema="newItemV$.itemId" :render-label="item => `${item?.name} / ${item?.remaining} / ${item?.priceSale}`"
+          :schema="newItemV$.itemId" :render-label="item => `${item?.name} / ${$t('remaining')}: ${item?.remaining} / ${$t('price')}: ${item?.priceSale}`"
           value-field="value" class="col-span-12 md:col-span-4" @update:value="handleUpdateValue" filterable />
 
         <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-4" :label="$t('price')"

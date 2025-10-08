@@ -7,6 +7,7 @@ import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
 import Filters from '../modules/filters.vue';
+import { getSelectLabel } from '@/utils/helper';
 
 const router = useRouter()
 
@@ -67,6 +68,11 @@ const {
     { key: 'candidate.birthDate', title: $t('birthDate'), minWidth: 100 },
     { key: 'candidate.phoneNumber', title: $t('phoneNumber'), minWidth: 100 },
     { key: 'candidate.address', title: $t('address'), minWidth: 100 },
+    {
+      key: 'diseaseTypes', title: $t('diseaseTypes'), minWidth: 100, render(row) {
+        return row?.diseaseTypes?.map(item => getSelectLabel(item, 'name'))?.join(', ')
+      }
+    },
     { key: 'serviceTypeName', title: $t('serviceName'), minWidth: 100 },
     {
       key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
@@ -123,8 +129,8 @@ const viewItem = (item) => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" />
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">

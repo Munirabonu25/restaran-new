@@ -68,7 +68,7 @@ const {
       render(row) {
         const status = h(StatusTag, {
           item: row,
-          key: 'transfer',
+          translateKey: 'transfer',
           paramName: 'documentStatus',
         });
 

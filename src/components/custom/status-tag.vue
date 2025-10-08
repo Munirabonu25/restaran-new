@@ -3,7 +3,7 @@ const props = withDefaults(
   defineProps<{
     item: Object;
     paramName: String;
-    key: String;
+    translateKey: String;
   }>(),
   {
   }
@@ -33,6 +33,6 @@ const getType = () => {
 
 <template>
   <n-tag :bordered="false" :type="getType()">
-    {{ $t(`${key ? key + '.' : ''}${item[paramName]}`) }}
+    {{ $t(`${translateKey ? translateKey + '.' : ''}${item[paramName]}`) }}
   </n-tag>
 </template>

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, toRefs, watch } from 'vue';
+import { computed, ref, toRefs, watch } from 'vue';
 import { helpers, maxValue, required } from '@vuelidate/validators';
 import useVuelidate from '@vuelidate/core';
 import { ItemCategoryService } from '@/services/main/item-category.service';
@@ -116,6 +116,13 @@ const getUpdatingItem = async id => {
   }
 };
 
+const copyItem = (item) => {
+  form.value.itemMinMaxValues.push({
+    ...item,
+    departmentId: null,
+  })
+}
+
 const addItem = () => {
   form.value.itemMinMaxValues.push({
     minValue: '',
@@ -187,10 +194,11 @@ watch(
 <template>
   <NModal class="w-4xl" :title="$t(item ? 'update-item' : 'add-item')" :show="isOpen" preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CTreeSelect v-model:value="form.category.id" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('itemCategory')"
-        :options="itemCategoryList" :schema="v$.category.id" :render-label="item => getSelectLabel(item, 'name')"
-        value-field="id" />
-      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')" :schema="v$.name" />
+      <CTreeSelect v-model:value="form.category.id" :disabled="loading" class="col-span-12 md:col-span-6"
+        :label="$t('itemCategory')" :options="itemCategoryList" :schema="v$.category.id"
+        :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
+      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')"
+        :schema="v$.name" />
 
       <n-table :single-line="false" class="col-span-12">
         <thead>
@@ -220,6 +228,7 @@ watch(
                   :render-label="item => getSelectLabel(item, 'name')" value-field="id" :error-text="false" />
               </td>
               <td class="flex flex-row justify-center">
+                <ButtonIcon icon="tabler:copy" icon-class="!text-primary" @click="copyItem(item)" />
                 <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
                 <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
                   :disabled="form.itemMinMaxValues?.length === 1" />
