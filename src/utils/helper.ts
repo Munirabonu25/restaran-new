@@ -272,6 +272,26 @@ const mapNameToLabel = (list: any) =>
     children: item.children ? mapNameToLabel(item.children) : [],
   }))
 
+const deepMap = (array: any, deepKey: any, cb: any) =>
+  array.map((elem: any) => {
+    if (Array.isArray(elem[deepKey])) {
+      return {
+        ...cb(elem, true, elem[deepKey]),
+        [deepKey]: deepMap(elem[deepKey], deepKey, cb),
+      }
+    }
+
+    return cb(elem, false)
+  })
+
+const treeListWithDisabledIds = (list: any, ids: any) => {
+  return deepMap(list, 'children', (item: any) => ({
+    ...item,
+    disabled: ids.includes(item.id),
+  }))
+}
+
+// @ts-ignore
 Array.prototype.deepFind = function (deepKey: any, cb: any) {
   let found
 
@@ -306,6 +326,7 @@ export {
   toRaw,
   toRGB,
   cutText,
+  deepMap,
   timeAgo,
   slideUp,
   slideDown,
@@ -322,4 +343,5 @@ export {
   getLabelTranslates,
   capitalizeFirstLetter,
   formatNumberWithSpaces,
+  treeListWithDisabledIds
 }

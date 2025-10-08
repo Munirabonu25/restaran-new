@@ -28,21 +28,23 @@ const {
   pagination
 } = useTable({
   apiFn: async pagination => {
-    const payload = {
-      page: pagination?.current - 1,
-      limit: pagination?.size,
-      search: search.value
-    }
-
-    const { data: response } = await ItemService[activeTab.value === 'min' ? 'minValues' : 'maxValues'](payload);
-
-    return {
-      data: {
-        ...pagination,
-        records: response.data?.list,
-        total: response.data?.total
+    if (search.value.departmentId) {
+      const payload = {
+        page: pagination?.current - 1,
+        limit: pagination?.size,
+        search: search.value
       }
-    };
+
+      const { data: response } = await ItemService[activeTab.value === 'min' ? 'minValues' : 'maxValues'](payload);
+
+      return {
+        data: {
+          ...pagination,
+          records: response.data?.list,
+          total: response.data?.total
+        }
+      };
+    }
   },
   showTotal: true,
   apiParams: {
@@ -105,7 +107,6 @@ const getItemCategoryList = async () => {
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
   }
 }
-
 
 onMounted(() => {
   getDepartmentList()

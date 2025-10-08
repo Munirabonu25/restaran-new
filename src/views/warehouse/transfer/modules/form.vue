@@ -9,7 +9,7 @@ import { WdTransferService } from '@/services/main/wd-transfer.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { useRoute, useRouter } from 'vue-router';
-import { formatDate, getSelectLabel } from '@/utils/helper';
+import { formatDate, getSelectLabel, treeListWithDisabledIds } from '@/utils/helper';
 
 const router = useRouter()
 const route = useRoute()
@@ -67,6 +67,7 @@ const newItemInitialValue = {
   count: '',
   item: null,
   itemId: null,
+  remaining: '',
 };
 
 const newItem = ref(jsonClone(newItemInitialValue));
@@ -116,6 +117,7 @@ const handleUpdateValue = (value) => {
 
     newItem.value.item = selectedItem
     newItem.value.price = selectedItem.priceSale || ''
+    newItem.value.remaining = selectedItem.remaining || ''
   } else {
     setDefaultNewItem()
   }
@@ -269,12 +271,12 @@ onMounted(() => {
 
       <div class="grid grid-cols-12 gap-2">
         <CTreeSelect v-model:value="form.fromDepartmentId" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('fromDepartment')" :options="departmentList" :schema="v$.fromDepartmentId"
-          :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
+          :label="$t('fromDepartment')" :options="treeListWithDisabledIds(departmentList, [form.toDepartmentId])"
+          :schema="v$.fromDepartmentId" :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
 
         <CTreeSelect v-model:value="form.toDepartmentId" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('toDepartment')" :options="departmentList" :schema="v$.toDepartmentId"
-          :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
+          :label="$t('toDepartment')" :options="treeListWithDisabledIds(departmentList, [form.fromDepartmentId])"
+          :schema="v$.toDepartmentId" :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
 
         <CDatepicker v-model:value="form.regDate" :schema="v$.regDate" :label="$t('regDate')" clearable
           class="col-span-12 md:col-span-4" />
@@ -287,14 +289,15 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <CSelect v-model:value="newItem.itemId" :disabled="loading" :label="$t('item')" :options="itemList"
-          :schema="newItemV$.itemId" :render-label="item => `${item?.name} / ${$t('remaining')}: ${item?.remaining} / ${$t('price')}: ${item?.priceSale}`"
+          :schema="newItemV$.itemId"
+          :render-label="item => `${item?.name} / ${$t('remaining')}: ${item?.remaining} / ${$t('price')}: ${item?.priceSale}`"
           value-field="value" class="col-span-12 md:col-span-4" @update:value="handleUpdateValue" filterable />
 
         <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-4" :label="$t('price')"
           :schema="newItemV$.price" />
 
         <CInputNumber v-model:value="newItem.count" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('count')" :schema="newItemV$.count" />
+          :label="$t('count')" :schema="newItemV$.count" :max="newItem?.remaining" />
 
         <NButton class="col-span-12" size="medium" strong secondary type="primary" :loading="loading" @click="addItem">
           {{ $t('addItem') }}

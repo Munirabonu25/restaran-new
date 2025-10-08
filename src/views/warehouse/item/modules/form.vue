@@ -7,7 +7,7 @@ import { ItemService } from '@/services/main/item.service';
 import { DepartmentService } from '@/services/main/department.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
-import { getSelectLabel } from '@/utils/helper';
+import { getSelectLabel, treeListWithDisabledIds } from '@/utils/helper';
 
 const emit = defineEmits(['cancel', 'success']);
 
@@ -223,7 +223,8 @@ watch(
                   :schema="v$.itemMinMaxValues.$each.$response.$data[index].maxValue" :error-text="false" />
               </td>
               <td>
-                <CTreeSelect v-model:value="item.departmentId" :disabled="loading" :options="departmentList"
+                <CTreeSelect v-model:value="item.departmentId" :disabled="loading"
+                  :options="treeListWithDisabledIds(departmentList, form.itemMinMaxValues?.map((value, key) => key !== index ? value?.departmentId : null))"
                   :schema="v$.itemMinMaxValues.$each.$response.$data[index].departmentId"
                   :render-label="item => getSelectLabel(item, 'name')" value-field="id" :error-text="false" />
               </td>

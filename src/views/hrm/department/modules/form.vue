@@ -6,7 +6,7 @@ import { DepartmentService } from '@/services/main/department.service';
 import { BankService } from '@/services/main/bank.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
-import { getSelectLabel } from '@/utils/helper';
+import { getSelectLabel, treeListWithDisabledIds } from '@/utils/helper';
 
 const emit = defineEmits(['cancel', 'success']);
 
@@ -171,14 +171,15 @@ watch(
   <NModal class="w-md" :title="$t(item ? 'update-department' : 'add-department')" :show="isOpen" preset="card"
     @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CTreeSelect v-model:value="form.parentId" :disabled="loading" class="col-span-12" :label="$t('department')"
-        :options="parentList" :schema="v$.parentId" :render-label="item => getSelectLabel(item, 'name')"
-        value-field="id" />
+      <CTreeSelect v-if="!item?.id || item?.parentId" v-model:value="form.parentId" :disabled="loading" class="col-span-12" :label="$t('department')"
+        :options="item?.id ? treeListWithDisabledIds(parentList, [item?.id]) : parentList"
+        :schema="v$.parentId" :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')" :schema="v$.name" />
       <CInput v-model:value="form.inn" :disabled="loading" class="col-span-12" :label="$t('inn')" :schema="v$.inn" />
       <CInput v-model:value="form.accountNumber" :disabled="loading" class="col-span-12" :label="$t('accountNumber')"
         :schema="v$.accountNumber" />
-      <CInput v-model:value="form.code" :disabled="loading" class="col-span-12" :label="$t('departmentCode')" :schema="v$.code" />
+      <CInput v-model:value="form.code" :disabled="loading" class="col-span-12" :label="$t('departmentCode')"
+        :schema="v$.code" />
       <CInput v-model:value="form.address" :disabled="loading" class="col-span-12" :label="$t('address')"
         :schema="v$.address" />
       <CSelect v-model:value="form.bank.id" :disabled="loading" class="col-span-12" :label="$t('bank')"
