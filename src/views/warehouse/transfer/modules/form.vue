@@ -321,24 +321,23 @@ onMounted(() => {
           <tr v-for="(item, index) in form.whDocumentItems" :key="index">
             <td>{{ index + 1 }}</td>
             <td>
-              <CSelect v-model:value="item.itemId" :disabled="loading" :placeholder="$t('item')" :options="itemList"
-                :schema="v$.whDocumentItems.$each.$response.$data[index].itemId" :render-label="item => item?.name"
-                value-field="id" :error-text="false" />
+              {{ item?.item?.name }}
             </td>
             <td>
               {{ item.termOfItem }}
             </td>
             <td>
-              <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
-                :schema="v$.whDocumentItems.$each.$response.$data[index].count" :error-text="false" />
+              {{ item.count }}
+              <!-- <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
+                :schema="v$.whDocumentItems.$each.$response.$data[index].count" :error-text="false" /> -->
             </td>
             <td>
-              <CInputNumber v-model:value="item.priceSale" :disabled="loading" :placeholder="$t('priceSale')"
-                :schema="v$.whDocumentItems.$each.$response.$data[index].priceSale" :error-text="false" />
+              {{ item.priceSale }}
+              <!-- <CInputNumber v-model:value="item.priceSale" :disabled="loading" :placeholder="$t('priceSale')"
+                :schema="v$.whDocumentItems.$each.$response.$data[index].priceSale" :error-text="false" /> -->
             </td>
             <td class="flex flex-row justify-center">
-              <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
-                :disabled="form.whDocumentItems?.length === 1" />
+              <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)" />
             </td>
           </tr>
         </tbody>
