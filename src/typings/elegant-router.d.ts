@@ -54,12 +54,13 @@ declare module "@elegant-router/types" {
     "manage_role_create": "/manage/role/create";
     "manage_role_update": "/manage/role/update/:id";
     "manage_user": "/manage/user";
-    "references": "/references/:slug";
+    "references": "/references";
     "references_bank": "/references/bank";
     "references_disease-type": "/references/disease-type";
     "references_distinctive-traits": "/references/distinctive-traits";
     "references_laboratory-service-type": "/references/laboratory-service-type";
     "references_laboratory-test-name": "/references/laboratory-test-name";
+    "references_main": "/references/main/:slug";
     "references_payment-type": "/references/payment-type";
     "references_position": "/references/position";
     "references_service-type": "/references/service-type";
@@ -179,13 +180,12 @@ declare module "@elegant-router/types" {
     | "manage_role"
     | "manage_role_update"
     | "manage_user"
-    | "references"
     | "references_bank"
     | "references_disease-type"
     | "references_distinctive-traits"
-    | "references"
     | "references_laboratory-service-type"
     | "references_laboratory-test-name"
+    | "references_main"
     | "references_payment-type"
     | "references_position"
     | "references_service-type"

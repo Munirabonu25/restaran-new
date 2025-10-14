@@ -1,12 +1,22 @@
 <script setup>
-import { h, ref, watch } from 'vue';
-import { BankService } from '@/services/main/bank.service';
+import { computed, h, ref, watch } from 'vue';
 import { useTable, useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
+import { createRefService } from "@/services/references/main";
+import { references } from "@/services/references";
+import ReferencesMainForm from './modules/form.vue';
+import { useRoute } from 'vue-router';
 
+const route = useRoute();
+
+const slug = ref(String(route.params?.slug));
 const activeItem = ref(null);
 const isOpen = ref(false);
+
+const config = computed(() => references?.find((item) => item?.slug === slug?.value));
+
+const Service = createRefService(config.value)
 
 const search = ref({
   value: ''
@@ -27,7 +37,7 @@ const {
       search: search.value
     }
 
-    const { data: response } = await BankService.list(payload);
+    const { data: response } = await Service.list(payload);
 
     return {
       data: {
@@ -82,10 +92,9 @@ const {
 
 const { handleAdd, handleEdit, checkedRowKeys, onDeleted } = useTableOperate(getData);
 
-
 const handleDelete = async item => {
   try {
-    await BankService.delete(item?.id);
+    await Service.delete(item?.id);
 
     onDeleted();
 
@@ -118,6 +127,14 @@ const succesForm = () => {
 
   isOpen.value = false;
 };
+
+watch(
+  () => route.path,
+  () => {
+    getData()
+  },
+  { immediate: true }
+);
 </script>
 
 <template>
@@ -134,7 +151,7 @@ const succesForm = () => {
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>
         <div class="flex items-center justify-between">
-          <p>{{ $t('bank') }}</p>
+          <p>{{ $t(`references.${config?.label}`) }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @add="createOrUpdate()"
             @refresh="getData" :add-button="$can('create bank')" />
@@ -156,6 +173,8 @@ const succesForm = () => {
     </NCard>
     <!-- </div> -->
 
+    <ReferencesMainForm :is-open="isOpen" :item="activeItem" @cancel="isOpen = false" @success="succesForm"
+      :slug="slug" />
   </NSpace>
 </template>
 

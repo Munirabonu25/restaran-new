@@ -409,7 +409,7 @@ export const generatedRoutes: GeneratedRoute[] = [
   },
   {
     name: 'references',
-    path: '/references/:slug',
+    path: '/references',
     component: 'layout.base',
     meta: {
       title: 'references',
@@ -460,6 +460,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         meta: {
           title: 'laboratoryTestName',
           i18nKey: 'laboratoryTestName'
+        }
+      },
+      {
+        name: 'references_main',
+        path: '/references/main/:slug',
+        component: 'view.references_main',
+        meta: {
+          title: 'references_main',
+          i18nKey: 'references_main'
         }
       },
       {

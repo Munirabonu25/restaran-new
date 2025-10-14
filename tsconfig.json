@@ -30,7 +30,9 @@
     "src/store/modules/auth/index.js",
     "src/services/lang.service.js",
     "src/services/references/config.js",
-    "src/services/references/index.js"
+    "src/services/references/index.js",
+    "src/composable/getList.js",
+    "src/composable/getListAll.js"
   ],
   "exclude": ["node_modules", "dist"]
 }

@@ -1,7 +1,7 @@
 import { required } from '@vuelidate/validators'
 
 export const nameField = {
-  key: 'localeName',
+  key: 'name',
   label: 'name',
   children: [
     {
@@ -33,19 +33,19 @@ export const nameField = {
 
 export const defaultListFields = [
   {
-    key: 'localeName.lt',
+    key: 'name.lt',
     label: 'name.lt',
   },
   {
-    key: 'localeName.uz',
+    key: 'name.uz',
     label: 'name.uz',
   },
   {
-    key: 'localeName.ru',
+    key: 'name.ru',
     label: 'name.ru',
   },
   {
-    key: 'localeName.en',
+    key: 'name.en',
     label: 'name.en',
   },
 ]

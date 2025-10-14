@@ -4,7 +4,7 @@ export default {
   name: 'bank',
   label: 'bank',
   slug: 'bank',
-  apiUrl: '/bank',
+  apiUrl: '/api/bank',
   fields: [nameField],
   pagination: true,
   listMethod: 'post',
