@@ -49,6 +49,7 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   manage_role: () => import("@/views/manage/role/index.vue"),
   manage_role_update: () => import("@/views/manage/role/update/[id].vue"),
   manage_user: () => import("@/views/manage/user/index.vue"),
+  references: () => import("@/views/references/[slug].vue"),
   references_bank: () => import("@/views/references/bank/index.vue"),
   "references_disease-type": () => import("@/views/references/disease-type/index.vue"),
   "references_distinctive-traits": () => import("@/views/references/distinctive-traits/index.vue"),

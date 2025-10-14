@@ -228,9 +228,9 @@ function findMenuPath(targetKey: string, menu: App.Global.Menu): string[] | null
   const path: string[] = [];
 
   function dfs(item: App.Global.Menu): boolean {
-    path.push(item.key);
+    path.push(item.routePath);
 
-    if (item.key === targetKey) {
+    if (item.routePath === targetKey) {
       return true;
     }
 

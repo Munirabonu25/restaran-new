@@ -200,7 +200,7 @@ const routeMap: RouteMap = {
   "manage_role_create": "/manage/role/create",
   "manage_role_update": "/manage/role/update/:id",
   "manage_user": "/manage/user",
-  "references": "/references",
+  "references": "/references/:slug",
   "references_bank": "/references/bank",
   "references_disease-type": "/references/disease-type",
   "references_distinctive-traits": "/references/distinctive-traits",
