@@ -38,7 +38,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
     },
     {
       name: 'main_candidate_pending-unpaid',
-      path: '/main/candidate/pending/unpaid',
+      path: '/main/candidate/pending-unpaid',
       meta: {
         title: 'candidatePendingUnpaid',
         permission: 'view candidate unpaid-pending',
@@ -58,7 +58,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
     },
     {
       name: 'main_candidate_pending-paid',
-      path: '/main/candidate/pending/paid',
+      path: '/main/candidate/pending-paid',
       meta: {
         title: 'candidatePendingPaid',
         permission: 'view candidate paid-pending',
@@ -68,7 +68,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
     },
     {
       name: 'main_candidate-certificate_process',
-      path: '/main/candidate/certificate/process',
+      path: '/main/candidate-certificate/process',
       meta: {
         title: 'candidateCertificateProcess',
         permission: 'view candidate certificate-process',
@@ -78,7 +78,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
     },
     {
       name: 'main_candidate-certificate',
-      path: '/main/candidate/certificate',
+      path: '/main/candidate-certificate',
       meta: {
         title: 'candidateCertificate',
         permission: 'view candidate certificate',

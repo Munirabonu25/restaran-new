@@ -69,12 +69,16 @@ export function useMenu() {
   const route = useRoute();
 
   const selectedKey = computed(() => {
-    const { hideInMenu, activeMenu } = route.meta;
-    const name = route.name as string;
+    return route.path
+      .replace(/\/(view|print|update|create)(\/[^/]*)?$/, '') // oxiridan olib tashlaydi
+      .replace(/\/$/, '')
 
-    const routeName = (hideInMenu ? activeMenu : name) || name;
+    // const { hideInMenu, activeMenu } = route.meta;
+    // const name = route.name as string;
 
-    return routeName;
+    // const routeName = (hideInMenu ? activeMenu : name) || name;
+
+    // return routeName;
   });
 
   return {

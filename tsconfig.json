@@ -27,7 +27,10 @@
     "./**/*.vue",
     "src/services/api.service.js",
     "src/services/main/route.service.js",
-    "src/store/modules/auth/index.js"
-, "src/services/lang.service.js"  ],
+    "src/store/modules/auth/index.js",
+    "src/services/lang.service.js",
+    "src/services/references/config.js",
+    "src/services/references/index.js"
+  ],
   "exclude": ["node_modules", "dist"]
 }

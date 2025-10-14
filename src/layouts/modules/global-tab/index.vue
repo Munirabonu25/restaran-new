@@ -9,6 +9,7 @@ import { useTabStore } from '@/store/modules/tab';
 import { isPC } from '@/utils/agent';
 import BetterScroll from '@/components/custom/better-scroll.vue';
 import ContextMenu from './context-menu.vue';
+import { useMenuStore } from '@/store/modules/menu';
 
 defineOptions({
   name: 'GlobalTab'
@@ -18,6 +19,7 @@ const route = useRoute();
 const appStore = useAppStore();
 const themeStore = useThemeStore();
 const tabStore = useTabStore();
+const menuStore = useMenuStore();
 
 const bsWrapper = ref<HTMLElement>();
 const { width: bsWrapperWidth, left: bsWrapperLeft } = useElementBounding(bsWrapper);
@@ -148,7 +150,13 @@ function removeFocus() {
 watch(
   () => route.fullPath,
   () => {
-    tabStore.addTab(route);
+    if (route?.meta?.isDynamic) {
+      const selected = menuStore.menuItems?.deepFind('children', (item: any) => item?.path === route?.fullPath)
+
+      tabStore.addTab({ ...route, ...selected });
+    } else {
+      tabStore.addTab(route);
+    }
   }
 );
 watch(

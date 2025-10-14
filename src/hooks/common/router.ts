@@ -36,17 +36,18 @@ export const useRouterPush = (inSetup = true) => {
     return routerPush(routeLocation);
   };
 
-  const routerPushByKeyWithMetaQuery = (key: RouteKey) => {
-    const allRoutes = router.getRoutes();
-    const meta = allRoutes.find(item => item.name === key)?.meta || null;
+  const routerPushByKeyWithMetaQuery = (key: RouteKey, values: any) => {
+    return routerPush({ path: values.routePath });
+    // const allRoutes = router.getRoutes();
+    // const meta = allRoutes.find(item => item.name === key)?.meta || null;
 
-    const query: Record<string, string> = {};
+    // const query: Record<string, string> = {};
 
-    meta?.query?.forEach(item => {
-      query[item.key] = item.value;
-    });
+    // meta?.query?.forEach(item => {
+    //   query[item.key] = item.value;
+    // });
 
-    return routerPushByKey(key, { query });
+    // return routerPushByKey(key, { query });
   };
 
   const toHome = async () => {
