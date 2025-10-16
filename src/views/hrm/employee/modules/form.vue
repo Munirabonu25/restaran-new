@@ -267,7 +267,7 @@ onMounted(() => {
         <CInput v-model:value="form.user.password" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('password')" :schema="v$.user.password" type="password" show-password-on="click" />
         <CSelect v-model:value="form.user.roleIds" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('roles')" :options="roleList" :schema="v$.user.roleIds" multiple />
+          :label="$t('roles')" :options="roleList" :schema="v$.user.roleIds" multiple value-field="id" />
       </div>
       <template #footer>
         <div class="flex flex-row justify-end space-x-2">
