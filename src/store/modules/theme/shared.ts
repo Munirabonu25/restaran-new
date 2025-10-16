@@ -281,7 +281,9 @@ export function getNaiveTheme(colors: App.Theme.ThemeColor, recommended = false)
       tdColor: 'var(--card-bg-color)',
     },
     Table: {
+      borderColor: 'var(--border-color)',
       thColor: 'var(--table-th-color)',
+      tdColor: 'var(--card-bg-color)',
     },
 
     /** 🗂 Tabs */

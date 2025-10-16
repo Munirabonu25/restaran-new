@@ -112,30 +112,25 @@ onMounted(() => {
           </div>
 
           <div class="intro-y my-4">
-            <n-table :single-line="false">
-              <thead>
-                <tr>
-                  <th>
-                    Мутахассис
-                  </th>
-                  <th>
-                    Сана
-                  </th>
-                  <th>
-                    Тиббий кўрик хулосаси
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(item, index) in usageData?.laboratoryTestNames" :key="index">
-                  <td>
-                    {{ item?.name }}
-                  </td>
-                  <td> </td>
-                  <td> </td>
-                </tr>
-              </tbody>
-            </n-table>
+            <div class="intro-y my-4">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Мутахассис</th>
+                    <th>Сана</th>
+                    <th>Тиббий кўрик хулосаси</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(item, index) in usageData?.laboratoryTestNames" :key="index">
+                    <td>{{ item?.name }}</td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
           </div>
 
           <div class="flex flex-row justify-between">
@@ -170,7 +165,54 @@ onMounted(() => {
 @media print {
   .certificate {
     .shadow-md {
-      box-shadow: none;
+      box-shadow: none !important;
+    }
+  }
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  border-radius: 10px;
+
+  th,
+  td {
+    border: 1px solid rgba(145, 158, 171, 0.4);
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+    color: #000;
+  }
+
+  th {
+    background-color: rgba(145, 158, 171, 0.1);
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) {
+    background-color: rgba(145, 158, 171, 0.05);
+  }
+
+  tr:hover {
+    background-color: rgba(145, 158, 171, 0.1);
+  }
+
+  /* Print paytida chiroyli chiqishi uchun */
+  @media print {
+
+    th,
+    td {
+      border: 1px solid #000 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    tr:nth-child(even),
+    th {
+      background: #fff !important;
     }
   }
 }
