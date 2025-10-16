@@ -20,6 +20,7 @@ declare module 'vue' {
     CSignatureMobileButton: typeof import('./../components/form/CSignatureMobileButton.vue')['default']
     CSignatureSelect: typeof import('./../components/form/CSignatureSelect.vue')['default']
     CTreeSelect: typeof import('./../components/form/CTreeSelect.vue')['default']
+    CUploadAvatar: typeof import('./../components/form/CUploadAvatar.vue')['default']
     CYearPicker: typeof import('./../components/form/CYearPicker.vue')['default']
     DarkModeContainer: typeof import('./../components/common/dark-mode-container.vue')['default']
     ExceptionBase: typeof import('./../components/common/exception-base.vue')['default']
