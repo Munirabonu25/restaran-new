@@ -83,10 +83,10 @@ function toggleSiderCollapse() {
     <SimpleScrollbar>
       <MixMenuItem
         v-for="menu in menus"
-        :key="menu.key"
+        :key="menu.routePath"
         :label="menu.label"
         :icon="menu.icon"
-        :active="menu.key === activeMenuKey"
+        :active="menu.routePath === activeMenuKey"
         :is-mini="siderCollapse"
         @click="handleClickMixMenu(menu)"
       />

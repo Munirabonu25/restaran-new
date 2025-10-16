@@ -33,7 +33,7 @@ function useMixMenu() {
   );
 
   const childLevelMenus = computed<App.Global.Menu[]>(
-    () => routeStore.menus.find(menu => menu.key === activeFirstLevelMenuKey.value)?.children || []
+    () => routeStore.menus.find(menu => menu.routePath === activeFirstLevelMenuKey.value)?.children || []
   );
 
   const isActiveFirstLevelMenuHasChildren = computed(() => {
@@ -41,7 +41,7 @@ function useMixMenu() {
       return false;
     }
 
-    const findItem = allMenus.value.find(item => item.key === activeFirstLevelMenuKey.value);
+    const findItem = allMenus.value.find(item => item.routePath === activeFirstLevelMenuKey.value);
 
     return Boolean(findItem?.children?.length);
   });

@@ -17,36 +17,26 @@ const { allMenus, childLevelMenus, activeFirstLevelMenuKey, setActiveFirstLevelM
 const { selectedKey } = useMenu();
 
 function handleSelectMixMenu(menu: App.Global.Menu) {
-  setActiveFirstLevelMenuKey(menu.key);
+  setActiveFirstLevelMenuKey(menu.routePath);
 
   if (!menu.children?.length) {
-    routerPushByKeyWithMetaQuery(menu.routeKey);
+    routerPushByKeyWithMetaQuery(menu);
   }
 }
 </script>
 
 <template>
-  <Teleport :to="`#${GLOBAL_HEADER_MENU_ID}`">
-    <NMenu
-      mode="horizontal"
-      :value="selectedKey"
-      :options="childLevelMenus"
-      :indent="18"
-      responsive
-      @update:value="routerPushByKeyWithMetaQuery"
-    />
-  </Teleport>
-  <Teleport :to="`#${GLOBAL_SIDER_MENU_ID}`">
-    <FirstLevelMenu
-      :menus="allMenus"
-      :active-menu-key="activeFirstLevelMenuKey"
-      :sider-collapse="appStore.siderCollapse"
-      :dark-mode="themeStore.darkMode"
-      :theme-color="themeStore.themeColor"
-      @select="handleSelectMixMenu"
-      @toggle-sider-collapse="appStore.toggleSiderCollapse"
-    />
-  </Teleport>
+  <div>
+    <Teleport :to="`#${GLOBAL_HEADER_MENU_ID}`">
+      <NMenu mode="horizontal" :value="selectedKey" :options="childLevelMenus" :indent="18" responsive
+        key-field="routePath" @update:value="routerPushByKeyWithMetaQuery" />
+    </Teleport>
+    <Teleport :to="`#${GLOBAL_SIDER_MENU_ID}`">
+      <FirstLevelMenu :menus="allMenus" :active-menu-key="activeFirstLevelMenuKey"
+        :sider-collapse="appStore.siderCollapse" :dark-mode="themeStore.darkMode" :theme-color="themeStore.themeColor"
+        @select="handleSelectMixMenu" @toggle-sider-collapse="appStore.toggleSiderCollapse" />
+    </Teleport>
+  </div>
 </template>
 
 <style scoped></style>

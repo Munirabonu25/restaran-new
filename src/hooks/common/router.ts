@@ -36,8 +36,8 @@ export const useRouterPush = (inSetup = true) => {
     return routerPush(routeLocation);
   };
 
-  const routerPushByKeyWithMetaQuery = (key: RouteKey, values: any) => {
-    return routerPush({ path: values.routePath });
+  const routerPushByKeyWithMetaQuery = (key?: any, values?: any) => {
+    return routerPush({ path: key?.routePath || values.routePath });
     // const allRoutes = router.getRoutes();
     // const meta = allRoutes.find(item => item.name === key)?.meta || null;
 

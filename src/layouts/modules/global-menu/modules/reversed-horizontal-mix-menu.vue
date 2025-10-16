@@ -57,28 +57,14 @@ watch(
 
 <template>
   <Teleport :to="`#${GLOBAL_HEADER_MENU_ID}`">
-    <NMenu
-      mode="horizontal"
-      :value="activeFirstLevelMenuKey"
-      :options="firstLevelMenus"
-      :indent="18"
-      responsive
-      @update:value="handleSelectMixMenu"
-    />
+    <NMenu mode="horizontal" :value="activeFirstLevelMenuKey" :options="firstLevelMenus" :indent="18" responsive
+      key-field="routePath" @update:value="handleSelectMixMenu" />
   </Teleport>
   <Teleport :to="`#${GLOBAL_SIDER_MENU_ID}`">
     <SimpleScrollbar>
-      <NMenu
-        v-model:expanded-keys="expandedKeys"
-        mode="vertical"
-        :value="selectedKey"
-        :collapsed="appStore.siderCollapse"
-        :collapsed-width="themeStore.sider.collapsedWidth"
-        :collapsed-icon-size="22"
-        :options="childLevelMenus"
-        :indent="18"
-        @update:value="routerPushByKeyWithMetaQuery"
-      />
+      <NMenu v-model:expanded-keys="expandedKeys" mode="vertical" :value="selectedKey"
+        :collapsed="appStore.siderCollapse" :collapsed-width="themeStore.sider.collapsedWidth" :collapsed-icon-size="22"
+        :options="childLevelMenus" :indent="18" @update:value="routerPushByKeyWithMetaQuery" />
     </SimpleScrollbar>
   </Teleport>
 </template>

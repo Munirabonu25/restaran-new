@@ -13,6 +13,7 @@ import {
   toggleAuxiliaryColorModes,
   toggleCssDarkMode
 } from './shared';
+import { themeSettings } from '@/theme/settings';
 
 /** Theme store */
 export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
@@ -69,7 +70,7 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
 
     themeStore.$reset();
 
-    settings.value = initThemeSettings()
+    settings.value = themeSettings
 
     window.location.reload()
   }
