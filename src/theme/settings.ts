@@ -77,10 +77,10 @@ export const themeSettings: App.Theme.ThemeSetting = {
     },
     dark: {
       colors: {
-        container: 'rgb(28, 28, 28)',
-        layout: 'rgb(18, 18, 18)',
+        container: '#141a21',
+        layout: '#141a21',
         'base-text': 'rgb(224, 224, 224)'
-      }
+      },
     }
   }
 };
@@ -91,3 +91,4 @@ export const themeSettings: App.Theme.ThemeSetting = {
  * If publish new version, use `overrideThemeSettings` to override certain theme settings
  */
 export const overrideThemeSettings: Partial<App.Theme.ThemeSetting> = {};
+

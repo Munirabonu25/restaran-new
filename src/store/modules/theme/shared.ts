@@ -146,13 +146,25 @@ export function addThemeVarsToGlobal(tokens: App.Theme.BaseToken, darkTokens: Ap
 
   const css = `
     :root {
-      ${cssVarStr}
+      ${cssVarStr};
+      --card-bg-color: #FFFFFF;
+      --table-th-color: #F4F6F8;
+      --border-color: rgba(145, 158, 171, 0.12);
+      --palette-background-neutral: #F4F6F8;
+      --tab-active-color: #FFFFFF;
+      --palette-text-secondary: #637381;
     }
   `;
 
   const darkCss = `
     html.${DARK_CLASS} {
-      ${darkCssVarStr}
+      ${darkCssVarStr};
+      --card-bg-color: #1C252E;
+      --table-th-color: #28323D;
+      --border-color: rgba(145, 158, 171, 0.12);
+      --palette-background-neutral: #28323D;
+      --tab-active-color: #141A21;
+      --palette-text-secondary: #919EAB;
     }
   `;
 
@@ -252,6 +264,34 @@ export function getNaiveTheme(colors: App.Theme.ThemeColor, recommended = false)
     },
     Tag: {
       borderRadius: '6px'
+    },
+    Card: {
+      borderColor: 'none',
+      borderRadius: '8px',
+      color: 'var(--card-bg-color)',
+      colorModal: 'var(--card-bg-color)',
+      boxShadow: 'rgba(0, 0, 0, 0.2) 0px 0px 2px 0px, rgba(0, 0, 0, 0.12) 0px 12px 24px -4px',
+    },
+    Drawer: {
+      color: 'var(--card-bg-color)',
+    },
+    DataTable: {
+      borderColor: 'var(--border-color)',
+      thColor: 'var(--table-th-color)',
+      tdColor: 'var(--card-bg-color)',
+    },
+    Table: {
+      thColor: 'var(--table-th-color)',
+    },
+
+    /** 🗂 Tabs */
+    Tabs: {
+      tabBorderColor: 'transparent',
+      paneTextColor: 'var(--palette-text-secondary)',
+      tabTextColorSegment: 'var(--palette-text-secondary)',
+      colorSegment: 'var(--palette-background-neutral)',
+      tabColorSegment: 'var(--tab-active-color)',
+      tabTextColorActive: 'rgb(var(--base-text-color))'
     }
   };
 
