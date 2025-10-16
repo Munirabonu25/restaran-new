@@ -79,12 +79,17 @@ const cancel = () => {
   router.push('/warehouse/income')
 };
 
-const save = async () => {
+const save = async (status) => {
   if (await validate()) {
     try {
       loading.value = true;
 
-      await WdIncomeService[route.params?.id ? 'update' : 'create'](form.value);
+      const payload = {
+        ...form.value,
+        documentStatus: status,
+      }
+
+      await WdIncomeService[route.params?.id ? 'update' : 'create'](payload);
 
       window.$message?.success($t(`messages.${route.params?.id ? 'update' : 'create'}`));
 
