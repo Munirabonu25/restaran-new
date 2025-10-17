@@ -2,7 +2,7 @@ import api from '@/services/api.service'
 
 const ContractorService = {
   get: id => {
-    return api.get('/contractor/get/${id}`)
+    return api.get(`/contractor/get/${id}`)
   },
   list: payload => {
     return api.post('/contractor/list', payload)
@@ -14,13 +14,13 @@ const ContractorService = {
     return api.put('/contractor/update', payload)
   },
   delete: id => {
-    return api.delete('/contractor/delete/${id}`)
+    return api.delete(`/contractor/delete/${id}`)
   },
   saldoBalanceTopUp: data => {
-    return api.post('/saldo/balance/top-up`, data)
+    return api.post(`/saldo/balance/top-up`, data)
   },
   saldoContractorBalanceHistory: data => {
-    return api.post('/saldo/contractor-balance-history`, data)
+    return api.post(`/saldo/contractor-balance-history`, data)
   },
 }
 

@@ -2,7 +2,7 @@ import api from '@/services/api.service'
 
 const WdIncomeService = {
 	get: id => {
-		return api.get('/wd-income/get/${id}`)
+		return api.get(`/wd-income/get/${id}`)
 	},
 	list: payload => {
 		return api.post('/wd-income/list', payload)
@@ -14,7 +14,7 @@ const WdIncomeService = {
 		return api.put('/wd-income/update', payload)
 	},
 	delete: id => {
-		return api.delete('/wd-income/delete/${id}`)
+		return api.delete(`/wd-income/delete/${id}`)
 	},
 }
 

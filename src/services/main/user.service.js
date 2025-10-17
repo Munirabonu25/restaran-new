@@ -2,7 +2,7 @@ import api from '@/services/api.service';
 
 const UserService = {
   get: id => {
-    return api.get('/user/get/${id}`);
+    return api.get(`/user/get/${id}`);
   },
   list: payload => {
     return api.post('/user/list', payload);
@@ -14,7 +14,7 @@ const UserService = {
     return api.put('/user/update', payload);
   },
   delete: id => {
-    return api.delete('/user/delete/${id}`);
+    return api.delete(`/user/delete/${id}`);
   }
 };
 

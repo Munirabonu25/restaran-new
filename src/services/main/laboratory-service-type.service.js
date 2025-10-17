@@ -2,7 +2,7 @@ import api from '@/services/api.service'
 
 const LaboratoryServiceTypeService = {
 	get: id => {
-		return api.get('/laboratory/service-type/get/${id}`)
+		return api.get(`/laboratory/service-type/get/${id}`)
 	},
 	list: payload => {
 		return api.post('/laboratory/service-type/list', payload)
@@ -14,10 +14,10 @@ const LaboratoryServiceTypeService = {
 		return api.put('/laboratory/service-type/update', payload)
 	},
 	delete: id => {
-		return api.delete('/laboratory/service-type/delete/${id}`)
+		return api.delete(`/laboratory/service-type/delete/${id}`)
 	},
 	addExpendableItem: (id, payload) => {
-		return api.post('/laboratory/service-type/add-expendable-item/${id}`, payload)
+		return api.post(`/laboratory/service-type/add-expendable-item/${id}`, payload)
 	},
 }
 

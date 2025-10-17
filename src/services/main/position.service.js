@@ -2,7 +2,7 @@ import api from '@/services/api.service'
 
 const PositionService = {
 	get: id => {
-		return api.get('/position/get/${id}`)
+		return api.get(`/position/get/${id}`)
 	},
 	list: payload => {
 		return api.post('/position/list', payload)
@@ -14,7 +14,7 @@ const PositionService = {
 		return api.put('/position/update', payload)
 	},
 	delete: id => {
-		return api.delete('/position/delete/${id}`)
+		return api.delete(`/position/delete/${id}`)
 	},
 }
 

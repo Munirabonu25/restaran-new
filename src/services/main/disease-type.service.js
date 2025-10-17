@@ -2,7 +2,7 @@ import api from '@/services/api.service'
 
 const DiseaseTypeService = {
 	get: id => {
-		return api.get('/disease-type/get/${id}`)
+		return api.get(`/disease-type/get/${id}`)
 	},
 	list: payload => {
 		return api.post('/disease-type/list', payload)
@@ -14,7 +14,7 @@ const DiseaseTypeService = {
 		return api.put('/disease-type/update', payload)
 	},
 	delete: id => {
-		return api.delete('/disease-type/delete/${id}`)
+		return api.delete(`/disease-type/delete/${id}`)
 	},
 }
 

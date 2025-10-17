@@ -2,7 +2,7 @@ import api from '@/services/api.service'
 
 const ItemCategoryService = {
 	get: id => {
-		return api.get('/item-category/get/${id}`)
+		return api.get(`/item-category/get/${id}`)
 	},
 	list: payload => {
 		return api.post('/item-category/list', payload)
@@ -14,7 +14,7 @@ const ItemCategoryService = {
 		return api.put('/item-category/update', payload)
 	},
 	delete: id => {
-		return api.delete('/item-category/delete/${id}`)
+		return api.delete(`/item-category/delete/${id}`)
 	},
 }
 
