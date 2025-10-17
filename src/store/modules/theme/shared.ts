@@ -276,14 +276,22 @@ export function getNaiveTheme(colors: App.Theme.ThemeColor, recommended = false)
       color: 'var(--card-bg-color)',
     },
     DataTable: {
-      borderColor: 'var(--border-color)',
-      thColor: 'var(--table-th-color)',
       tdColor: 'var(--card-bg-color)',
+      thColor: 'var(--table-th-color)',
+      borderColor: 'var(--border-color)',
+      tdColorModal: 'var(--card-bg-color)',
+      tdColorHover: 'var(--td-color-hover)',
+      thColorModal: 'var(--table-th-color)',
+      borderColorModal: 'var(--border-color)',
+      tdColorHoverModal: 'var(--td-color-hover)',
     },
     Table: {
-      borderColor: 'var(--border-color)',
-      thColor: 'var(--table-th-color)',
       tdColor: 'var(--card-bg-color)',
+      thColor: 'var(--table-th-color)',
+      borderColor: 'var(--border-color)',
+      tdColorModal: 'var(--card-bg-color)',
+      thColorModal: 'var(--table-th-color)',
+      borderColorModal: 'var(--border-color)',
     },
 
     /** 🗂 Tabs */
