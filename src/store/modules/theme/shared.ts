@@ -153,6 +153,8 @@ export function addThemeVarsToGlobal(tokens: App.Theme.BaseToken, darkTokens: Ap
       --palette-background-neutral: #F4F6F8;
       --tab-active-color: #FFFFFF;
       --palette-text-secondary: #637381;
+      --n-item-text-color: #fff;
+      --td-color-hover: rgba(247, 247, 250, 1);
     }
   `;
 
@@ -164,7 +166,8 @@ export function addThemeVarsToGlobal(tokens: App.Theme.BaseToken, darkTokens: Ap
       --border-color: rgba(145, 158, 171, 0.12);
       --palette-background-neutral: #28323D;
       --tab-active-color: #141A21;
-      --palette-text-secondary: #919EAB;
+      --n-item-text-color: #919EAB;
+      --td-color-hover: #141A21;
     }
   `;
 
@@ -297,11 +300,11 @@ export function getNaiveTheme(colors: App.Theme.ThemeColor, recommended = false)
     /** 🗂 Tabs */
     Tabs: {
       tabBorderColor: 'transparent',
-      paneTextColor: 'var(--palette-text-secondary)',
-      tabTextColorSegment: 'var(--palette-text-secondary)',
-      colorSegment: 'var(--palette-background-neutral)',
       tabColorSegment: 'var(--tab-active-color)',
-      tabTextColorActive: 'rgb(var(--base-text-color))'
+      paneTextColor: 'var(--palette-text-secondary)',
+      tabTextColorActive: 'rgb(var(--base-text-color))',
+      colorSegment: 'var(--palette-background-neutral)',
+      tabTextColorSegment: 'var(--palette-text-secondary)',
     }
   };
 
