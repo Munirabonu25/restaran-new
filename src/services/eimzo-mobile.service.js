@@ -4,13 +4,13 @@ const eImzoApi = axios.create({ baseURL: '/imzo', withCredentials: false })
 
 const EImzoService = {
   mobileAuth() {
-    return eImzoApi.post(`/api/auth/MobileAuth`);
+    return eImzoApi.post('/auth/MobileAuth`);
   },
   mobileSign: () => {
-    return eImzoApi.post(`/api/auth/MobileSign`);
+    return eImzoApi.post('/auth/MobileSign`);
   },
   mobileStatus(params) {
-    return eImzoApi.post(`/api/auth/MobileStatus`, {}, { params });
+    return eImzoApi.post('/auth/MobileStatus`, {}, { params });
   },
 };
 

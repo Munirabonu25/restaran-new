@@ -111,6 +111,8 @@ const save = async () => {
 
 const getUpdatingItem = async id => {
   try {
+    loading.value = true
+
     const { data: response } = await LaboratoryTestNameService.get(id);
 
     const updateItem = response.data;
@@ -130,6 +132,8 @@ const getUpdatingItem = async id => {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false
   }
 };
 
@@ -190,8 +194,8 @@ watch(
       </div>
       <CInputNumber v-model:value="form.orderNumber" :disabled="loading" class="col-span-12 md:col-span-6"
         :label="$t('orderNumber')" :schema="v$.orderNumber" />
-      <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('price')"
-        :schema="v$.price" />
+      <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12 md:col-span-6"
+        :label="$t('price')" :schema="v$.price" />
 
       <!-- Laboratory checkbox -->
       <div class="col-span-12 md:col-span-6 flex items-center">

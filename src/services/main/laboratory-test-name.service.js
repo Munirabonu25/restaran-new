@@ -2,22 +2,22 @@ import api from '@/services/api.service'
 
 const LaboratoryTestNameService = {
 	get: id => {
-		return api.get(`/api/laboratory/test-name/get/${id}`)
+		return api.get('/laboratory/test-name/get/${id}`)
 	},
 	list: payload => {
-		return api.post('/api/laboratory/test-name/list', payload)
+		return api.post('/laboratory/test-name/list', payload)
 	},
 	create: payload => {
-		return api.post('/api/laboratory/test-name/create', payload)
+		return api.post('/laboratory/test-name/create', payload)
 	},
 	update: payload => {
-		return api.put('/api/laboratory/test-name/update', payload)
+		return api.put('/laboratory/test-name/update', payload)
 	},
 	delete: id => {
-		return api.delete(`/api/laboratory/test-name/delete/${id}`)
+		return api.delete('/laboratory/test-name/delete/${id}`)
 	},
 	addExpendableItem: (id, payload) => {
-		return api.post(`/api/laboratory/test-name/add-expendable-item/${id}`, payload)
+		return api.post('/laboratory/test-name/add-expendable-item/${id}`, payload)
 	},
 }
 

@@ -2,25 +2,25 @@ import api from '@/services/api.service'
 
 const ContractorService = {
   get: id => {
-    return api.get(`/api/contractor/get/${id}`)
+    return api.get('/contractor/get/${id}`)
   },
   list: payload => {
-    return api.post('/api/contractor/list', payload)
+    return api.post('/contractor/list', payload)
   },
   create: payload => {
-    return api.post('/api/contractor/create', payload)
+    return api.post('/contractor/create', payload)
   },
   update: payload => {
-    return api.put('/api/contractor/update', payload)
+    return api.put('/contractor/update', payload)
   },
   delete: id => {
-    return api.delete(`/api/contractor/delete/${id}`)
+    return api.delete('/contractor/delete/${id}`)
   },
   saldoBalanceTopUp: data => {
-    return api.post(`/api/saldo/balance/top-up`, data)
+    return api.post('/saldo/balance/top-up`, data)
   },
   saldoContractorBalanceHistory: data => {
-    return api.post(`/api/saldo/contractor-balance-history`, data)
+    return api.post('/saldo/contractor-balance-history`, data)
   },
 }
 

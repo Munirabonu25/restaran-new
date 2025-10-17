@@ -105,6 +105,8 @@ const save = async () => {
 
 const getUpdatingItem = async id => {
   try {
+    loading.value = true
+
     const { data: response } = await LaboratoryServiceTypeService.get(id);
 
     const updateItem = response.data;
@@ -121,6 +123,8 @@ const getUpdatingItem = async id => {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false
   }
 };
 
@@ -160,8 +164,8 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-4xl" :title="$t(item ? 'update-laboratoryServiceType' : 'add-laboratoryServiceType')"
-    :show="isOpen" preset="card" @close="cancel">
+  <NModal class="w-4xl" :title="$t(item ? 'update-laboratoryServiceType' : 'add-laboratoryServiceType')" :show="isOpen"
+    preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')"
         :schema="v$.name" />

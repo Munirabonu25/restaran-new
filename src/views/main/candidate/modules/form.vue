@@ -184,6 +184,8 @@ const save = async () => {
 
 const getUpdatingItem = async (id, forPay = false) => {
   try {
+    loading.value = true
+
     const { data: response } = await CandidateService.get(id);
 
     setItem(response.data)
@@ -197,6 +199,8 @@ const getUpdatingItem = async (id, forPay = false) => {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false
   }
 };
 
@@ -392,7 +396,8 @@ onMounted(() => {
 
         <CSelect v-model:value="form.service.laboratoryTestNameIds" :disabled="loading"
           class="col-span-12 md:col-span-4" :label="$t('laboratoryTestName')" :options="laboratoryTestNameList"
-          :schema="v$.service.laboratoryTestNameIds" :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
+          :schema="v$.service.laboratoryTestNameIds"
+          :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
 
         <CSelect v-model:value="form.service.laboratories" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('laboratories')" :options="laboratoryServiceTypeList" :schema="v$.service.laboratories"

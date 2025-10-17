@@ -96,6 +96,8 @@ const save = async () => {
 
 const getUpdatingItem = async id => {
   try {
+    loading.value = true
+
     const { data: response } = await PaymentTypeService.get(id);
 
     const updateItem = response.data;
@@ -114,6 +116,8 @@ const getUpdatingItem = async id => {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false
   }
 };
 

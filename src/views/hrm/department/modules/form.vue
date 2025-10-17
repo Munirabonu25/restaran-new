@@ -106,6 +106,8 @@ const save = async () => {
 
 const getUpdatingItem = async id => {
   try {
+    loading.value = true
+
     const { data: response } = await DepartmentService.get(id);
 
     const updateItem = response.data;
@@ -126,6 +128,8 @@ const getUpdatingItem = async id => {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false
   }
 };
 
@@ -171,9 +175,10 @@ watch(
   <NModal class="w-md" :title="$t(item ? 'update-department' : 'add-department')" :show="isOpen" preset="card"
     @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CTreeSelect v-if="!item?.id || item?.parentId" v-model:value="form.parentId" :disabled="loading" class="col-span-12" :label="$t('department')"
-        :options="item?.id ? treeListWithDisabledIds(parentList, [item?.id]) : parentList"
-        :schema="v$.parentId" :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
+      <CTreeSelect v-if="!item?.id || item?.parentId" v-model:value="form.parentId" :disabled="loading"
+        class="col-span-12" :label="$t('department')"
+        :options="item?.id ? treeListWithDisabledIds(parentList, [item?.id]) : parentList" :schema="v$.parentId"
+        :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')" :schema="v$.name" />
       <CInput v-model:value="form.inn" :disabled="loading" class="col-span-12" :label="$t('inn')" :schema="v$.inn" />
       <CInput v-model:value="form.accountNumber" :disabled="loading" class="col-span-12" :label="$t('accountNumber')"

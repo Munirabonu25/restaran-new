@@ -105,6 +105,8 @@ const save = async () => {
 
 const getUpdatingItem = async id => {
   try {
+    loading.value = true
+
     const { data: response } = await ContractorService.get(id);
 
     const updateItem = response.data;
@@ -125,6 +127,8 @@ const getUpdatingItem = async id => {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false
   }
 };
 
@@ -179,8 +183,10 @@ watch(
         :schema="v$.phoneNumber" v-maska="'+998 ## ### ## ##'" />
       <CInput v-model:value="form.address" :disabled="loading" class="col-span-12" :label="$t('address')"
         :schema="v$.address" />
-      <CInput v-model:value="form.contractNumber" :disabled="loading" class="col-span-12" :label="$t('contractNumber')" :schema="v$.contractNumber" />
-      <CInput v-model:value="form.organizationInformation" :disabled="loading" class="col-span-12" :label="$t('organizationInformation')" :schema="v$.organizationInformation" />
+      <CInput v-model:value="form.contractNumber" :disabled="loading" class="col-span-12" :label="$t('contractNumber')"
+        :schema="v$.contractNumber" />
+      <CInput v-model:value="form.organizationInformation" :disabled="loading" class="col-span-12"
+        :label="$t('organizationInformation')" :schema="v$.organizationInformation" />
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">

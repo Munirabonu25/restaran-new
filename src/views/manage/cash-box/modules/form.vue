@@ -85,6 +85,8 @@ const save = async () => {
 
 const getUpdatingItem = async id => {
   try {
+    loading.value = true
+
     const { data: response } = await CashBoxService.get(id);
 
     const updateItem = response.data;
@@ -99,6 +101,8 @@ const getUpdatingItem = async id => {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false
   }
 };
 
@@ -140,14 +144,13 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-md" :title="$t(item ? 'update-cashBox' : 'add-cashBox')" :show="isOpen"
-    preset="card" @close="cancel">
+  <NModal class="w-md" :title="$t(item ? 'update-cashBox' : 'add-cashBox')" :show="isOpen" preset="card"
+    @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')"
-        :schema="v$.name" />
-      <CTreeSelect v-model:value="form.departmentId" :disabled="loading" class="col-span-12"
-        :label="$t('department')" :options="departmentList" :schema="v$.departmentId"
-        :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
+      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')" :schema="v$.name" />
+      <CTreeSelect v-model:value="form.departmentId" :disabled="loading" class="col-span-12" :label="$t('department')"
+        :options="departmentList" :schema="v$.departmentId" :render-label="item => getSelectLabel(item, 'name')"
+        value-field="id" />
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">
