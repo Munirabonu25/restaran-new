@@ -107,7 +107,7 @@ const signDataWithEIMZO = async (data, selectedKey) => {
 }
 
 const getChallenge = () => {
-  return api.get('/v.1/gateway/eimzo/frontend/challenge`)
+  return api.get(`/v.1/gateway/eimzo/frontend/challenge`)
 }
 
 export {
