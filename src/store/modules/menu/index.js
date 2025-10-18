@@ -380,6 +380,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       },
       children: [
         {
+          name: 'report_service-usage',
+          path: '/report/service-usage',
+          meta: {
+            title: 'serviceUsage',
+            i18nKey: 'serviceUsage',
+            permission: 'view report service-usage',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+        {
           name: 'report_service-usage-count',
           path: '/report/service-usage-count',
           meta: {

@@ -1,12 +1,16 @@
 <script setup>
-import { h, ref, watch } from 'vue';
+import { h, onMounted, ref, watch } from 'vue';
 import { ReportService } from '@/services/main/report.service';
+import { DepartmentService } from '@/services/main/department.service';
 import { useTable } from '@/hooks/common/table';
 import { $t } from '@/locales';
 
+const departmentList = ref([])
+
 const search = ref({
   endDate: null,
-  startDate: null
+  startDate: null,
+  departmentId: null
 })
 
 const {
@@ -47,6 +51,30 @@ watch(search.value, () => {
   getData()
 })
 
+const getDepartmentList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: ''
+      }
+    }
+
+    const { data: response } = await DepartmentService.list(payload);
+
+    departmentList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+onMounted(() => {
+  getDepartmentList()
+})
+
 </script>
 
 <template>
@@ -54,6 +82,10 @@ watch(search.value, () => {
     <!-- <div class="min-h-500px flex-col-stretch gap-16px"> -->
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-12 md:col-span-4">
+          <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
+            key-field="id" label-field="name" :placeholder="$t('department')" />
+        </div>
         <div class="col-span-12 md:col-span-4">
           <NDatePicker v-model:formatted-value="search.startDate" v-maska="'##.##.####'" type="date" :actions="null"
             format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('startDate')" :first-day-of-week="0"

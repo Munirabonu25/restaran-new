@@ -529,6 +529,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'report_service-usage',
+        path: '/report/service-usage',
+        component: 'view.report_service-usage',
+        meta: {
+          title: 'serviceUsage',
+          i18nKey: 'serviceUsage'
+        }
+      },
+      {
         name: 'report_service-usage-count',
         path: '/report/service-usage-count',
         component: 'view.report_service-usage-count',

@@ -76,15 +76,18 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
     return false;
   }
 
-  const loginSuccess = data => {
+  const loginSuccess = (data, withToken = true) => {
     userInfo.value = { id: data?.id, username: data.username };
 
     permissions.value = data.permissions;
-    accessToken.value = data.token;
 
-    TokenService.setToken(data.token);
     TokenService.setUserInfo(userInfo.value);
     TokenService.setPermissions(data.permissions);
+
+    if (withToken) {
+      accessToken.value = data.token;
+      TokenService.setToken(data.token);
+    }
   };
 
   const login = async (payload, redirect = true) => {
@@ -120,8 +123,22 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
     }
   };
 
+  const authMe = async () => {
+    try {
+      const { data: response } = await UserService.authMe();
+
+      loginSuccess(response.data, false);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.log(error);
+
+      window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    }
+  };
+
   return {
     login,
+    authMe,
     isLogin,
     userInfo,
     resetStore,

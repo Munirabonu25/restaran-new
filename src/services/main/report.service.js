@@ -1,6 +1,9 @@
 import api from '@/services/api.service'
 
 const ReportService = {
+  serviceUsage: data => {
+    return api.post(`/report/service-usage`, data)
+  },
   serviceUsageCount: data => {
     return api.post(`/report/service-usage-count`, data)
   },
