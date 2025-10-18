@@ -80,11 +80,9 @@ const rules = {
 
   service: {
     laboratories: {},
+    distinctiveTraitIds: {},
     laboratoryTestNameIds: {},
     serviceTypeId: { required },
-    distinctiveTraitIds: {
-      required: requiredIf(() => is86.value)
-    },
     licenseCategories: {
       required: requiredIf(() => is86.value)
     }
