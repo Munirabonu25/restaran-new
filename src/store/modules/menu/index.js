@@ -339,6 +339,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
+          name: 'references_laboratory-answer',
+          path: '/references/laboratory-answer',
+          meta: {
+            title: 'laboratoryServiceType',
+            permission: 'view laboratory answer',
+            i18nKey: 'laboratoryServiceType',
+            icon: 'streamline-ultimate:laboratory-drug-file',
+          }
+        },
+        {
           name: 'references_laboratory-test-name',
           path: '/references/laboratory-test-name',
           meta: {

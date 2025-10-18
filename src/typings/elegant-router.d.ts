@@ -58,6 +58,7 @@ declare module "@elegant-router/types" {
     "references_bank": "/references/bank";
     "references_disease-type": "/references/disease-type";
     "references_distinctive-traits": "/references/distinctive-traits";
+    "references_laboratory-answer": "/references/laboratory-answer";
     "references_laboratory-service-type": "/references/laboratory-service-type";
     "references_laboratory-test-name": "/references/laboratory-test-name";
     "references_main": "/references/main/:slug";
@@ -184,6 +185,7 @@ declare module "@elegant-router/types" {
     | "references_bank"
     | "references_disease-type"
     | "references_distinctive-traits"
+    | "references_laboratory-answer"
     | "references_laboratory-service-type"
     | "references_laboratory-test-name"
     | "references_main"

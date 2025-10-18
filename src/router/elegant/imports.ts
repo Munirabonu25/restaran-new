@@ -52,6 +52,7 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   references_bank: () => import("@/views/references/bank/index.vue"),
   "references_disease-type": () => import("@/views/references/disease-type/index.vue"),
   "references_distinctive-traits": () => import("@/views/references/distinctive-traits/index.vue"),
+  "references_laboratory-answer": () => import("@/views/references/laboratory-answer/index.vue"),
   "references_laboratory-service-type": () => import("@/views/references/laboratory-service-type/index.vue"),
   "references_laboratory-test-name": () => import("@/views/references/laboratory-test-name/index.vue"),
   references_main: () => import("@/views/references/main/[slug].vue"),

@@ -184,7 +184,6 @@ const getContractorList = async () => {
   }
 }
 
-
 watch(() => form.value.pinfl, () => {
   if (form.value.pinfl.length === 14) {
     getByPinfl(form.value.pinfl)

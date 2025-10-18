@@ -1,8 +1,9 @@
 <script setup>
 import { ref, toRefs, watch } from 'vue';
-import { helpers, required } from '@vuelidate/validators';
+import { helpers, required, requiredIf } from '@vuelidate/validators';
 import useVuelidate from '@vuelidate/core';
 import { LaboratoryTestNameService } from '@/services/main/laboratory-test-name.service';
+import { LaboratoryAnswerService } from '@/services/main/laboratory-answer.service';
 import { ItemService } from '@/services/main/item.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
@@ -21,6 +22,8 @@ const props = defineProps({
 
 const { item, isOpen } = toRefs(props);
 
+const laboratoryTypeList = [{ id: 'BACTERIOLOGICAL', name: 'BACTERIOLOGICAL' }, { id: 'CLINICAL', name: 'CLINICAL' }]
+const laboratoryAnswerList = ref([])
 const loading = ref(false);
 const itemList = ref([])
 
@@ -28,8 +31,11 @@ const initialValue = {
   name: '',
   price: '',
   orderNumber: '',
+  laboratoryType: null,
   applicableGender: '',
   forLaboratory: false,
+
+  laboratoryAnswerIds: [],
 
   expendableItems: [],
 
@@ -44,6 +50,9 @@ const rules = {
   orderNumber: { required },
   forLaboratory: { required },
   applicableGender: { required },
+  laboratoryType: {
+    required: requiredIf(() => form.value.forLaboratory)
+  },
 
   expendableItems: {
     $each: helpers.forEach({
@@ -122,7 +131,9 @@ const getUpdatingItem = async id => {
     form.value.price = updateItem?.price || '';
     form.value.orderNumber = +updateItem?.orderNumber || '';
     form.value.forLaboratory = updateItem?.forLaboratory || false;
+    form.value.laboratoryType = updateItem?.laboratoryType || null;
     form.value.applicableGender = updateItem?.applicableGender || '';
+    form.value.laboratoryAnswerIds = updateItem?.laboratoryAnswers?.map(item => item?.id);
 
     form.value.expendableItems = updateItem?.expendableItems?.map(expendable => ({ ...expendable, itemId: expendable?.item?.id || null, amount: expendable?.amount || '' })) || []
 
@@ -155,6 +166,26 @@ const getItemList = async () => {
   }
 }
 
+const getLaboratoryAnswerList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: '',
+      }
+    }
+
+    const { data: response } = await LaboratoryAnswerService.list(payload);
+
+    laboratoryAnswerList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
 watch(
   [item, isOpen],
   () => {
@@ -166,6 +197,7 @@ watch(
       }
 
       getItemList()
+      getLaboratoryAnswerList()
     }
   },
   { immediate: true }
@@ -197,12 +229,19 @@ watch(
       <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12 md:col-span-6"
         :label="$t('price')" :schema="v$.price" />
 
-      <!-- Laboratory checkbox -->
+      <CSelect v-if="form.forLaboratory" v-model:value="form.laboratoryType" :disabled="loading"
+        class="col-span-12 md:col-span-6" :label="$t('laboratoryType')" :options="laboratoryTypeList"
+        :schema="v$.laboratoryType" :render-label="item => $t(`${item?.name}`)" value-field="id" />
+
       <div class="col-span-12 md:col-span-6 flex items-center">
         <n-checkbox v-model:checked="form.forLaboratory">
           {{ $t('forLaboratory') }}
         </n-checkbox>
       </div>
+
+      <CSelect v-model:value="form.laboratoryAnswerIds" :disabled="loading" class="col-span-12"
+        :label="$t('laboratoryAnswer')" :options="laboratoryAnswerList" :schema="v$.laboratoryAnswerIds"
+        :render-label="item => item?.name" multiple value-field="id" />
 
       <n-table :single-line="false" class="col-span-12">
         <thead>

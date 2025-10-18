@@ -445,6 +445,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'references_laboratory-answer',
+        path: '/references/laboratory-answer',
+        component: 'view.references_laboratory-answer',
+        meta: {
+          title: 'references_laboratory-answer',
+          i18nKey: 'references_laboratory-answer'
+        }
+      },
+      {
         name: 'references_laboratory-service-type',
         path: '/references/laboratory-service-type',
         component: 'view.references_laboratory-service-type',
