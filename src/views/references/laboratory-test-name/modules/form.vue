@@ -267,8 +267,7 @@ watch(
               </td>
               <td class="flex flex-row justify-center">
                 <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
-                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
-                  :disabled="form.expendableItems?.length === 1" />
+                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)" />
               </td>
             </tr>
           </template>

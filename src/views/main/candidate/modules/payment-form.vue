@@ -95,8 +95,6 @@ const v$ = useVuelidate(rules, form, { $scope: false });
 const isBank = computed(() => form.value.payments?.find(item => item?.code?.toLowerCase() === 'bank')?.amount)
 
 const validate = async () => {
-  console.log(v$.value);
-
   return await v$.value.$validate();
 };
 
@@ -161,12 +159,9 @@ const save = async () => {
 
 const getUsageService = async () => {
   try {
-    const { data: response } = await CandidateService.getUsageService(props.serviceId);
+    const { data: response } = await CandidateService.getUsageService(serviceId.value);
 
-    usageData.value = {
-      ...response.data,
-      servicePrice: response.data?.laboratoryTestNames?.reduce((a, b) => a + (b?.price || 0), 0) + response.data?.laboratories?.reduce((a, b) => a + (b?.laboratoryServicePrice || 0), 0)
-    };
+    usageData.value = response.data
 
     form.value.contractorId = response.data?.candidate?.contractor?.id || null
   } catch (error) {
@@ -312,7 +307,7 @@ watch(
         </div>
       </div>
 
-      <div class="col-span-12 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] rounded-lg">
+      <div class="col-span-12 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg">
         <!-- <div v-if="isBank" class="flex flex-row justify-between">
           <span>{{ $t('contractor') }}</span>
           <span class="text-info">{{ usageData?.candidate?.contractor?.name }}</span>

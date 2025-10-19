@@ -3,6 +3,7 @@ import { ref, toRefs, watch } from 'vue';
 import { required } from '@vuelidate/validators';
 import useVuelidate from '@vuelidate/core';
 import { DistinctiveTraitsService } from '@/services/main/distinctive-traits.service';
+import { toCyrill, toLatin } from '@/locales/translate';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 
@@ -134,13 +135,13 @@ watch(
     preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
       <CInput v-model:value="form.name.lt" :disabled="loading" class="col-span-12" :label="$t('uzbekLatin')"
-        :schema="v$.lt" translate @translate="form.name.lt = toLatin(form.name.uz)">
+        :schema="v$.lt" >
         <template #suffix>
           <ButtonIcon size="small" icon="heroicons:language" @click="form.name.lt = toLatin(form.name.uz)" />
         </template>
       </CInput>
       <CInput v-model:value="form.name.uz" :disabled="loading" class="col-span-12" :label="$t('uzbekKrill')"
-        :schema="v$.uz" translate>
+        :schema="v$.uz" >
         <template #suffix>
           <ButtonIcon size="small" icon="heroicons:language" @click="form.name.uz = toCyrill(form.name.lt)" />
         </template>

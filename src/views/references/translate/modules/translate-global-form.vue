@@ -138,13 +138,13 @@ onMounted(() => {
     <NModal class="w-md" :title="$t('edit')" :show="showEditLang" preset="card" @close="showEditLang = false">
       <div class="grid grid-cols-12 gap-2">
         <CInput v-model:value="form.lt" :disabled="loading" class="col-span-12" :label="$t('uzbekLatin')"
-          :schema="v$.lt" translate @translate="form.lt = toLatin(form.uz)">
+          :schema="v$.lt">
           <template #suffix>
             <ButtonIcon size="small" icon="heroicons:language" @click="form.lt = toLatin(form.uz)" />
           </template>
         </CInput>
         <CInput v-model:value="form.uz" :disabled="loading" class="col-span-12" :label="$t('uzbekKrill')"
-          :schema="v$.uz" translate>
+          :schema="v$.uz">
           <template #suffix>
             <ButtonIcon size="small" icon="heroicons:language" @click="form.uz = toCyrill(form.lt)" />
           </template>

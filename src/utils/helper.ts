@@ -291,6 +291,10 @@ const treeListWithDisabledIds = (list: any, ids: any) => {
   }))
 }
 
+const listWithDisabledIds = (list: any, ids: any) => {
+  return list?.map((item: any) => ({ ...item, disabled: ids.includes(item.id) }))
+}
+
 // @ts-ignore
 Array.prototype.deepFind = function (deepKey: any, cb: any) {
   let found
@@ -301,7 +305,7 @@ Array.prototype.deepFind = function (deepKey: any, cb: any) {
       return true
     }
 
-    if (Array.isArray(elem[deepKey])) {
+    if (Array.isArray(elem?.[deepKey])) {
       return elem[deepKey].some(someCb)
     }
 
@@ -341,6 +345,7 @@ export {
   getSelectLabel,
   disableFutureDates,
   getLabelTranslates,
+  listWithDisabledIds,
   capitalizeFirstLetter,
   formatNumberWithSpaces,
   treeListWithDisabledIds

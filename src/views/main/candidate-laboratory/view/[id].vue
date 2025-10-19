@@ -1,7 +1,7 @@
 <script setup>
 import { CandidateService } from '@/services/main/candidate.service'
 import { useRoute, useRouter } from 'vue-router';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import uploadForm from '@/views/main/candidate/modules/upload-form.vue';
 import DiagnosedIllnessForm from '../modules/diagnosed-illness-form.vue';
 
@@ -22,7 +22,10 @@ const getUsageService = async () => {
   try {
     const { data: response } = await CandidateService.getUsageService(route?.params?.id);
 
-    usageData.value = response.data;
+    usageData.value = {
+      ...response.data,
+      laboratoryTests: response.data?.laboratoryTests?.filter(item => item?.forLaboratory)
+    };
   } catch (error) {
     console.log(error);
 
@@ -37,28 +40,110 @@ const successUploadForm = () => {
   cancel()
 }
 
+const isDisabled = computed(() => [...usageData.value?.laboratories, ...usageData.value?.laboratoryTests]?.some(item => item?.laboratoryStatus !== 'COMPLETED'))
+
 onMounted(() => {
   getUsageService()
 })
 </script>
 
 <template>
-  <div>
-    <div class="h-[70vh]">
-      <iframe :src="`${baseUrl}/${usageData?.laboratoryAnswerUrl?.[0]}`" type="" class="w-full h-full" />
-    </div>
+  <div class="flex flex-col gap-2">
+    <NCard class="card-wrapper">
+      <template #header>
+        <div class="flex items-center justify-between">
+          <p>{{ $t('candidate') }}</p>
+        </div>
+      </template>
 
-    <NCard class="card-wrapper no-print mt-2">
+      <div class="flex flex-col lg:flex-row">
+        <div class="flex items-center justify-center flex-1 px-5 lg:justify-start">
+          <div class="relative flex-none w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 image-fit">
+            <img alt="Tibbiy ko'rik" class="rounded-full"
+              src="https://img.freepik.com/free-vector/doctor-with-patient-characters-vector_53876-169029.jpg?t=st=1751887228~exp=1751890828~hmac=1f41ca07e5dc3611be684ffce32f3c6757cbee85a06da469040c3e698141c0d2&w=1380" />
+          </div>
+          <div class="ml-5">
+            <div class="w-24 text-lg font-medium truncate sm:w-40 sm:whitespace-normal">
+              {{ `${usageData?.candidate?.lastName || ''} ${usageData?.candidate?.firstName || ''}
+              ${usageData?.candidate?.parentName || ''}` }}
+            </div>
+            <div class="text-slate-500">{{ $t('pinfl') }}: {{ usageData?.candidate?.pinfl }}</div>
+          </div>
+        </div>
+        <div
+          class="flex-1 px-5 pt-5 mt-6 border-t border-l border-r lg:mt-0 border-slate-200/60 dark:border-darkmode-400 lg:border-t-0 lg:pt-0">
+          <div class="font-medium text-center lg:text-left lg:mt-3">
+            {{ $t('details') }}
+          </div>
+          <div class="flex flex-col items-center justify-center mt-4 lg:items-start">
+            <div class="flex items-center truncate sm:whitespace-normal">
+              <SvgIcon icon="solar:phone-calling-rounded-bold-duotone" class="w-6 h-6 mr-2" />
+              {{ usageData?.candidate?.phoneNumber }}
+            </div>
+            <div class="flex items-center mt-3 truncate sm:whitespace-normal">
+              <SvgIcon icon="solar:calendar-bold-duotone" class="w-6 h-6 mr-2" />
+              {{ usageData?.candidate?.birthDate }}
+            </div>
+            <div class="flex items-center mt-3 truncate sm:whitespace-normal">
+              <SvgIcon icon="solar:map-point-wave-bold-duotone" class="w-6 h-6 mr-2" />
+              {{ usageData?.candidate?.address }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </NCard>
+
+
+    <NCard class="card-wrapper">
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-12 font-semibold">
+          {{ $t('laboratory') }}
+        </div>
+        <div
+          class="col-span-12 md:col-span-4 lg:col-span-3 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg"
+          v-for="(item, index) in usageData?.laboratories" :key="index">
+          <span class="font-semibold">{{ `${item?.labTestName || item?.laboratoryServiceTypeName}` }}</span>
+          <span>
+            {{ $t(`laboratoryStatus.${item?.laboratoryStatus}`) }}
+          </span>
+          <span>
+            {{ item?.laboratoryReceivedDate }}
+
+            {{ item?.laboratoryCompletedDate ? `/ ${item?.laboratoryCompletedDate} ` : '' }}
+          </span>
+        </div>
+      </div>
+    </NCard>
+
+    <NCard class="card-wrapper">
+      <div class="grid grid-cols-12 gap-2">
+        <div
+          class="col-span-12 md:col-span-4 lg:col-span-3 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg"
+          v-for="(item, index) in usageData?.laboratoryTests" :key="index">
+          <span class="font-semibold">{{ `${item?.labTestName || item?.laboratoryServiceTypeName}` }}</span>
+          <span>
+            {{ $t(`laboratoryStatus.${item?.laboratoryStatus}`) }}
+          </span>
+          <span>
+            {{ item?.laboratoryReceivedDate }}
+
+            {{ item?.laboratoryCompletedDate ? `/ ${item?.laboratoryCompletedDate} ` : '' }}
+          </span>
+        </div>
+      </div>
+    </NCard>
+
+    <NCard class="card-wrapper no-print">
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">
           {{ $t('back') }}
         </NButton>
-        <NButton v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION'" size="medium" type="warning" :loading="loading"
-          @click="diagnosedIllnessFormModal = true">
+        <NButton v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('set diagnosed-illness-status')" :disabled="isDisabled" size="medium"
+          type="warning" :loading="loading" @click="diagnosedIllnessFormModal = true">
           {{ $t('reject') }}
         </NButton>
-        <NButton v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION'" size="medium" type="primary" :loading="loading"
-          @click="uploadFormModal = true">
+        <NButton v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('medical document-upload')" :disabled="isDisabled" size="medium"
+          type="primary" :loading="loading" @click="uploadFormModal = true">
           {{ $t('accept') }}
         </NButton>
       </div>

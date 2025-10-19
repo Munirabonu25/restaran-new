@@ -122,8 +122,8 @@ onMounted(() => {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="(item, index) in usageData?.laboratoryTestNames" :key="index">
-                    <td>{{ item?.name }}</td>
+                  <tr v-for="(item, index) in usageData?.laboratoryTests" :key="index">
+                    <td>{{ item?.labTestName }}</td>
                     <td></td>
                     <td></td>
                   </tr>

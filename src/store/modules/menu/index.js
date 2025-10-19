@@ -46,15 +46,77 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         icon: 'fa6-solid:not-equal',
       }
     },
+    // {
+    //   name: 'main_candidate-laboratory',
+    //   path: '/main/candidate-laboratory',
+    //   meta: {
+    //     title: 'candidateLaboratory',
+    //     permission: 'view laboratory',
+    //     i18nKey: 'candidateLaboratory',
+    //     icon: 'fontisto:laboratory',
+    //   }
+    // },
     {
-      name: 'main_candidate-laboratory',
-      path: '/main/candidate-laboratory',
+      name: 'internal-laboratory',
+      path: '/internal-laboratory',
       meta: {
-        title: 'candidateLaboratory',
-        permission: 'view laboratory',
-        i18nKey: 'candidateLaboratory',
-        icon: 'fontisto:laboratory',
-      }
+        title: 'internal-laboratory',
+        i18nKey: 'internal-laboratory',
+        icon: 'solar:settings-bold-duotone',
+      },
+      children: [
+        {
+          name: 'main_laboratory/internal',
+          path: '/main/laboratory/internal/CLINICAL',
+          meta: {
+            title: 'internal.CLINICAL',
+            permission: 'view laboratory-clinical',
+            i18nKey: 'internal.CLINICAL',
+            icon: 'fontisto:laboratory',
+          }
+        },
+        {
+          name: 'main_laboratory/internal',
+          path: '/main/laboratory/internal/BACTERIOLOGICAL',
+          meta: {
+            title: 'internal.BACTERIOLOGICAL',
+            permission: 'view laboratory-bacteriological',
+            i18nKey: 'internal.BACTERIOLOGICAL',
+            icon: 'fontisto:laboratory',
+          }
+        },
+      ]
+    },
+    {
+      name: 'external-laboratory',
+      path: '/external-laboratory',
+      meta: {
+        title: 'external-laboratory',
+        i18nKey: 'external-laboratory',
+        icon: 'solar:settings-bold-duotone',
+      },
+      children: [
+        {
+          name: 'main_laboratory/external',
+          path: '/main/laboratory/external/CLINICAL',
+          meta: {
+            title: 'external.CLINICAL',
+            permission: 'view laboratory-test-name-clinical',
+            i18nKey: 'external.CLINICAL',
+            icon: 'fontisto:laboratory',
+          }
+        },
+        {
+          name: 'main_laboratory/external',
+          path: '/main/laboratory/external/BACTERIOLOGICAL',
+          meta: {
+            title: 'external.BACTERIOLOGICAL',
+            permission: 'view laboratory-test-name-bacteriological',
+            i18nKey: 'external.BACTERIOLOGICAL',
+            icon: 'fontisto:laboratory',
+          }
+        },
+      ]
     },
     {
       name: 'main_candidate_pending-paid',
@@ -342,9 +404,9 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           name: 'references_laboratory-answer',
           path: '/references/laboratory-answer',
           meta: {
-            title: 'laboratoryServiceType',
-            permission: 'view laboratory answer',
-            i18nKey: 'laboratoryServiceType',
+            title: 'laboratoryAnswer',
+            permission: 'view laboratory-asnwer',
+            i18nKey: 'laboratoryAnswer',
             icon: 'streamline-ultimate:laboratory-drug-file',
           }
         },

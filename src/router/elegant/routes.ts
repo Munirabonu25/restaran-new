@@ -334,6 +334,36 @@ export const generatedRoutes: GeneratedRoute[] = [
         ]
       },
       {
+        name: 'main_laboratory',
+        path: '/main/laboratory',
+        meta: {
+          title: 'main_laboratory',
+          i18nKey: 'main_laboratory'
+        },
+        children: [
+          {
+            name: 'main_laboratory_external',
+            path: '/main/laboratory/external/:slug',
+            component: 'view.main_laboratory_external',
+            meta: {
+              isDynamic: true,
+              title: 'main_laboratory_external',
+              i18nKey: 'main_laboratory_external'
+            }
+          },
+          {
+            name: 'main_laboratory_internal',
+            path: '/main/laboratory/internal/:slug',
+            component: 'view.main_laboratory_internal',
+            meta: {
+              isDynamic: true,
+              title: 'main_laboratory_internal',
+              i18nKey: 'main_laboratory_internal'
+            }
+          }
+        ]
+      },
+      {
         name: 'main_sale',
         path: '/main/sale',
         component: 'view.main_sale',
@@ -449,8 +479,8 @@ export const generatedRoutes: GeneratedRoute[] = [
         path: '/references/laboratory-answer',
         component: 'view.references_laboratory-answer',
         meta: {
-          title: 'references_laboratory-answer',
-          i18nKey: 'references_laboratory-answer'
+          title: 'laboratoryAnswer',
+          i18nKey: 'laboratoryAnswer'
         }
       },
       {

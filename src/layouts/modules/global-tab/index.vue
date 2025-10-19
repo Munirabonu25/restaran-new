@@ -146,12 +146,27 @@ function removeFocus() {
   (document.activeElement as HTMLElement)?.blur();
 }
 
+function deepFind(array: any[], childrenKey: string, predicate: (item: any) => boolean): any {
+  for (const item of array) {
+    if (predicate(item)) return item
+    if (item[childrenKey] && item[childrenKey].length) {
+      const found = deepFind(item[childrenKey], childrenKey, predicate)
+      if (found) return found
+    }
+  }
+  return null
+}
+
 // watch
 watch(
   () => route.fullPath,
   () => {
     if (route?.meta?.isDynamic) {
-      const selected = menuStore.menuItems?.deepFind('children', (item: any) => item?.path === route?.fullPath)
+      const selected = deepFind(
+        menuStore?.menuItems ?? [],
+        'children',
+        (item: any) => item?.path === route?.fullPath
+      )
 
       tabStore.addTab({ ...route, ...selected });
     } else {

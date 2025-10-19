@@ -3,6 +3,7 @@ import { h, onMounted, ref, watch } from 'vue';
 import { CandidateService } from '@/services/main/candidate.service';
 import { useTable } from '@/hooks/common/table';
 import UploadForm from '../modules/upload-form.vue';
+import SendLaboratoryForm from '../modules/send-laboratory-form.vue';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
@@ -11,8 +12,8 @@ import Filters from '../modules/filters.vue';
 
 const router = useRouter()
 
-const uploadFormModal = ref(false)
 const activeItem = ref(null)
+const isOpen = ref(false)
 
 const search = ref({
   value: '',
@@ -103,7 +104,7 @@ const {
       title: $t('action'),
       align: 'center',
       render(row) {
-        const viewBtn = row?.laboratoryStatus === 'COMPLETED' && h(ButtonIcon, {
+        const viewBtn = h(ButtonIcon, {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
           iconClass: '!text-info',
@@ -111,19 +112,19 @@ const {
           onClick: () => viewItem(row)
         });
 
-        const uploadBtn = (row?.medicalExaminationStatus === 'UNDER_EXAMINATION' && !row?.laboratoryStatus) && h(ButtonIcon, {
-          size: 'small',
-          icon: 'solar:cloud-upload-bold-duotone',
-          iconClass: '!text-primary',
-          permission: 'upload certificate',
-          tooltipContent: $t('uploadBtn'),
-          onClick: () => {
-            activeItem.value = row
-            uploadFormModal.value = true
-          }
-        });
+        // const uploadBtn = (row?.medicalExaminationStatus === 'UNDER_EXAMINATION' && !row?.laboratoryStatus) && h(ButtonIcon, {
+        //   size: 'small',
+        //   icon: 'solar:cloud-upload-bold-duotone',
+        //   iconClass: '!text-primary',
+        //   permission: 'upload certificate',
+        //   tooltipContent: $t('uploadBtn'),
+        //   onClick: () => {
+        //     activeItem.value = row
+        //     isOpen.value = 'form'
+        //   }
+        // });
 
-        return [viewBtn, uploadBtn];
+        return [viewBtn];
       }
     }
   ]
@@ -133,13 +134,18 @@ watch(search.value, () => {
   getData()
 })
 
-const successUploadForm = () => {
-  uploadFormModal.value = false
+const successForm = () => {
+  isOpen.value = false
   getData()
 }
 
 const viewItem = (item) => {
   router.push(`/main/candidate-laboratory/view/${item?.id}`)
+}
+
+const sendLaboratory = laboratoryType => {
+  activeItem.value = { laboratoryType }
+  isOpen.value = 'send-laboratory'
 }
 
 </script>
@@ -154,13 +160,28 @@ const viewItem = (item) => {
           <p>{{ $t('candidatePendingPaid') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
-            :add-button="false" />
+            :add-button="false">
+            <template #prefix>
+              <NButton size="small" type="primary" @click="sendLaboratory('LABORATORY')">
+                <template #icon>
+                  <icon-lets-icons:send-duotone-line class="text-icon" />
+                </template>
+                {{ $t('sendLaboratory') }}
+              </NButton>
+              <NButton size="small" type="info" @click="sendLaboratory('LABORATORY_TEST_NAME')">
+                <template #icon>
+                  <icon-lets-icons:send-duotone-line class="text-icon" />
+                </template>
+                {{ $t('sendLaboratoryTestName') }}
+              </NButton>
+            </template>
+          </TableHeaderOperation>
         </div>
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" />
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">
@@ -172,8 +193,10 @@ const viewItem = (item) => {
     </NCard>
     <!-- </div> -->
 
-    <upload-form :service-id="activeItem?.id" :isOpen="uploadFormModal" @cancel="uploadFormModal = false"
-      @success="successUploadForm" />
+    <upload-form :service-id="activeItem?.id" :isOpen="isOpen === 'form'" @cancel="isOpen = false"
+      @success="successForm" />
+    <send-laboratory-form :laboratory-type="activeItem?.laboratoryType" :isOpen="isOpen === 'send-laboratory'"
+      @cancel="isOpen = false" @success="successForm" />
   </NSpace>
 </template>
 

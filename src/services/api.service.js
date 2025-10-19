@@ -45,7 +45,7 @@ api.interceptors.response.use(
 
     // toast.error(error.response?.data?.message)
 
-    if (error.request?.status === 401 || error.request?.status === 403) {
+    if (error.request?.status === 401) {
       // auth().logout();
 
       const authStore = useAuthStore();

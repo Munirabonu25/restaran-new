@@ -46,6 +46,24 @@ const CandidateService = {
   serviceUsageByCashBox: (data) => {
     return api.post(`/candidate-service-usage/by-cash-box`, data)
   },
+  sendLaboratory: (data) => {
+    return api.post(`/candidate/send-laboratory`, data)
+  },
+  sendLaboratoryTestName: (data) => {
+    return api.post(`/candidate/send-laboratory-test-name`, data)
+  },
+  listLaboratory: data => {
+    return api.post(`/candidate-service-usage/list-laboratory`, data)
+  },
+  listLaboratoryTestName: data => {
+    return api.post(`/candidate-service-usage/list-laboratory-test-name`, data)
+  },
+  uploadLaboratoryAnswer: (data) => {
+    return api.post(`/candidate/upload-laboratory-answer`, data)
+  },
+  uploadLaboratoryTestNameAnswer: (data) => {
+    return api.post(`/candidate/upload-laboratory-test-name-answer`, data)
+  },
 }
 
 export { CandidateService }

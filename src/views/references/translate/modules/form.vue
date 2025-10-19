@@ -140,7 +140,7 @@ watch(
         </template>
       </CInput>
       <CInput v-model:value="form.localeName.uz" :disabled="loading" class="col-span-12" :label="$t('uzbekKrill')"
-        :schema="v$.localeName.uz" translate>
+        :schema="v$.localeName.uz" >
         <template #suffix>
           <ButtonIcon size="small" icon="heroicons:language"
             @click="form.localeName.uz = toCyrill(form.localeName.lt)" />

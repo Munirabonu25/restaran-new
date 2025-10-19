@@ -1,0 +1,257 @@
+<script setup>
+import { computed, ref, toRefs, watch } from 'vue';
+import { helpers, required } from '@vuelidate/validators';
+import useVuelidate from '@vuelidate/core';
+import { PaymentTypeService } from "@/services/main/payment-type.service";
+import { CandidateService } from '@/services/main/candidate.service';
+import { ZetReportService } from '@/services/main/zet-report.service';
+import { TokenService } from '@/services/token.service';
+import { $t } from '@/locales';
+import { ContractorService } from '@/services/main/contractor.service';
+import { jsonClone } from '~/packages/utils/src';
+import { formatNumberWithSpaces, getSelectLabel, listWithDisabledIds } from '@/utils/helper';
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
+
+const emit = defineEmits(['cancel', 'success']);
+
+const props = defineProps({
+  isOpen: {
+    type: Boolean,
+    default: false
+  },
+  laboratoryType: {
+    type: String,
+  }
+});
+
+const { laboratoryType, isOpen } = toRefs(props);
+
+const candidateData = ref(null)
+const loading = ref(false);
+
+const initialValue = {
+  pinfl: '',
+  items: [
+    {
+      id: null,
+      sampleNumber: ''
+    }
+  ],
+
+  status: "ACTIVE",
+};
+
+const form = ref(jsonClone(initialValue));
+
+const rules = {
+  pinfl: {},
+  items: {
+    $each: helpers.forEach({
+      id: { required },
+      sampleNumber: { required },
+    })
+  }
+};
+
+const v$ = useVuelidate(rules, form, { $scope: false });
+
+const validate = async () => {
+  return await v$.value.$validate();
+};
+
+const setDefault = () => {
+  form.value = jsonClone(initialValue);
+
+  v$.value.$reset();
+};
+
+const cancel = () => {
+  emit('cancel');
+
+  setDefault();
+};
+
+const success = async () => {
+  emit('success');
+
+  setDefault();
+};
+
+const addItem = () => {
+  form.value.items.push({
+    id: null,
+    sampleNumber: '',
+  })
+}
+
+const removeItem = (index) => {
+  form.value.items.splice(index, 1)
+}
+
+const save = async () => {
+  if (await validate()) {
+    try {
+      loading.value = true;
+
+      const payload = form.value.items;
+
+      const { data: response } = await CandidateService[laboratoryType.value === 'LABORATORY' ? 'sendLaboratory' : 'sendLaboratoryTestName'](payload);
+
+      window.$message?.success(response?.message);
+
+      success();
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.log(error);
+
+      window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    } finally {
+      loading.value = false;
+    }
+  }
+};
+
+const getByPinfl = async (pinfl) => {
+  try {
+    loading.value = true
+
+    const { data: response } = await CandidateService.byPinfl(pinfl);
+
+    if (response.data) {
+      candidateData.value = {
+        ...response.data,
+        laboratories: response.data?.serviceUsages?.[0]?.laboratories,
+        laboratoryTests: response.data?.serviceUsages?.[0]?.laboratoryTests?.filter(item => item?.forLaboratory)
+      }
+    }
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false
+  }
+}
+
+watch(() => form.value.pinfl, () => {
+  if (form.value.pinfl?.length === 14) {
+    getByPinfl(form.value.pinfl)
+  } else {
+    candidateData.value = null
+    form.value.items = [
+      {
+        id: null,
+        sampleNumber: ''
+      }
+    ]
+  }
+})
+
+watch(
+  [laboratoryType, isOpen],
+  () => {
+    if (laboratoryType.value && isOpen.value) {
+      setDefault()
+    }
+  },
+  { immediate: true }
+);
+</script>
+
+<template>
+  <NModal class="w-4xl" :title="laboratoryType" :show="isOpen" preset="card" @close="cancel">
+    <div class="grid grid-cols-12 gap-2">
+      <CInput v-model:value="form.pinfl" :disabled="loading" :label="$t('pinfl')" :schema="v$.pinfl"
+        v-maska="'##############'" class="col-span-12" />
+      <template v-if="candidateData">
+        <div class="col-span-12 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg">
+          <div class="flex flex-row justify-between">
+            <span>{{ $t('fullName') }}</span>
+            <span>
+              {{ `${candidateData?.lastName || ''} ${candidateData?.firstName || ''} ${candidateData?.parentName || ''}`
+              }}
+            </span>
+          </div>
+          <div class="flex flex-row justify-between">
+            <span>{{ $t('serviceType') }}</span>
+            <span>
+              {{ candidateData?.serviceUsages?.[0]?.serviceTypeName }}
+            </span>
+          </div>
+        </div>
+
+        <div class="col-span-12 border"></div>
+
+        <div class="col-span-12 md:col-span-4 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg"
+          v-for="(item, index) in candidateData?.[laboratoryType === 'LABORATORY' ? 'laboratories' : 'laboratoryTests']"
+          :key="index">
+          <span class="font-semibold">{{ `${item?.labTestName || item?.laboratoryServiceTypeName}` }}</span>
+          <span>
+            {{ $t(`laboratoryStatus.${item?.laboratoryStatus}`) }}
+          </span>
+          <span>
+            {{ item?.laboratoryReceivedDate }}
+
+            {{ item?.laboratoryCompletedDate ? `/ ${item?.laboratoryCompletedDate} ` : '' }}
+          </span>
+        </div>
+      </template>
+
+      <n-table :single-line="false" class="col-span-12">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>{{ $t('serviceType') }}</th>
+            <th>{{ $t('sampleNumber') }}</th>
+            <th style="text-align: center;">{{ $t('actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template v-if="form.items?.length">
+            <tr v-for="(item, index) in form.items" :key="index">
+              <td>{{ index + 1 }}</td>
+              <td>
+                <CSelect v-model:value="item.id" :disabled="loading" :placeholder="$t('item')"
+                  :options="listWithDisabledIds(candidateData?.[laboratoryType === 'LABORATORY' ? 'laboratories' : 'laboratoryTests']?.filter(item => item?.laboratoryStatus === 'BEFORE_LABORATORY'), form.items?.map((value, key) => key !== index ? value?.id : ''))"
+                  :schema="v$.items.$each.$response.$data[index].id"
+                  :render-label="item => `${item?.labTestName || item?.laboratoryServiceTypeName}`" value-field="id"
+                  :error-text="false" />
+              </td>
+              <td>
+                <CInput v-model:value="item.sampleNumber" :disabled="loading" :placeholder="$t('sampleNumber')"
+                  :schema="v$.items.$each.$response.$data[index].sampleNumber" :error-text="false" />
+              </td>
+              <td class="flex flex-row justify-center">
+                <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
+                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
+                  :disabled="form.items?.length === 1" />
+              </td>
+            </tr>
+          </template>
+          <template v-else>
+            <tr>
+              <td colspan="100">
+                <NButton class="w-full" size="medium" strong secondary type="primary" :loading="loading"
+                  @click="addItem">
+                  {{ $t('addItem') }}
+                </NButton>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </n-table>
+    </div>
+    <template #footer>
+      <div class="flex flex-row justify-end space-x-2">
+        <NButton size="medium" :loading="loading" @click="cancel">
+          {{ $t('back') }}
+        </NButton>
+        <NButton size="medium" type="primary" :loading="loading" @click="save">
+          {{ $t('save') }}
+        </NButton>
+      </div>
+    </template>
+  </NModal>
+</template>

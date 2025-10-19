@@ -7,6 +7,7 @@ import { CandidateService } from '@/services/main/candidate.service';
 import { DistinctiveTraitsService } from '@/services/main/distinctive-traits.service';
 import { ServiceTypeService } from "@/services/main/service-type.service";
 import { LaboratoryTestNameService } from "@/services/main/laboratory-test-name.service";
+import { ZetReportService } from '@/services/main/zet-report.service';
 import { ContractorService } from '@/services/main/contractor.service';
 import { TokenService } from '@/services/token.service';
 import { disableFutureDates, formatNumberWithSpaces, getSelectLabel } from '@/utils/helper';
@@ -19,6 +20,7 @@ const route = useRoute()
 
 const serviceLicenseCategoryList = ref([{ id: 'A' }, { id: 'B', }, { id: 'C', }, { id: 'D', }, { id: 'E' }])
 const genderList = [{ id: 'MALE', name: 'MALE' }, { id: 'FEMALE', name: 'FEMALE' }]
+const cashBox = ref(JSON.parse(TokenService.getCashBox()))
 const laboratoryServiceTypeList = ref([]);
 const laboratoryTestNameList = ref([]);
 const distinctiveTraitsList = ref([]);
@@ -26,6 +28,7 @@ const paymentFormModal = ref(false)
 const serviceTypeList = ref([]);
 const contractorList = ref([])
 const loading = ref(false);
+const canAdd = ref(false);
 
 const passportFormat = helpers.withMessage(
   $t('passportValidation'),
@@ -49,11 +52,12 @@ const initialValue = {
     id: null
   },
   service: {
+    cashBoxId: null,
     laboratories: [],
     serviceTypeId: null,
+    laboratoryTests: [],
     licenseCategories: [],
     distinctiveTraitIds: [],
-    laboratoryTestNameIds: [],
   },
 };
 
@@ -80,8 +84,9 @@ const rules = {
 
   service: {
     laboratories: {},
+    cashBoxId: { required },
     distinctiveTraitIds: {},
-    laboratoryTestNameIds: {},
+    laboratoryTests: {},
     serviceTypeId: { required },
     licenseCategories: {
       required: requiredIf(() => is86.value)
@@ -105,7 +110,7 @@ const selectedService = computed(() =>
 )
 
 watch(selectedService, (selected) => {
-  form.value.service.laboratoryTestNameIds =
+  form.value.service.laboratoryTests =
     selected?.laboratoryTestNames?.map(item => item?.id) ?? []
 })
 
@@ -158,7 +163,8 @@ const save = async () => {
           ...form.value.service,
           cashBoxId: JSON.parse(TokenService.getCashBox())?.id,
           licenseCategories: form.value.service.licenseCategories?.join(','),
-          laboratories: form.value.service.laboratories?.map(id => ({ laboratoryServiceTypeId: id }))
+          laboratoryTests: form.value.service.laboratoryTests?.map(id => ({ labTestId: id })),
+          laboratories: form.value.service.laboratories?.map(id => ({ laboratoryServiceTypeId: id })),
         }
       }
 
@@ -237,6 +243,31 @@ watch(() => form.value.pinfl, () => {
     getByPinfl(form.value.pinfl)
   }
 })
+
+const selectedCashBox = () => {
+  router.push(cashBox.value ? '/main/sale' : '/manage/cash-box')
+}
+
+const checkCashBox = async () => {
+  if (!cashBox.value) return canAdd.value = false
+
+  try {
+    const { data: response } = await ZetReportService.status(cashBox.value?.id);
+
+    if (response.data) {
+      canAdd.value = true
+      TokenService.setZetReportId(response.data)
+      form.value.service.cashBoxId = cashBox.value?.id
+    } else {
+      TokenService.removeZetReportId()
+      canAdd.value = false
+    }
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
 
 const getServiceTypeList = async () => {
   try {
@@ -334,6 +365,8 @@ const getContractorList = async () => {
 onMounted(() => {
   setDefault();
 
+  checkCashBox()
+
   if (route.params?.id) {
     getUpdatingItem(route.params?.id);
   }
@@ -358,7 +391,7 @@ onMounted(() => {
         </div>
       </template>
 
-      <div class="grid grid-cols-12 gap-2">
+      <div v-if="canAdd" class="grid grid-cols-12 gap-2">
         <CInput class="col-span-12 md:col-span-4" v-model:value="form.pinfl" :disabled="loading" :label="$t('pinfl')"
           :schema="v$.pinfl" v-maska="'##############'" />
 
@@ -392,9 +425,8 @@ onMounted(() => {
           :label="$t('serviceType')" :options="serviceTypeList" :schema="v$.service.serviceTypeId"
           :render-label="item => item?.name" value-field="id" />
 
-        <CSelect v-model:value="form.service.laboratoryTestNameIds" :disabled="loading"
-          class="col-span-12 md:col-span-4" :label="$t('laboratoryTestName')" :options="laboratoryTestNameList"
-          :schema="v$.service.laboratoryTestNameIds"
+        <CSelect v-model:value="form.service.laboratoryTests" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('laboratoryTestName')" :options="laboratoryTestNameList" :schema="v$.service.laboratoryTests"
           :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
 
         <CSelect v-model:value="form.service.laboratories" :disabled="loading" class="col-span-12 md:col-span-4"
@@ -417,12 +449,22 @@ onMounted(() => {
           :schema="v$.service.distinctiveTraitIds" :render-label="item => getSelectLabel(item, 'name')" value-field="id"
           multiple />
       </div>
+      <NButton v-else class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading"
+        @click="selectedCashBox">
+        <div class="flex flex-col justify-center items-center gap-4">
+          <div class="bg-warning rounded-full p-3">
+            <SvgIcon icon="typcn:warning" class="w-14 h-14 !text-white" />
+          </div>
+
+          <span class="text-2xl font-semibold">{{ $t(cashBox ? 'zReportNotOpened' : 'cashBoxNotSelected') }}</span>
+        </div>
+      </NButton>
       <template #footer>
         <div class="flex flex-row justify-end space-x-2">
           <NButton size="medium" :loading="loading" @click="cancel">
             {{ $t('back') }}
           </NButton>
-          <NButton size="medium" type="primary" :loading="loading" @click="save">
+          <NButton :disabled="!canAdd" size="medium" type="primary" :loading="loading" @click="save">
             {{ $t('save') }}
           </NButton>
         </div>
