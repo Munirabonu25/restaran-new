@@ -46,6 +46,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         icon: 'fa6-solid:not-equal',
       }
     },
+    {
+      name: 'main_candidate_pending-paid',
+      path: '/main/candidate/pending-paid',
+      meta: {
+        title: 'candidatePendingPaid',
+        permission: 'view candidate paid-pending',
+        i18nKey: 'candidatePendingPaid',
+        icon: 'solar:document-medicine-bold-duotone',
+      }
+    },
     // {
     //   name: 'main_candidate-laboratory',
     //   path: '/main/candidate-laboratory',
@@ -117,16 +127,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
       ]
-    },
-    {
-      name: 'main_candidate_pending-paid',
-      path: '/main/candidate/pending-paid',
-      meta: {
-        title: 'candidatePendingPaid',
-        permission: 'view candidate paid-pending',
-        i18nKey: 'candidatePendingPaid',
-        icon: 'solar:document-medicine-bold-duotone',
-      }
     },
     {
       name: 'main_candidate-certificate_process',
@@ -331,6 +331,48 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
         },
       ]
     },
+
+    {
+      name: 'report',
+      path: '/report',
+      meta: {
+        title: 'report',
+        i18nKey: 'report',
+        icon: 'solar:document-text-bold-duotone',
+      },
+      children: [
+        {
+          name: 'report_service-usage',
+          path: '/report/service-usage',
+          meta: {
+            title: 'serviceUsage',
+            i18nKey: 'serviceUsage',
+            permission: 'view report service-usage',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+        {
+          name: 'report_service-usage-count',
+          path: '/report/service-usage-count',
+          meta: {
+            title: 'serviceUsageCount',
+            i18nKey: 'serviceUsageCount',
+            permission: 'view report service-usage-count',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+        {
+          name: 'report_certificate-expiring',
+          path: '/report/certificate-expiring',
+          meta: {
+            title: 'certificateExpiring',
+            i18nKey: 'certificateExpiring',
+            permission: 'view report certificate-expiration',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+      ]
+    },
     {
       name: 'references',
       path: '/references',
@@ -440,47 +482,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             icon: 'streamline-ultimate:laboratory-drug-file',
           }
         }
-      ]
-    },
-    {
-      name: 'report',
-      path: '/report',
-      meta: {
-        title: 'report',
-        i18nKey: 'report',
-        icon: 'solar:document-text-bold-duotone',
-      },
-      children: [
-        {
-          name: 'report_service-usage',
-          path: '/report/service-usage',
-          meta: {
-            title: 'serviceUsage',
-            i18nKey: 'serviceUsage',
-            permission: 'view report service-usage',
-            icon: 'solar:document-bold-duotone',
-          }
-        },
-        {
-          name: 'report_service-usage-count',
-          path: '/report/service-usage-count',
-          meta: {
-            title: 'serviceUsageCount',
-            i18nKey: 'serviceUsageCount',
-            permission: 'view report service-usage-count',
-            icon: 'solar:document-bold-duotone',
-          }
-        },
-        {
-          name: 'report_certificate-expiring',
-          path: '/report/certificate-expiring',
-          meta: {
-            title: 'certificateExpiring',
-            i18nKey: 'certificateExpiring',
-            permission: 'view report certificate-expiration',
-            icon: 'solar:document-bold-duotone',
-          }
-        },
       ]
     },
   ])
