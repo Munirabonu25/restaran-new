@@ -44,13 +44,18 @@ const {
       }
     }
 
-    const { data: response } = await CandidateService.listLaboratory(payload);
+    const { data: response } = await CandidateService.listLaboratoryTestName(payload);
 
     return {
       data: {
         ...pagination,
         total: response.data?.total,
-        records: response.data?.list?.map(item => ({ ...item, laboratories: activeTab.value === 'IN_LABORATORY' ? item?.laboratories?.filter(item => item?.laboratoryStatus === 'IN_LABORATORY') : item?.laboratories })),
+        records: response.data?.list?.map(item => ({
+          ...item,
+          laboratories: activeTab.value === 'IN_LABORATORY' ?
+            item?.laboratoryTests?.filter(item => item?.laboratoryStatus === 'IN_LABORATORY') :
+            item?.laboratoryTests?.filter(item => item?.forLaboratory)
+        })),
       }
     };
   },
@@ -79,7 +84,7 @@ const {
     {
       key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
       render(row) {
-        return row?.laboratories?.map(item => item?.laboratoryServiceTypeName)?.join(', ')
+        return row?.laboratories?.map(item => item?.labTestName)?.join(', ')
       }
     },
     {
@@ -192,7 +197,7 @@ onMounted(() => {
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>
         <div class="flex items-center justify-between">
-          <p>{{ $t(`internal.${route.params?.slug}`) }}</p>
+          <p>{{ $t(`external.${route.params?.slug}`) }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @add="createOrUpdate()"
             @refresh="getData" :add-button="false" />
@@ -214,7 +219,7 @@ onMounted(() => {
     <!-- </div> -->
 
     <upload-answer-form :selectedItem="activeItem" :isOpen="isOpen" @cancel="isOpen = false" @success="successForm"
-      laboratoryType="LABORATORY" />
+      laboratoryType="LABORATORY_TEST_NAME" />
   </NSpace>
 </template>
 

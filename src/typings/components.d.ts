@@ -30,7 +30,6 @@ declare module 'vue' {
     IconAntDesignSettingOutlined: typeof import('~icons/ant-design/setting-outlined')['default']
     IconGridiconsFullscreen: typeof import('~icons/gridicons/fullscreen')['default']
     IconGridiconsFullscreenExit: typeof import('~icons/gridicons/fullscreen-exit')['default']
-    'IconIconamoon:sendFill': typeof import('~icons/iconamoon/send-fill')['default']
     IconIcRoundPlus: typeof import('~icons/ic/round-plus')['default']
     'IconLetsIcons:sendDuotoneLine': typeof import('~icons/lets-icons/send-duotone-line')['default']
     IconLocalBanner: typeof import('~icons/local/banner')['default']

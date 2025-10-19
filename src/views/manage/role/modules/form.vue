@@ -226,14 +226,14 @@ onMounted(() => {
         class="card-wrapper col-span-12 md:col-span-4 lg:col-span-3">
         <NDivider class="text-14px text-#666" style="margin-top: 0;">
           <NCheckbox :checked="keyChecked(value)" @update:checked="checkKeyPermission($event, value)">
-            {{ key }}
+            {{ $t(`permission.${key}`) }}
           </NCheckbox>
         </NDivider>
 
         <div class="flex flex-col">
           <NCheckbox v-for="(item, index) in value" :key="index" :checked="keyChecked(item?.id)"
             @update:checked="checkKeyPermission($event, item?.id)">
-            {{ item?.name }}
+            {{ $t(`permission.${item?.name}`) }}
           </NCheckbox>
         </div>
       </NCard>
