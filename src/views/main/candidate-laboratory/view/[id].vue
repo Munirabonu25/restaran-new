@@ -40,6 +40,21 @@ const successUploadForm = () => {
   cancel()
 }
 
+const getStatusType = (status) => {
+  switch (status) {
+    case 'COMPLETED':
+      return 'success'
+    case 'IN_PROGRESS':
+      return 'warning'
+    case 'PENDING':
+      return 'info'
+    case 'REJECTED':
+      return 'error'
+    default:
+      return 'default'
+  }
+}
+
 const isDisabled = computed(() => [...usageData.value?.laboratories, ...usageData.value?.laboratoryTests]?.some(item => item?.laboratoryStatus !== 'COMPLETED'))
 
 onMounted(() => {
@@ -117,19 +132,41 @@ onMounted(() => {
 
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
-        <div
-          class="col-span-12 md:col-span-4 lg:col-span-3 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg"
-          v-for="(item, index) in usageData?.laboratoryTests" :key="index">
-          <span class="font-semibold">{{ `${item?.labTestName || item?.laboratoryServiceTypeName}` }}</span>
-          <span>
-            {{ $t(`laboratoryStatus.${item?.laboratoryStatus}`) }}
-          </span>
-          <span>
-            {{ item?.laboratoryReceivedDate }}
+        <div v-for="(item, index) in usageData?.laboratoryTests" :key="index"
+          class="col-span-12 md:col-span-4 lg:col-span-3">
+          <div
+            class="flex flex-col w-full gap-2 p-4 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-xl">
+            <!-- Header: test name -->
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-gray-800 dark:text-gray-100 text-sm line-clamp-1">
+                {{ item?.labTestName || item?.laboratoryServiceTypeName }}
+              </span>
+              <n-tag size="small" :type="getStatusType(item?.laboratoryStatus)" round class="capitalize">
+                {{ $t(`laboratoryStatus.${item?.laboratoryStatus}`) }}
+              </n-tag>
+            </div>
 
-            {{ item?.laboratoryCompletedDate ? `/ ${item?.laboratoryCompletedDate} ` : '' }}
-          </span>
+            <!-- Dates -->
+            <div class="text-xs text-gray-600 dark:text-gray-400">
+              <div>
+                <i class="i-heroicons-calendar-days mr-1"></i>
+                {{ item?.laboratoryReceivedDate }}
+              </div>
+              <div v-if="item?.laboratoryCompletedDate">
+                <i class="i-heroicons-check-badge mr-1 text-green-500"></i>
+                {{ item?.laboratoryCompletedDate }}
+              </div>
+            </div>
+
+            <!-- Answer -->
+            <div v-if="item?.laboratoryAnswer?.name"
+              class="mt-1 text-sm font-medium text-blue-600 dark:text-blue-400 truncate">
+              <i class="i-heroicons-document-text mr-1"></i>
+              {{ item?.laboratoryAnswer?.name }}
+            </div>
+          </div>
         </div>
+
       </div>
     </NCard>
 
@@ -138,12 +175,14 @@ onMounted(() => {
         <NButton size="medium" :loading="loading" @click="cancel">
           {{ $t('back') }}
         </NButton>
-        <NButton v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('set diagnosed-illness-status')" :disabled="isDisabled" size="medium"
-          type="warning" :loading="loading" @click="diagnosedIllnessFormModal = true">
+        <NButton
+          v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('set diagnosed-illness-status')"
+          :disabled="isDisabled" size="medium" type="warning" :loading="loading"
+          @click="diagnosedIllnessFormModal = true">
           {{ $t('reject') }}
         </NButton>
-        <NButton v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('medical document-upload')" :disabled="isDisabled" size="medium"
-          type="primary" :loading="loading" @click="uploadFormModal = true">
+        <NButton v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('medical document-upload')"
+          :disabled="isDisabled" size="medium" type="primary" :loading="loading" @click="uploadFormModal = true">
           {{ $t('accept') }}
         </NButton>
       </div>

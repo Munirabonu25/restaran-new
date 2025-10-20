@@ -46,8 +46,11 @@ const {
     return {
       data: {
         ...pagination,
-        records: response.data?.list,
-        total: response.data?.total
+        total: response.data?.total,
+        records: response.data?.list?.map(item => ({
+          ...item,
+          laboratories: [...item?.laboratories, ...item?.laboratoryTests]?.filter(item => item?.forLaboratory)
+        })),
       }
     };
   },
@@ -77,7 +80,7 @@ const {
     {
       key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
       render(row) {
-        return row?.laboratories?.map(item => item?.laboratoryServiceTypeName)?.join(', ')
+        return row?.laboratories?.map(item => item?.labTestName)?.join(', ')
       }
     },
     {

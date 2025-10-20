@@ -46,8 +46,11 @@ const {
     return {
       data: {
         ...pagination,
-        records: response.data?.list,
-        total: response.data?.total
+        total: response.data?.total,
+        records: response.data?.list?.map(item => ({
+          ...item,
+          laboratories: [...item?.laboratories, ...item?.laboratoryTests?.filter(item => item?.forLaboratory)]
+        })),
       }
     };
   },
@@ -72,7 +75,7 @@ const {
     {
       key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
       render(row) {
-        return row?.laboratories?.map(item => item?.laboratoryServiceTypeName)?.join(', ')
+        return row?.laboratories?.map(item => item?.labTestName || item?.laboratoryServiceTypeName)?.join(', ')
       }
     },
     {
@@ -149,8 +152,8 @@ const print = (item) => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" />
+        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+          :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">

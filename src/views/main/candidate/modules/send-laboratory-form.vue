@@ -135,6 +135,21 @@ const getByPinfl = async (pinfl) => {
   }
 }
 
+const getStatusType = (status) => {
+  switch (status) {
+    case 'COMPLETED':
+      return 'success'
+    case 'IN_PROGRESS':
+      return 'warning'
+    case 'PENDING':
+      return 'info'
+    case 'REJECTED':
+      return 'error'
+    default:
+      return 'default'
+  }
+}
+
 watch(() => form.value.pinfl, () => {
   if (form.value.pinfl?.length === 14) {
     getByPinfl(form.value.pinfl)
@@ -187,15 +202,33 @@ watch(
         <div class="col-span-12 md:col-span-4 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg"
           v-for="(item, index) in candidateData?.[laboratoryType === 'LABORATORY' ? 'laboratories' : 'laboratoryTests']"
           :key="index">
-          <span class="font-semibold">{{ `${item?.labTestName || item?.laboratoryServiceTypeName}` }}</span>
-          <span>
-            {{ $t(`laboratoryStatus.${item?.laboratoryStatus}`) }}
-          </span>
-          <span>
-            {{ item?.laboratoryReceivedDate }}
+          <div class="flex justify-between items-center">
+            <span class="font-semibold text-gray-800 dark:text-gray-100 text-sm line-clamp-1">
+              {{ item?.labTestName || item?.laboratoryServiceTypeName }}
+            </span>
+            <n-tag size="small" :type="getStatusType(item?.laboratoryStatus)" round class="capitalize">
+              {{ $t(`laboratoryStatus.${item?.laboratoryStatus}`) }}
+            </n-tag>
+          </div>
 
-            {{ item?.laboratoryCompletedDate ? `/ ${item?.laboratoryCompletedDate} ` : '' }}
-          </span>
+          <!-- Dates -->
+          <div class="text-xs text-gray-600 dark:text-gray-400">
+            <div>
+              <i class="i-heroicons-calendar-days mr-1"></i>
+              {{ item?.laboratoryReceivedDate }}
+            </div>
+            <div v-if="item?.laboratoryCompletedDate">
+              <i class="i-heroicons-check-badge mr-1 text-green-500"></i>
+              {{ item?.laboratoryCompletedDate }}
+            </div>
+          </div>
+
+          <!-- Answer -->
+          <div v-if="item?.laboratoryAnswer?.name"
+            class="mt-1 text-sm font-medium text-blue-600 dark:text-blue-400 truncate">
+            <i class="i-heroicons-document-text mr-1"></i>
+            {{ item?.laboratoryAnswer?.name }}
+          </div>
         </div>
       </template>
 

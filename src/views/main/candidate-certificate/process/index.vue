@@ -62,12 +62,12 @@ const {
     { key: 'candidate.phoneNumber', title: $t('phoneNumber'), minWidth: 100 },
     { key: 'candidate.address', title: $t('address'), minWidth: 100 },
     { key: 'serviceTypeName', title: $t('serviceName'), minWidth: 100 },
-    {
-      key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
-      render(row) {
-        return row?.laboratories?.map(item => item?.laboratoryServiceTypeName)?.join(', ')
-      }
-    },
+    // {
+    //   key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
+    //   render(row) {
+    //     return row?.laboratories?.map(item => item?.labTestName || item?.laboratoryServiceTypeName)?.join(', ')
+    //   }
+    // },
     {
       key: 'operate',
       title: $t('action'),
