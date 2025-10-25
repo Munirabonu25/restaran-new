@@ -11,12 +11,15 @@ import GlobalContent from '../modules/global-content/index.vue';
 import GlobalFooter from '../modules/global-footer/index.vue';
 import ThemeDrawer from '../modules/theme-drawer/index.vue';
 import { setupMixMenuContext } from '../context';
+import { useAuthStore } from '@/store/modules/auth';
+import { $t } from '@/locales';
 
 defineOptions({
   name: 'BaseLayout'
 });
 
 const appStore = useAppStore();
+const authStore = useAuthStore();
 const themeStore = useThemeStore();
 const { childLevelMenus, isActiveFirstLevelMenuHasChildren } = setupMixMenuContext();
 
@@ -100,6 +103,22 @@ function getSiderCollapsedWidth() {
 
   return w;
 }
+
+const authMe = async () => {
+  try {
+    await authStore.authMe();
+
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+onMounted(() => {
+  authMe()
+})
 </script>
 
 <template>
