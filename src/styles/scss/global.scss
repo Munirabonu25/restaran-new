@@ -1,7 +1,6 @@
 @forward 'scrollbar';
 
 @media print {
-
   aside,
   header,
   .flex-shrink-0,
@@ -66,7 +65,9 @@ dx-license {
 }
 
 /* Header color (menu label text) */
-.n-menu-item-content-header {
+.n-menu-item-content-header,
+.simplebar-content,
+.soy-tab-header {
   color: var(--menu-icon-color) !important;
 }
 
@@ -74,11 +75,18 @@ dx-license {
 .n-menu-item-content--selected,
 .n-menu-item-content--selected .n-menu-item-content-header,
 .n-menu-item-content--child-active .n-menu-item-content-header,
-.n-menu-item-content--child-active,
-.tab-active-icon {
+.n-menu-item-content--child-active {
   color: var(--n-item-text-color-active) !important;
 
-  .iconify {
+  .iconify,
+  svg {
+    color: var(--n-item-text-color-active) !important;
+  }
+}
+
+.tab-active-icon,
+.selected-mix-menu {
+  svg {
     color: var(--n-item-text-color-active) !important;
   }
 }
