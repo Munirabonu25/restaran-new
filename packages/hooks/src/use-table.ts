@@ -78,7 +78,7 @@ export default function useHookTable<A extends ApiFn, T, C>(config: TableConfig<
 
   const columns = computed(() => getColumns(allColumns.value, columnChecks.value));
 
-  function reloadColumns() {
+  const reloadColumns = () => {
     allColumns.value = config.columns();
 
     const checkMap = new Map(columnChecks.value.map(col => [col.key, col.checked]));
@@ -91,25 +91,29 @@ export default function useHookTable<A extends ApiFn, T, C>(config: TableConfig<
     }));
   }
 
-  async function getData() {
-    startLoading();
+  const getData = async () => {
+    try {
+      startLoading();
 
-    const formattedParams = formatSearchParams(searchParams);
+      const formattedParams = formatSearchParams(searchParams);
 
-    const response = await apiFn(formattedParams);
+      const response = await apiFn(formattedParams);
 
-    const transformed = transformer(response as Awaited<ReturnType<A>>);
+      const transformed = transformer(response as Awaited<ReturnType<A>>);
 
-    data.value = transformed.data;
+      data.value = transformed.data;
 
-    setEmpty(transformed.data.length === 0);
+      setEmpty(transformed.data.length === 0);
 
-    await config.onFetched?.(transformed);
-
-    endLoading();
+      await config.onFetched?.(transformed);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      endLoading();
+    }
   }
 
-  function formatSearchParams(params: Record<string, unknown>) {
+  const formatSearchParams = (params: Record<string, unknown>) => {
     const formattedParams: Record<string, unknown> = {};
 
     Object.entries(params).forEach(([key, value]) => {
@@ -126,12 +130,12 @@ export default function useHookTable<A extends ApiFn, T, C>(config: TableConfig<
    *
    * @param params
    */
-  function updateSearchParams(params: Partial<Parameters<A>[0]>) {
+  const updateSearchParams = (params: Partial<Parameters<A>[0]>) => {
     Object.assign(searchParams, params);
   }
 
   /** reset search params */
-  function resetSearchParams() {
+  const resetSearchParams = () => {
     Object.assign(searchParams, jsonClone(apiParams));
   }
 

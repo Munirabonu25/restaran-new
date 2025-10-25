@@ -60,13 +60,9 @@ const {
   ]
 });
 
-watch(search.value, () => {
-  getData()
-})
-
-watch(activeTab, () => {
+watch([search, activeTab], () => {
   pagination.onUpdatePage(1)
-})
+}, { deep: true })
 
 const getDepartmentList = async () => {
   try {
@@ -152,7 +148,7 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000" size="small" :loading="loading" :columns="[...columns,
+        <NDataTable size='small':scroll-x="1000" size="small" :loading="loading" :columns="[...columns,
         {
           key: 'value', title: $t(`${activeTab}`), minWidth: 100, render(row) {
             return formatNumberWithSpaces(`${row?.[activeTab === 'min' ? 'minValue' : 'maxValue']}`)

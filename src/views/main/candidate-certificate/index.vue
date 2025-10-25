@@ -90,7 +90,7 @@ const {
 });
 
 watch(search.value, () => {
-  getData()
+  pagination.onUpdatePage(1)
 })
 
 const print = (item) => {
@@ -114,7 +114,7 @@ const print = (item) => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
           :pagination="false" bordered :single-line="false" />
       </div>
 

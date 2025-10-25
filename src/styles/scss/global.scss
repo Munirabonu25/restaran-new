@@ -1,6 +1,7 @@
 @forward 'scrollbar';
 
 @media print {
+
   aside,
   header,
   .flex-shrink-0,
@@ -22,10 +23,6 @@ dx-license {
   display: none !important;
 }
 
-.iconify {
-  color: #637381;
-}
-
 .bg-inverted {
   .n-menu-item {
     .iconify {
@@ -40,16 +37,59 @@ dx-license {
   }
 }
 
+/* ===============================
+   Base menu icon & text styling
+================================= */
+:root {
+  --menu-icon-size: 24px;
+  --menu-icon-color: #637381;
+}
+
 .dark {
+  --menu-icon-color: #919eab;
+}
+
+/* Default icon style */
+.iconify {
+  color: var(--menu-icon-color);
+}
+
+/* Menu item content */
+.n-menu-item-content {
+  color: var(--menu-icon-color);
+
   .iconify {
-    color: #c4cdd5;
+    width: var(--menu-icon-size) !important;
+    height: var(--menu-icon-size) !important;
+    font-size: var(--menu-icon-size) !important;
   }
 }
 
+/* Header color (menu label text) */
+.n-menu-item-content-header {
+  color: var(--menu-icon-color) !important;
+}
+
+/* Selected or active states */
 .n-menu-item-content--selected,
+.n-menu-item-content--selected .n-menu-item-content-header,
+.n-menu-item-content--child-active .n-menu-item-content-header,
 .n-menu-item-content--child-active,
 .tab-active-icon {
+  color: var(--n-item-text-color-active) !important;
+
   .iconify {
-    color: var(--n-primary-color);
+    color: var(--n-item-text-color-active) !important;
+  }
+}
+
+/* Icon container */
+.n-menu-item-content__icon {
+  width: var(--menu-icon-size) !important;
+  height: var(--menu-icon-size) !important;
+  font-size: var(--menu-icon-size) !important;
+
+  svg {
+    font-size: var(--menu-icon-size) !important;
   }
 }

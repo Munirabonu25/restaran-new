@@ -29,6 +29,7 @@ const {
   data,
   getData,
   loading,
+  pagination,
   mobilePagination,
 } = useTable({
   apiFn: async pagination => {
@@ -127,7 +128,7 @@ const handleDelete = async item => {
 };
 
 watch(search.value, () => {
-  getData()
+  pagination.onUpdatePage(1)
 })
 
 const createOrUpdate = (item = null) => {
@@ -229,7 +230,7 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000"size="small" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
+        <NDataTable size='small':scroll-x="1000"size="small" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
           :pagination="false" bordered :single-line="false" />
       </div>
 

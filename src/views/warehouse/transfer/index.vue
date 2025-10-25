@@ -129,13 +129,9 @@ const handleDelete = async item => {
   }
 };
 
-watch(search.value, () => {
-  getData()
-})
-
-watch(activeTab, () => {
+watch([search, activeTab], () => {
   pagination.onUpdatePage(1)
-})
+}, { deep: true })
 
 const createOrUpdate = (item = null) => {
   if (item) {
@@ -251,7 +247,7 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable :scroll-x="1000" size="small" :loading="loading" :columns="columns" :data="data"
+        <NDataTable size='small':scroll-x="1000" size="small" :loading="loading" :columns="columns" :data="data"
           :row-key="row => row.id" :pagination="false" bordered :single-line="false" />
       </div>
 

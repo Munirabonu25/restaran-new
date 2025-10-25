@@ -20,14 +20,15 @@ const menuWrapperClass = computed(() => (showLogo.value ? 'flex-1-hidden' : 'h-f
 </script>
 
 <template>
-  <DarkModeContainer class="size-full flex-col-stretch shadow-sider" :inverted="darkMenu">
-    <GlobalLogo
-      v-if="showLogo"
-      :show-title="!appStore.siderCollapse"
-      :style="{ height: themeStore.header.height + 'px' }"
-    />
+  <DarkModeContainer class="size-full flex-col-stretch shadow-sider sidebar" :inverted="darkMenu">
+    <GlobalLogo v-if="showLogo" :show-title="!appStore.siderCollapse"
+      :style="{ height: themeStore.header.height + 'px' }" />
     <div :id="GLOBAL_SIDER_MENU_ID" :class="menuWrapperClass"></div>
   </DarkModeContainer>
 </template>
 
-<style scoped></style>
+<style lang="scss">
+.sidebar {
+  border: 1px solid var(--border-color);
+}
+</style>

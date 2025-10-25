@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted } from 'vue';
+import { computed, defineAsyncComponent } from 'vue';
 import { AdminLayout, LAYOUT_SCROLL_EL_ID } from '@sa/materials';
 import type { LayoutMode } from '@sa/materials';
 import { useAppStore } from '@/store/modules/app';
@@ -10,16 +10,13 @@ import GlobalTab from '../modules/global-tab/index.vue';
 import GlobalContent from '../modules/global-content/index.vue';
 import GlobalFooter from '../modules/global-footer/index.vue';
 import ThemeDrawer from '../modules/theme-drawer/index.vue';
-import { useAuthStore } from '@/store/modules/auth';
 import { setupMixMenuContext } from '../context';
-import { $t } from '@/locales';
 
 defineOptions({
   name: 'BaseLayout'
 });
 
 const appStore = useAppStore();
-const authStore = useAuthStore();
 const themeStore = useThemeStore();
 const { childLevelMenus, isActiveFirstLevelMenuHasChildren } = setupMixMenuContext();
 
@@ -103,23 +100,6 @@ function getSiderCollapsedWidth() {
 
   return w;
 }
-
-const authMe = async () => {
-  try {
-    await authStore.authMe();
-
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.log(error);
-
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
-  }
-}
-
-onMounted(() => {
-  authMe()
-})
-
 </script>
 
 <template>

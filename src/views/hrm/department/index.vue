@@ -49,7 +49,7 @@ const handleDelete = async item => {
 };
 
 watch(search.value, () => {
-  getData()
+  pagination.onUpdatePage(1)
 })
 
 const createOrUpdate = (item = null) => {
