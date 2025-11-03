@@ -72,13 +72,13 @@ onMounted(() => {
           <p>{{ $t('candidate') }}</p>
 
           <div class="flex flex-col md:flex-row gap-2">
-            <NButton size="small" ghost type="info" @click="isOpen = 'candidate-form'">
+            <NButton v-if="$can('update candidate')" size="small" ghost type="info" @click="isOpen = 'candidate-form'">
               <template #icon>
                 <icon-solar-pen-bold-duotone class="text-icon" />
               </template>
-              {{ $t('update') }}
+              {{ $t('updateBtn') }}
             </NButton>
-            <NButton size="small" ghost type="primary" @click="createOrUpdate()">
+            <NButton v-if="$can('registration candidate')" size="small" ghost type="primary" @click="createOrUpdate()">
               <template #icon>
                 <icon-ic-round-plus class="text-icon" />
               </template>
