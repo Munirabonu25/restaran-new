@@ -130,7 +130,7 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-md" :title="$t(item ? 'update-user' : 'add-user')" :show="isOpen" preset="card" @close="cancel">
+  <NModal class="w-md" :title="$t(item ? 'update' : 'add')" :show="isOpen" preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
       <CInput v-model:value="form.localeName.lt" :disabled="loading" class="col-span-12" :label="$t('uzbekLatin')"
         :schema="v$.localeName.lt" translate @translate="form.localeName.lt = toLatin(form.localeName.uz)">

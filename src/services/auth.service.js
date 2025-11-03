@@ -1,6 +1,6 @@
 import api from './api.service';
 
-const UserService = {
+const AuthService = {
   login: payload => {
     return api.post('/auth/login', payload);
   },
@@ -9,4 +9,4 @@ const UserService = {
   }
 };
 
-export { UserService };
+export { AuthService };

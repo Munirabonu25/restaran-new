@@ -3,7 +3,7 @@ import { useRoute } from 'vue-router';
 import { defineStore } from 'pinia';
 import { useLoading } from '@sa/hooks';
 import { TokenService } from '@/services/token.service';
-import { UserService } from '@/services/user.service';
+import { AuthService } from '@/services/auth.service';
 import { useRouterPush } from '@/hooks/common/router';
 import { SetupStoreId } from '@/enum';
 import { $t } from '@/locales';
@@ -94,7 +94,7 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
     try {
       startLoading();
 
-      const { data: response } = await UserService.login(payload);
+      const { data: response } = await AuthService.login(payload);
 
       loginSuccess(response.data);
 
@@ -125,7 +125,7 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
 
   const authMe = async () => {
     try {
-      const { data: response } = await UserService.authMe();
+      const { data: response } = await AuthService.authMe();
 
       loginSuccess(response.data, false);
     } catch (error) {

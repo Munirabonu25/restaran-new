@@ -128,7 +128,7 @@ const getUpdatingItem = async id => {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
-  } finally{
+  } finally {
     loading.value = false
   }
 };

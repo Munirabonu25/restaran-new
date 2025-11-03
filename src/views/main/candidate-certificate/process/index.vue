@@ -52,6 +52,7 @@ const {
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
     { key: 'movedToCertificateProcessingDate', title: $t('movedToCertificateProcessingDate'), minWidth: 100 },
+    { key: 'departmentName', title: $t('department'), minWidth: 100 },
     {
       key: 'fullName', title: $t('fullName'), minWidth: 100,
       render(row) {

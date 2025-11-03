@@ -318,8 +318,6 @@ Array.prototype.deepFind = function (deepKey: any, cb: any) {
 }
 
 const disableFutureDates = (ts: any) => {
-  console.log(ts);
-
   const today = new Date()
   today.setHours(0, 0, 0, 0)
   return ts > today.getTime()

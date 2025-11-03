@@ -7,14 +7,16 @@ import { formatNumberWithSpaces } from '@/utils/helper';
 import StatusTag from '@/components/custom/status-tag.vue';
 import PaymentForm from '../modules/payment-form.vue';
 import UploadForm from '../modules/upload-form.vue';
+import CandidateForm from '../modules/form-modal.vue';
 
 const router = useRouter()
 const route = useRoute()
 
+const paymentFormModal = ref(false)
 const uploadFormModal = ref(false)
 const activeTab = ref('profile')
-const paymentFormModal = ref(false)
 const activeItem = ref(null)
+const isOpen = ref(false)
 const data = ref(null)
 
 const createOrUpdate = () => {
@@ -64,12 +66,20 @@ onMounted(() => {
         <div class="flex items-center justify-between">
           <p>{{ $t('candidate') }}</p>
 
-          <NButton size="small" ghost type="primary" @click="createOrUpdate()">
-            <template #icon>
-              <icon-ic-round-plus class="text-icon" />
-            </template>
-            {{ $t('common.add') }}
-          </NButton>
+          <div class="flex flex-col md:flex-row gap-2">
+            <NButton size="small" ghost type="info" @click="isOpen = 'candidate-form'">
+              <template #icon>
+                <icon-solar-pen-bold-duotone class="text-icon" />
+              </template>
+              {{ $t('update') }}
+            </NButton>
+            <NButton size="small" ghost type="primary" @click="createOrUpdate()">
+              <template #icon>
+                <icon-ic-round-plus class="text-icon" />
+              </template>
+              {{ $t('common.add') }}
+            </NButton>
+          </div>
         </div>
       </template>
 
@@ -206,6 +216,9 @@ onMounted(() => {
 
     <upload-form :service-id="activeItem?.id" :isOpen="uploadFormModal" @cancel="uploadFormModal = false"
       @success="successUploadForm" />
+
+    <CandidateForm :is-open="Boolean(isOpen === 'candidate-form')" :item="data" @cancel="isOpen = false"
+      @success="succesForm" />
   </NSpace>
 </template>
 

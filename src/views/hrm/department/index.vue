@@ -1,10 +1,11 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
+import { h, onMounted, ref, watch } from 'vue';
 import { DepartmentService } from '@/services/main/department.service';
 import { useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import DepartmentForm from './modules/form.vue';
+import SvgIcon from '@/components/custom/svg-icon.vue';
 
 const activeItem = ref(null);
 const isOpen = ref(false);
@@ -74,6 +75,10 @@ const selectDepartment = (arrId) => {
   activeItem.value = data.value?.deepFind('children', el => el.id === arrId?.[0]);
 }
 
+const renderSwitcherIcon = ({ expanded }) => {
+  return h(SvgIcon, { icon: expanded ? 'qlementine-icons:folder-open-24' : 'heroicons:folder-open-solid' })
+}
+
 onMounted(() => {
   getData()
 })
@@ -113,9 +118,10 @@ onMounted(() => {
         </div>
       </template>
 
-      <div class="h-[calc(100%-50px)]">
+      <div class="h-[calc(100%-50px)] tree-class">
         <n-tree block-line :data="data" :default-expanded-keys="defaultExpandedKeys" key-field="id" label-field="name"
-          selectable show-line :selected-keys="[activeItem?.id]" :on-update:selected-keys="selectDepartment" />
+          selectable show-line :selected-keys="[activeItem?.id]" :on-update:selected-keys="selectDepartment"
+          :render-switcher-icon="renderSwitcherIcon" />
       </div>
 
     </NCard>
@@ -126,10 +132,16 @@ onMounted(() => {
   </NSpace>
 </template>
 
-<style lang="scss" scoped>
+<style lang="scss">
 :deep(.el-card) {
   .ht50 {
     height: calc(100% - 50px);
+  }
+}
+
+.tree-class {
+  .n-tree-node-switcher--expanded {
+    transform: none !important;
   }
 }
 </style>

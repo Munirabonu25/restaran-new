@@ -389,7 +389,7 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             title: 'translate',
             i18nKey: 'translate',
             permission: 'view translation',
-            icon: 'heroicons:language',
+            icon: 'icon-park-outline:earth',
           }
         },
         {
