@@ -53,6 +53,11 @@ const successPaymentForm = () => {
   getData()
 }
 
+const succesForm = () => {
+  isOpen.value = false
+  getData()
+}
+
 onMounted(() => {
   getData()
 })

@@ -407,13 +407,12 @@ onMounted(() => {
         <!-- <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
           :schema="v$.pinfl" v-maska="'##############'" /> -->
         <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('passportNumber')" :schema="v$.passportNumber"
-         v-maska="{
+          :label="$t('passportNumber')" :schema="v$.passportNumber" v-maska="{
             mask: 'AA#######',
             tokens: {
               'A': { pattern: /[A-Za-z]/, transform: v => v.toUpperCase() }
             }
-          }"/>
+          }" />
         <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('phoneNumber')" :schema="v$.phoneNumber" v-maska="'+998 ## ### ## ##'" />
         <CSelect v-model:value="form.gender" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('gender')"
