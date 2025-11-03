@@ -72,6 +72,7 @@ const {
         return row?.laboratories?.[0]?.laboratoryReceivedDate || ''
       }
     },
+    { key: 'departmentName', title: $t('department'), minWidth: 100 },
     {
       key: 'fullName', title: $t('fullName'), minWidth: 100,
       render(row) {
