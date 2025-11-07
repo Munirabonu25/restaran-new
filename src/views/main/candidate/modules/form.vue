@@ -76,7 +76,7 @@ const rules = {
   phoneNumber: { required },
   passportNumber: {
     required,
-    passportFormat
+    // passportFormat
   },
   contractor: {
     id: {}
@@ -122,6 +122,22 @@ const serviceAmount = computed(() => {
     .reduce((sum, lab) => sum + (lab?.price ?? 0), 0)
 
   return servicePrice + laboratoriesPrice
+})
+
+// 💡 laboratory testlar umumiy narxi
+const laboratoryTestNamePrice = computed(() => {
+  const selectedTests = form.value.service.laboratoryTests ?? []
+  return laboratoryTestNameList.value
+    ?.filter(item => selectedTests.includes(item.id))
+    ?.reduce((sum, item) => sum + (item?.price ?? 0), 0) ?? 0
+})
+
+// 💡 laboratoriyalar umumiy narxi
+const laboratoriesPrice = computed(() => {
+  const selectedLabs = form.value.service.laboratories ?? []
+  return laboratoryServiceTypeList.value
+    ?.filter(item => selectedLabs.includes(item.id))
+    ?.reduce((sum, item) => sum + (item?.price ?? 0), 0) ?? 0
 })
 
 const validate = async () => {
@@ -406,11 +422,18 @@ onMounted(() => {
           class="col-span-12 md:col-span-4" :is-date-disabled="disableFutureDates" />
         <!-- <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
           :schema="v$.pinfl" v-maska="'##############'" /> -->
-        <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
+        <!-- <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('passportNumber')" :schema="v$.passportNumber" v-maska="{
             mask: 'AA#######',
             tokens: {
               'A': { pattern: /[A-Za-z]/, transform: v => v.toUpperCase() }
+            }
+          }" /> -->
+        <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
+          :label="$t('passportNumber')" :schema="v$.passportNumber" v-maska="{
+            mask: 'AAAAAAAAAAAAAAAAAAAA',
+            tokens: {
+              'A': { pattern: /[A-Za-z0-9]/, transform: v => v.toUpperCase() }
             }
           }" />
         <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12 md:col-span-4"
@@ -430,11 +453,13 @@ onMounted(() => {
           :render-label="item => item?.name" value-field="id" />
 
         <CSelect v-model:value="form.service.laboratoryTests" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('laboratoryTestName')" :options="laboratoryTestNameList" :schema="v$.service.laboratoryTests"
+          :label="`${$t('laboratoryTestName')} ${formatNumberWithSpaces(laboratoryTestNamePrice)}`"
+          :options="laboratoryTestNameList" :schema="v$.service.laboratoryTests"
           :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
 
         <CSelect v-model:value="form.service.laboratories" :disabled="loading" class="col-span-12 md:col-span-4"
-          :label="$t('laboratories')" :options="laboratoryServiceTypeList" :schema="v$.service.laboratories"
+          :label="`${$t('laboratories')} ${formatNumberWithSpaces(laboratoriesPrice)}`"
+          :options="laboratoryServiceTypeList" :schema="v$.service.laboratories"
           :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
 
         <!-- <div class="col-span-12 md:col-span-4">

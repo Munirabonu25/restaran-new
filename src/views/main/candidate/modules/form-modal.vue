@@ -62,7 +62,7 @@ const rules = {
   phoneNumber: { required },
   passportNumber: {
     required,
-    passportFormat
+    // passportFormat
   },
   contractor: {
     id: { required: requiredIf(() => !form.value?.id) }
@@ -224,11 +224,18 @@ watch(
         class="col-span-12 md:col-span-4" :is-date-disabled="disableFutureDates" />
       <!-- <CInput v-model:value="form.pinfl" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('pinfl')"
         :schema="v$.pinfl" v-maska="'##############'" /> -->
-      <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
+      <!-- <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
         :label="$t('passportNumber')" :schema="v$.passportNumber" v-maska="{
           mask: 'AA#######',
           tokens: {
             'A': { pattern: /[A-Za-z]/, transform: v => v.toUpperCase() }
+          }
+        }" /> -->
+      <CInput v-model:value="form.passportNumber" :disabled="loading" class="col-span-12 md:col-span-4"
+        :label="$t('passportNumber')" :schema="v$.passportNumber" v-maska="{
+          mask: 'AAAAAAAAAAAAAAAAAAAA',
+          tokens: {
+            'A': { pattern: /[A-Za-z0-9]/, transform: v => v.toUpperCase() }
           }
         }" />
       <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12 md:col-span-4"
