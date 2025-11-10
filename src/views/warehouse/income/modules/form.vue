@@ -89,7 +89,7 @@ const save = async (status) => {
         documentStatus: status,
       }
 
-      await WdIncomeService[route.params?.id ? 'update' : 'create'](payload);
+      await WdIncomeService.create(payload);
 
       window.$message?.success($t(`messages.${route.params?.id ? 'update' : 'create'}`));
 

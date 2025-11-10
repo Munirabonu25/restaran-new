@@ -90,7 +90,7 @@ const {
           size: 'small',
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
-          permission: 'update income',
+          permission: 'create income',
           tooltipContent: $t('updateBtn'),
           onClick: () => createOrUpdate(row)
         });
