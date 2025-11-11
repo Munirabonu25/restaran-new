@@ -1,8 +1,10 @@
 <script setup>
 import { CandidateService } from '@/services/main/candidate.service'
+import { AttachmentService } from '@/services/main/attachment.service'
 import { useRoute, useRouter } from 'vue-router';
 import { computed, onMounted, ref } from 'vue';
 import Certificate from './modules/certificate.vue';
+import { $t } from '@/locales';
 
 const router = useRouter()
 const route = useRoute()
@@ -34,12 +36,29 @@ const getUsageService = async () => {
 const is83 = computed(() => usageData.value?.serviceTypeCode === '83')
 const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
 
-const downloadFile = (url) => {
-  const link = document.createElement('a');
-  link.href = `${baseUrl}/${url}`;
-  link.download = `${baseUrl}/${url}`;
-  link.target = "_blank";
-  link.click();
+const downloadFile = async (url) => {
+  // const link = document.createElement('a');
+  // link.href = `${baseUrl}/${url}`;
+  // link.download = `${baseUrl}/${url}`;
+  // link.target = "_blank";
+  // link.click();
+
+  try {
+    const response = await AttachmentService.download(url);
+
+    var fileURL = window.URL.createObjectURL(new Blob([response.data], response.headers));
+
+    var fileLink = document.createElement('a');
+
+    fileLink.href = fileURL;
+    fileLink.setAttribute('download', url);
+
+    fileLink.click();
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
 };
 
 onMounted(() => {
