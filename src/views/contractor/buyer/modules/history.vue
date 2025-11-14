@@ -53,7 +53,7 @@ const {
   showTotal: true,
   apiParams: {
     current: 1,
-    size: 10
+    size: 50
   },
   columns: () => [
     // { type: 'selection', width: 48 },

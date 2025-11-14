@@ -45,11 +45,11 @@ const form = ref(jsonClone(initialValue));
 const rules = {
   inn: { required },
   name: { required },
-  address: { required },
-  phoneNumber: { required },
-  departmentId: { required },
-  contractNumber: { required },
-  organizationInformation: { required },
+  address: {},
+  phoneNumber: {},
+  departmentId: {},
+  contractNumber: {},
+  organizationInformation: {},
   // contractorType: { required },
 };
 

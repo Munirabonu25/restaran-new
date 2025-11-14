@@ -34,7 +34,7 @@ const form = ref(jsonClone(initialValue));
 
 const rules = {
   file: { required },
-  comment: { required },
+  comment: {},
 };
 
 const v$ = useVuelidate(rules, form, { $scope: false });

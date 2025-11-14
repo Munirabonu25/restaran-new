@@ -7,7 +7,6 @@ import { ref, watch, onMounted, inject } from "vue";
 import { mapNameToLabel } from "@/utils/helper";
 import _ from "lodash";
 
-const activeTab = ref('department')
 const itemCategoryList = ref([])
 const departmentList = ref([]);
 const data = ref([])
@@ -23,7 +22,8 @@ const debounceGet = async () => {
 const search = ref({
   value: null,
   departmentIds: [],
-  itemCategoryIds: []
+  itemCategoryIds: [],
+  activeTab: 'department'
 })
 
 const getData = async () => {
@@ -34,7 +34,7 @@ const getData = async () => {
       search: search.value
     }
 
-    const { data: response } = await WarehouseService.list(payload, activeTab.value);
+    const { data: response } = await WarehouseService.list(payload, search.value.activeTab);
 
     data.value = response.data.list;
   } catch (error) {
@@ -112,7 +112,7 @@ onMounted(() => {
             key-field="id" label-field="name" :placeholder="$t('itemCategory')" />
         </div>
 
-        <n-tabs v-model:value="activeTab" type="segment" animated class="col-span-12">
+        <n-tabs v-model:value="search.activeTab" type="segment" animated class="col-span-12">
           <n-tab name="department">
             {{ $t('department') }}
           </n-tab>
@@ -129,7 +129,7 @@ onMounted(() => {
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <div class="h-[calc(100%-50px)]">
         <RemainingItems :data="data" :loading="loading" :depIds="search.departmentIds" :computedDepList="departmentList"
-          :activeTab="activeTab" />
+          :activeTab="search.activeTab" />
       </div>
     </NCard>
   </NSpace>

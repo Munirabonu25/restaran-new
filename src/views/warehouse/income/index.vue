@@ -52,7 +52,7 @@ const {
   showTotal: true,
   apiParams: {
     current: 1,
-    size: 10
+    size: 50
   },
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },

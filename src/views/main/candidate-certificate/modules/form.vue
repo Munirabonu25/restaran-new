@@ -48,7 +48,7 @@ const rules = {
     required: requiredIf(() => is86.value)
   },
   comment: {
-    required: requiredIf(() => is86.value)
+    // required: requiredIf(() => is86.value)
   },
   summary: {
     required: requiredIf(() => is83.value)

@@ -57,7 +57,7 @@ const {
   showTotal: true,
   apiParams: {
     current: 1,
-    size: 10
+    size: 50
   },
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
@@ -68,8 +68,8 @@ const {
         return `${row?.candidate?.lastName || ''} ${row?.candidate?.firstName || ''} ${row?.candidate?.parentName || ''}`
       }
     },
+    { key: 'candidate.pinfl', title: $t('pinfl'), minWidth: 100 },
     { key: 'candidate.birthDate', title: $t('birthDate'), minWidth: 100 },
-    { key: 'candidate.phoneNumber', title: $t('phoneNumber'), minWidth: 100 },
     { key: 'candidate.address', title: $t('address'), minWidth: 100 },
     { key: 'serviceTypeName', title: $t('serviceName'), minWidth: 100 },
     {
@@ -152,8 +152,8 @@ const print = (item) => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
-          :pagination="false" bordered :single-line="false" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">

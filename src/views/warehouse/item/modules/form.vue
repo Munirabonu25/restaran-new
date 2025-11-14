@@ -196,7 +196,7 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-4xl" :title="$t(item ? 'update-item' : 'add-item')" :show="isOpen" preset="card" @close="cancel">
+  <NModal class="w-7xl" :title="$t(item ? 'update-item' : 'add-item')" :show="isOpen" preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
       <CTreeSelect v-model:value="form.category.id" :disabled="loading" class="col-span-12 md:col-span-6"
         :label="$t('itemCategory')" :options="itemCategoryList" :schema="v$.category.id"
@@ -204,54 +204,56 @@ watch(
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')"
         :schema="v$.name" />
 
-      <n-table :single-line="false" class="col-span-12">
-        <thead>
-          <tr>
-            <th>№</th>
-            <th>{{ $t('minValue') }}</th>
-            <th>{{ $t('maxValue') }}</th>
-            <th>{{ $t('department') }}</th>
-            <th style="text-align: center;">{{ $t('actions') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <template v-if="form.itemMinMaxValues?.length">
-            <tr v-for="(item, index) in form.itemMinMaxValues" :key="index">
-              <td>{{ index + 1 }}</td>
-              <td>
-                <CInputNumber v-model:value="item.minValue" :disabled="loading" :placeholder="$t('minValue')"
-                  :schema="v$.itemMinMaxValues.$each.$response.$data[index].minValue" :error-text="false" />
-              </td>
-              <td>
-                <CInputNumber v-model:value="item.maxValue" :disabled="loading" :placeholder="$t('maxValue')"
-                  :schema="v$.itemMinMaxValues.$each.$response.$data[index].maxValue" :error-text="false" />
-              </td>
-              <td>
-                <CTreeSelect v-model:value="item.departmentId" :disabled="loading"
-                  :options="treeListWithDisabledIds(departmentList, form.itemMinMaxValues?.map((value, key) => key !== index ? value?.departmentId : null))"
-                  :schema="v$.itemMinMaxValues.$each.$response.$data[index].departmentId"
-                  :render-label="item => getSelectLabel(item, 'name')" value-field="id" :error-text="false" />
-              </td>
-              <td class="flex flex-row justify-center">
-                <ButtonIcon icon="tabler:copy" icon-class="!text-primary" @click="copyItem(item)" />
-                <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
-                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
-                  :disabled="form.itemMinMaxValues?.length === 1" />
-              </td>
-            </tr>
-          </template>
-          <template v-else>
+      <div class="col-span-12 overflow-x-auto">
+        <n-table :single-line="false" >
+          <thead>
             <tr>
-              <td colspan="100">
-                <NButton class="w-full" size="medium" strong secondary type="primary" :loading="loading"
-                  @click="addItem">
-                  {{ $t('addMinMaxValue') }}
-                </NButton>
-              </td>
+              <th>№</th>
+              <th>{{ $t('minValue') }}</th>
+              <th>{{ $t('maxValue') }}</th>
+              <th>{{ $t('department') }}</th>
+              <th style="text-align: center;">{{ $t('actions') }}</th>
             </tr>
-          </template>
-        </tbody>
-      </n-table>
+          </thead>
+          <tbody>
+            <template v-if="form.itemMinMaxValues?.length">
+              <tr v-for="(item, index) in form.itemMinMaxValues" :key="index">
+                <td>{{ index + 1 }}</td>
+                <td>
+                  <CInputNumber v-model:value="item.minValue" :disabled="loading" :placeholder="$t('minValue')"
+                    :schema="v$.itemMinMaxValues.$each.$response.$data[index].minValue" :error-text="false" />
+                </td>
+                <td>
+                  <CInputNumber v-model:value="item.maxValue" :disabled="loading" :placeholder="$t('maxValue')"
+                    :schema="v$.itemMinMaxValues.$each.$response.$data[index].maxValue" :error-text="false" />
+                </td>
+                <td class="min-w-[400px]">
+                  <CTreeSelect v-model:value="item.departmentId" :disabled="loading"
+                    :options="treeListWithDisabledIds(departmentList, form.itemMinMaxValues?.map((value, key) => key !== index ? value?.departmentId : null))"
+                    :schema="v$.itemMinMaxValues.$each.$response.$data[index].departmentId"
+                    :render-label="item => getSelectLabel(item, 'name')" value-field="id" :error-text="false" />
+                </td>
+                <td class="flex flex-row justify-center">
+                  <ButtonIcon icon="tabler:copy" icon-class="!text-primary" @click="copyItem(item)" />
+                  <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
+                  <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
+                    :disabled="form.itemMinMaxValues?.length === 1" />
+                </td>
+              </tr>
+            </template>
+            <template v-else>
+              <tr>
+                <td colspan="100">
+                  <NButton class="w-full" size="medium" strong secondary type="primary" :loading="loading"
+                    @click="addItem">
+                    {{ $t('addMinMaxValue') }}
+                  </NButton>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </n-table>
+      </div>
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">

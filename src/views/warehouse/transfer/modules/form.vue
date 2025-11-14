@@ -310,42 +310,44 @@ onMounted(() => {
     </NCard>
 
     <NCard class="card-wrapper" v-if="form.whDocumentItems?.length > 0">
-      <n-table :single-line="false">
-        <thead>
-          <tr>
-            <th>№</th>
-            <th>{{ $t('item') }}</th>
-            <th>{{ $t('termOfItem') }}</th>
-            <th>{{ $t('count') }}</th>
-            <th>{{ $t('priceSale') }}</th>
-            <th style="text-align: center;">{{ $t('actions') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item, index) in form.whDocumentItems" :key="index">
-            <td>{{ index + 1 }}</td>
-            <td>
-              {{ item?.item?.name }}
-            </td>
-            <td>
-              {{ item.termOfItem }}
-            </td>
-            <td>
-              {{ item.count }}
-              <!-- <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
+      <div class="overflow-x-auto">
+        <n-table :single-line="false">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>{{ $t('item') }}</th>
+              <th>{{ $t('termOfItem') }}</th>
+              <th>{{ $t('count') }}</th>
+              <th>{{ $t('priceSale') }}</th>
+              <th style="text-align: center;">{{ $t('actions') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(item, index) in form.whDocumentItems" :key="index">
+              <td>{{ index + 1 }}</td>
+              <td>
+                {{ item?.item?.name }}
+              </td>
+              <td>
+                {{ item.termOfItem }}
+              </td>
+              <td>
+                {{ item.count }}
+                <!-- <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
                 :schema="v$.whDocumentItems.$each.$response.$data[index].count" :error-text="false" /> -->
-            </td>
-            <td>
-              {{ item.priceSale }}
-              <!-- <CInputNumber v-model:value="item.priceSale" :disabled="loading" :placeholder="$t('priceSale')"
+              </td>
+              <td>
+                {{ item.priceSale }}
+                <!-- <CInputNumber v-model:value="item.priceSale" :disabled="loading" :placeholder="$t('priceSale')"
                 :schema="v$.whDocumentItems.$each.$response.$data[index].priceSale" :error-text="false" /> -->
-            </td>
-            <td class="flex flex-row justify-center">
-              <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)" />
-            </td>
-          </tr>
-        </tbody>
-      </n-table>
+              </td>
+              <td class="flex flex-row justify-center">
+                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)" />
+              </td>
+            </tr>
+          </tbody>
+        </n-table>
+      </div>
     </NCard>
 
     <NCard class="card-wrapper">
