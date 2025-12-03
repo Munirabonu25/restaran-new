@@ -108,7 +108,7 @@ const {
           icon: 'solar:trash-bin-trash-bold-duotone',
           withConfirm: true,
           iconClass: '!text-error',
-          // permission: 'delete candidate',
+          permission: 'delete candidate-service-usage',
           tooltipContent: $t('deleteBtn'),
           positiveClick: () => handleDelete(row)
         });
