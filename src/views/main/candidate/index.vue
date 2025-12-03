@@ -106,7 +106,7 @@ const { onDeleted } = useTableOperate(getData);
 
 const handleDelete = async item => {
   try {
-    await UserService.delete(item?.id);
+    await CandidateService.delete(item?.id);
 
     onDeleted();
 

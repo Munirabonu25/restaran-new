@@ -1,7 +1,7 @@
 <script setup>
 import { h, onMounted, ref, watch } from 'vue';
 import { CandidateService } from '@/services/main/candidate.service';
-import { useTable } from '@/hooks/common/table';
+import { useTable, useTableOperate } from '@/hooks/common/table';
 import PaymentForm from '../modules/payment-form.vue';
 import UploadForm from '../modules/upload-form.vue';
 import { $t } from '@/locales';
@@ -103,11 +103,37 @@ const {
           }
         });
 
-        return [viewBtn, paymentBtn];
+        const deleteBtn = row?.paymentStatus === 'UNPAID' && h(ButtonIcon, {
+          size: 'small',
+          icon: 'solar:trash-bin-trash-bold-duotone',
+          withConfirm: true,
+          iconClass: '!text-error',
+          // permission: 'delete candidate',
+          tooltipContent: $t('deleteBtn'),
+          positiveClick: () => handleDelete(row)
+        });
+
+        return [viewBtn, paymentBtn, deleteBtn];
       }
     }
   ]
 });
+
+const { onDeleted } = useTableOperate(getData);
+
+const handleDelete = async item => {
+  try {
+    await CandidateService.serviceUsageDelete(item?.id);
+
+    onDeleted();
+
+    getData();
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+};
 
 watch(search.value, () => {
   pagination.onUpdatePage(1)

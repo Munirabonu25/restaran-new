@@ -43,6 +43,9 @@ const CandidateService = {
   serviceUsageList: payload => {
     return api.post(`/candidate-service-usage/list`, payload)
   },
+  serviceUsageDelete: id => {
+    return api.delete(`/candidate-service-usage/delete/${id}`)
+  },
   certificateIssued: (data) => {
     return api.post(`/candidate/certificate-issued`, data)
   },
