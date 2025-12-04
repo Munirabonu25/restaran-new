@@ -1,16 +1,19 @@
 <script setup>
-import { h, ref, watch } from 'vue';
+import { h, onMounted, ref, watch } from 'vue';
 import { ItemService } from '@/services/main/item.service';
 import { useTable, useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
+import { ItemCategoryService } from "@/services/main/item-category.service";
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import ItemForm from './modules/form.vue';
 
+const itemCategoryList = ref([])
 const activeItem = ref(null);
 const isOpen = ref(false);
 
 const search = ref({
-  value: ''
+  value: '',
+  itemCategoryIds: []
 })
 
 const {
@@ -117,6 +120,30 @@ const succesForm = () => {
 
   isOpen.value = false;
 };
+
+const getItemCategoryList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: ''
+      }
+    }
+
+    const { data: response } = await ItemCategoryService.list(payload);
+
+    itemCategoryList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+onMounted(() => {
+  getItemCategoryList()
+})
 </script>
 
 <template>
@@ -126,6 +153,10 @@ const succesForm = () => {
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
           <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <NTreeSelect :options="itemCategoryList" v-model:value="search.itemCategoryIds" filterable clearable multiple
+            key-field="id" label-field="name" :placeholder="$t('itemCategory')" />
         </div>
       </div>
     </NCard>
@@ -141,9 +172,9 @@ const succesForm = () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
-          @update:checked-row-keys="checkedRowKeys = $event" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys"
+          :row-props="getRowProps" @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 
       <div class="mt-20px flex justify-end">

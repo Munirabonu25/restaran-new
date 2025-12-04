@@ -5,7 +5,6 @@ import { DepartmentService } from '@/services/main/department.service';
 import { ItemService } from '@/services/main/item.service';
 import { $t } from '@/locales';
 import { ItemCategoryService } from "@/services/main/item-category.service";
-import { useRouter } from 'vue-router';
 import { formatNumberWithSpaces } from '@/utils/helper';
 
 const activeTab = ref('min')

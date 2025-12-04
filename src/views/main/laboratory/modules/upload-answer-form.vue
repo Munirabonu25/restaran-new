@@ -146,9 +146,10 @@ watch(
       <div class="col-span-12 md:col-span-4 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg"
         v-for="(item, index) in selectedItem?.laboratories" :key="index">
         <span class="font-semibold">{{ `${item?.labTestName || item?.laboratoryServiceTypeName}` }}</span>
-        <span>
-          {{ item?.sampleNumber }}
-        </span>
+        <div class="flex flex-row flex-wrap gap-1">
+          <span class="font-semibold">{{ $t('sampleNumber') }}:</span>
+          <span>{{ item?.sampleNumber }}</span>
+        </div>
         <span>
           {{ item?.laboratoryReceivedDate }}
         </span>
