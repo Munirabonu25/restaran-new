@@ -160,7 +160,7 @@ const sendLaboratory = laboratoryType => {
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>
         <div class="flex items-center justify-between">
-          <p>{{ $t('candidatePendingPaid') }}</p>
+          <p>{{ $t('bacteriologicLaboratoryIssued') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
             :add-button="false" />
