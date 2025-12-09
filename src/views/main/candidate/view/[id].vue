@@ -26,7 +26,7 @@ const createOrUpdate = () => {
 const print = (item) => {
   if (item?.laboratoryStatus === 'COMPLETED') {
     router.push(`/main/candidate-laboratory/view/${item?.id}`)
-  } else {
+  } else if (['86', '83'].includes(item?.serviceTypeCode)) {
     router.push(`/main/candidate/print/${item?.id}`)
   }
 }

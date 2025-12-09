@@ -193,6 +193,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         },
         children: [
           {
+            name: 'main_candidate_bacteriologic-laboratory-issued',
+            path: '/main/candidate/bacteriologic-laboratory-issued',
+            component: 'view.main_candidate_bacteriologic-laboratory-issued',
+            meta: {
+              title: 'main_candidate_bacteriologic-laboratory-issued',
+              i18nKey: 'main_candidate_bacteriologic-laboratory-issued'
+            }
+          },
+          {
             name: 'main_candidate_create',
             path: '/main/candidate/create',
             component: 'view.main_candidate_create',

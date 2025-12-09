@@ -129,6 +129,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       ]
     },
     {
+      name: 'main_candidate_bacteriologic-laboratory-issued',
+      path: '/main/candidate/bacteriologic-laboratory-issued',
+      meta: {
+        title: 'bacteriologicLaboratoryIssued',
+        permission: 'view bacteriologic-laboratory-result',
+        i18nKey: 'bacteriologicLaboratoryIssued',
+        icon: 'solar:document-medicine-bold-duotone',
+      }
+    },
+    {
       name: 'main_candidate-certificate_process',
       path: '/main/candidate-certificate/process',
       meta: {

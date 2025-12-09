@@ -181,6 +181,7 @@ const routeMap: RouteMap = {
   "login": "/login/:module(pwd-login|code-login|register|reset-pwd|bind-wechat)?",
   "main": "/main",
   "main_candidate": "/main/candidate",
+  "main_candidate_bacteriologic-laboratory-issued": "/main/candidate/bacteriologic-laboratory-issued",
   "main_candidate_create": "/main/candidate/create",
   "main_candidate_illness": "/main/candidate/illness",
   "main_candidate_pending-paid": "/main/candidate/pending-paid",

@@ -83,11 +83,13 @@ const rules = {
   },
 
   service: {
-    laboratories: {},
+    laboratoryTests: {},
     cashBoxId: { required },
     distinctiveTraitIds: {},
-    laboratoryTests: {},
     serviceTypeId: { required },
+    laboratories: {
+      required: requiredIf(() => is90.value)
+    },
     licenseCategories: {
       required: requiredIf(() => is86.value)
     }
@@ -114,6 +116,8 @@ watch(selectedService, (selected) => {
     selected?.laboratoryTestNames?.map(item => item?.id) ?? []
 })
 
+const is83 = computed(() => selectedService.value?.code === '83')
+const is90 = computed(() => selectedService.value?.code === '90')
 const is86 = computed(() => selectedService.value?.code === '86')
 
 const serviceAmount = computed(() => {
@@ -452,15 +456,17 @@ onMounted(() => {
           :label="$t('serviceType')" :options="serviceTypeList" :schema="v$.service.serviceTypeId"
           :render-label="item => item?.name" value-field="id" />
 
-        <CSelect v-model:value="form.service.laboratoryTests" :disabled="loading" class="col-span-12 md:col-span-4"
+        <CSelect v-if="is86 || is83" v-model:value="form.service.laboratoryTests" :disabled="loading"
+          class="col-span-12 md:col-span-4"
           :label="`${$t('laboratoryTestName')} ${formatNumberWithSpaces(laboratoryTestNamePrice)}`"
           :options="laboratoryTestNameList" :schema="v$.service.laboratoryTests"
           :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
 
-        <!-- <CSelect v-model:value="form.service.laboratories" :disabled="loading" class="col-span-12 md:col-span-4"
+        <CSelect v-if="is90" v-model:value="form.service.laboratories" :disabled="loading"
+          class="col-span-12 md:col-span-4"
           :label="`${$t('laboratories')} ${formatNumberWithSpaces(laboratoriesPrice)}`"
           :options="laboratoryServiceTypeList" :schema="v$.service.laboratories"
-          :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple /> -->
+          :render-label="item => `${item?.name} - ${formatNumberWithSpaces(item?.price)}`" value-field="id" multiple />
 
         <!-- <div class="col-span-12 md:col-span-4">
           <label>

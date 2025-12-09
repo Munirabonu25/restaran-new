@@ -55,6 +55,9 @@ const CandidateService = {
   sendLaboratory: (data) => {
     return api.post(`/candidate/send-laboratory`, data)
   },
+  bacteriologicLaboratoryIssued: (id) => {
+    return api.get(`/candidate/bacteriologic-laboratory-issued/${id}`)
+  },
   sendLaboratoryTestName: (data) => {
     return api.post(`/candidate/send-laboratory-test-name`, data)
   },

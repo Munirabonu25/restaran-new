@@ -35,6 +35,7 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   "main_candidate-certificate_view": () => import("@/views/main/candidate-certificate/view/[id].vue"),
   "main_candidate-laboratory": () => import("@/views/main/candidate-laboratory/index.vue"),
   "main_candidate-laboratory_view": () => import("@/views/main/candidate-laboratory/view/[id].vue"),
+  "main_candidate_bacteriologic-laboratory-issued": () => import("@/views/main/candidate/bacteriologic-laboratory-issued/index.vue"),
   main_candidate_create: () => import("@/views/main/candidate/create/index.vue"),
   main_candidate_illness: () => import("@/views/main/candidate/illness/index.vue"),
   main_candidate: () => import("@/views/main/candidate/index.vue"),

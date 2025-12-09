@@ -60,7 +60,7 @@ const getContractorList = async () => {
 
 onMounted(() => {
   getDepartmentList()
-  getContractorList()
+  if (!props.hiddenContractor) getContractorList()
 })
 </script>
 

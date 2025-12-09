@@ -158,7 +158,11 @@ const successUploadForm = () => {
 }
 
 const print = (item) => {
-  router.push(`/main/candidate/print/${item?.id}`)
+  if (['86', '83'].includes(item?.serviceTypeCode)) {
+    router.push(`/main/candidate/print/${item?.id}`)
+  } else {
+    getData()
+  }
 }
 
 </script>

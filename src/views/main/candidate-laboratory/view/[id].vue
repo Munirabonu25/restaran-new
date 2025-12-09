@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { computed, onMounted, ref } from 'vue';
 import uploadForm from '@/views/main/candidate/modules/upload-form.vue';
 import DiagnosedIllnessForm from '../modules/diagnosed-illness-form.vue';
+import { $t } from '@/locales';
 
 const router = useRouter()
 const route = useRoute()
@@ -13,6 +14,10 @@ let baseUrl = import.meta.env.VITE_SERVICE_BASE_URL;
 const diagnosedIllnessFormModal = ref(false)
 const uploadFormModal = ref(false)
 const usageData = ref(null)
+
+const is83 = computed(() => usageData.value?.serviceTypeCode === '83')
+const is90 = computed(() => usageData.value?.serviceTypeCode === '90')
+const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
 
 const cancel = () => {
   router.back()
@@ -26,6 +31,18 @@ const getUsageService = async () => {
       ...response.data,
       laboratoryTests: response.data?.laboratoryTests?.filter(item => item?.forLaboratory)
     };
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const bacteriologicLaboratoryIssued = async () => {
+  try {
+    await CandidateService.bacteriologicLaboratoryIssued(route?.params?.id);
+
+    getUsageService()
   } catch (error) {
     console.log(error);
 
@@ -56,6 +73,22 @@ const getStatusType = (status) => {
 }
 
 const isDisabled = computed(() => [...usageData.value?.laboratories, ...usageData.value?.laboratoryTests]?.some(item => item?.laboratoryStatus !== 'COMPLETED'))
+
+const confirmAction = () => {
+  if (is90.value) {
+    window.$dialog?.info({
+      title: $t('confirmation'),
+      content: $t('areYouSure'),
+      positiveText: $t('confirm'),
+      negativeText: $t('cancel'),
+      onPositiveClick: () => {
+        bacteriologicLaboratoryIssued()
+      }
+    });
+  } else {
+    uploadFormModal.value = true
+  }
+}
 
 onMounted(() => {
   getUsageService()
@@ -126,6 +159,11 @@ onMounted(() => {
 
             {{ item?.laboratoryCompletedDate ? `/ ${item?.laboratoryCompletedDate} ` : '' }}
           </span>
+
+          <div v-if="item?.laboratoryAnswer?.name"
+            class="text-sm font-medium text-blue-600 dark:text-blue-400 truncate">
+            {{ item?.laboratoryAnswer?.name }}
+          </div>
         </div>
       </div>
     </NCard>
@@ -134,8 +172,7 @@ onMounted(() => {
       <div class="grid grid-cols-12 gap-2">
         <div v-for="(item, index) in usageData?.laboratoryTests" :key="index"
           class="col-span-12 md:col-span-4 lg:col-span-3">
-          <div
-            class="flex flex-col w-full gap-2 p-4 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-xl">
+          <div class="flex flex-col w-full gap-2 p-4 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-xl">
             <!-- Header: test name -->
             <div class="flex justify-between items-center">
               <span class="font-semibold text-gray-800 dark:text-gray-100 text-sm line-clamp-1">
@@ -160,8 +197,7 @@ onMounted(() => {
 
             <!-- Answer -->
             <div v-if="item?.laboratoryAnswer?.name"
-              class="mt-1 text-sm font-medium text-blue-600 dark:text-blue-400 truncate">
-              <i class="i-heroicons-document-text mr-1"></i>
+              class="text-sm font-medium text-blue-600 dark:text-blue-400 truncate">
               {{ item?.laboratoryAnswer?.name }}
             </div>
           </div>
@@ -176,13 +212,13 @@ onMounted(() => {
           {{ $t('back') }}
         </NButton>
         <NButton
-          v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('set diagnosed-illness-status')"
+          v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('set diagnosed-illness-status') && (is86 || is83)"
           :disabled="isDisabled" size="medium" type="warning" :loading="loading"
           @click="diagnosedIllnessFormModal = true">
           {{ $t('reject') }}
         </NButton>
         <NButton v-if="usageData?.medicalExaminationStatus === 'UNDER_EXAMINATION' && $can('medical document-upload')"
-          :disabled="isDisabled" size="medium" type="primary" :loading="loading" @click="uploadFormModal = true">
+          :disabled="isDisabled" size="medium" type="primary" :loading="loading" @click="confirmAction">
           {{ $t('accept') }}
         </NButton>
       </div>
