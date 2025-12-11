@@ -13,6 +13,9 @@ const ReportService = {
   certificateExpired: data => {
     return api.post(`/report/certificate/expired`, data)
   },
+  report30: data => {
+    return api.post(`/report/report30`, data)
+  },
 }
 
 export { ReportService }

@@ -65,6 +65,7 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   references_translate: () => import("@/views/references/translate/index.vue"),
   "report_certificate-expiring": () => import("@/views/report/certificate-expiring/index.vue"),
   report: () => import("@/views/report/index.vue"),
+  report_report30: () => import("@/views/report/report30/index.vue"),
   "report_service-usage-count": () => import("@/views/report/service-usage-count/index.vue"),
   "report_service-usage": () => import("@/views/report/service-usage/index.vue"),
   sign: () => import("@/views/sign/index.vue"),

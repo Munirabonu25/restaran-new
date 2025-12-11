@@ -72,6 +72,7 @@ declare module "@elegant-router/types" {
     "references_translate": "/references/translate";
     "report": "/report";
     "report_certificate-expiring": "/report/certificate-expiring";
+    "report_report30": "/report/report30";
     "report_service-usage": "/report/service-usage";
     "report_service-usage-count": "/report/service-usage-count";
     "sign": "/sign";
@@ -202,6 +203,7 @@ declare module "@elegant-router/types" {
     | "references_translate"
     | "report_certificate-expiring"
     | "report"
+    | "report_report30"
     | "report_service-usage-count"
     | "report_service-usage"
     | "sign"

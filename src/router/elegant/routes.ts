@@ -577,6 +577,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'report_report30',
+        path: '/report/report30',
+        component: 'view.report_report30',
+        meta: {
+          title: 'report_report30',
+          i18nKey: 'report_report30'
+        }
+      },
+      {
         name: 'report_service-usage',
         path: '/report/service-usage',
         component: 'view.report_service-usage',
