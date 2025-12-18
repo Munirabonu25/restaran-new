@@ -11,9 +11,11 @@ const props = withDefaults(
     disabledDelete?: boolean;
     addButton?: boolean;
     loading?: boolean;
+    columnSetting?: boolean;
   }>(),
   {
-    addButton: true
+    addButton: true,
+    columnSetting: true,
   }
 );
 
@@ -70,7 +72,7 @@ function refresh() {
       </template>
       {{ $t('common.refresh') }}
     </NButton>
-    <TableColumnSetting v-model:columns="columns" />
+    <TableColumnSetting v-if="columnSetting" v-model:columns="columns" />
     <slot name="suffix"></slot>
   </NSpace>
 </template>

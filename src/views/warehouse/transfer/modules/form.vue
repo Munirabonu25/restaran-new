@@ -358,7 +358,7 @@ onMounted(() => {
         <NButton size="medium" type="warning" :loading="loading" @click="save('SUSPENDED')">
           {{ $t('save') }}
         </NButton>
-        <NButton size="medium" type="primary" :loading="loading" @click="save('READY')">
+        <NButton size="medium" type="primary" :loading="loading" @click="save('WAITING_FOR_WAREHOUSE')">
           {{ $t('saveAndExit') }}
         </NButton>
       </div>

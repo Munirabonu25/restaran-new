@@ -36,6 +36,7 @@ const initialValue = {
   address: '',
   parentId: null,
   accountNumber: '',
+  isWarehouse: false,
 
   bank: {
     id: null
@@ -50,6 +51,7 @@ const rules = {
   inn: {},
   address: {},
   parentId: {},
+  isWarehouse: {},
   accountNumber: {},
   code: { required },
   name: { required },
@@ -118,6 +120,7 @@ const getUpdatingItem = async id => {
     form.value.code = updateItem?.code || '';
     form.value.address = updateItem?.address || '';
     form.value.parentId = updateItem?.parentId || null;
+    form.value.isWarehouse = updateItem?.isWarehouse || false;
     form.value.accountNumber = updateItem?.accountNumber || '';
 
     form.value.bank.id = updateItem?.bank?.id || null;
@@ -190,6 +193,11 @@ watch(
       <CSelect v-model:value="form.bank.id" :disabled="loading" class="col-span-12" :label="$t('bank')"
         :options="bankList" :schema="v$.bank.id" :render-label="item => getSelectLabel(item, 'name')"
         value-field="id" />
+      <div class="col-span-12 md:col-span-6 flex items-center">
+        <n-checkbox v-model:checked="form.isWarehouse">
+          {{ $t('isWarehouse') }}
+        </n-checkbox>
+      </div>
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">

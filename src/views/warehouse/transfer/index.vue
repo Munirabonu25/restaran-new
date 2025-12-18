@@ -223,6 +223,9 @@ onMounted(() => {
           <n-tab name="suspended">
             {{ $t('suspended') }}
           </n-tab>
+          <n-tab v-if="$can('view transfer-warehouse-tab')" name="warehouse">
+            {{ $t('warehouse') }}
+          </n-tab>
           <n-tab name="ready">
             {{ $t('ready') }}
           </n-tab>
@@ -247,7 +250,7 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
           :row-key="row => row.id" :pagination="false" bordered :single-line="false" />
       </div>
 

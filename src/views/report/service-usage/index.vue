@@ -94,7 +94,7 @@ const {
 });
 
 watch(search.value, () => {
-  pagination.onUpdatePage(1)
+  getData()
 })
 
 const getDepartmentList = async () => {
