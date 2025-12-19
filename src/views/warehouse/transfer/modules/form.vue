@@ -355,13 +355,22 @@ onMounted(() => {
         <NButton size="medium" :loading="loading" @click="cancel">
           {{ $t('back') }}
         </NButton>
-        <NButton size="medium" type="warning" :loading="loading" @click="save('SUSPENDED')">
-          {{ $t( form.documentStatus === 'WAITING_FOR_WAREHOUSE' ? 'backAll' : 'save') }}
-        </NButton>
-        <NButton size="medium" type="primary" :loading="loading"
-          @click="save(form.documentStatus === 'WAITING_FOR_WAREHOUSE' ? 'READY' : 'WAITING_FOR_WAREHOUSE')">
-          {{ $t('saveAndExit') }}
-        </NButton>
+        <template v-if="form.documentStatus === 'WAITING_FOR_WAREHOUSE'">
+          <NButton size="medium" type="error" :loading="loading" @click="save('SUSPENDED')">
+            {{ $t('backAll') }}
+          </NButton>
+          <NButton size="medium" type="primary" :loading="loading" @click="save('READY')">
+            {{ $t('saveAndExit') }}
+          </NButton>
+        </template>
+        <template v-else>
+          <NButton size="medium" type="warning" :loading="loading" @click="save('SUSPENDED')">
+            {{ $t('save') }}
+          </NButton>
+          <NButton size="medium" type="primary" :loading="loading" @click="save('WAITING_FOR_WAREHOUSE')">
+            {{ $t('saveAndExit') }}
+          </NButton>
+        </template>
       </div>
     </NCard>
   </NSpace>
