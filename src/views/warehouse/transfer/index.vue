@@ -88,7 +88,7 @@ const {
           onClick: () => viewItem(row)
         });
 
-        const updateBtn = row?.documentStatus === 'SUSPENDED' && h(ButtonIcon, {
+        const updateBtn = ['SUSPENDED', 'WAITING_FOR_WAREHOUSE'].includes(row?.documentStatus) && h(ButtonIcon, {
           size: 'small',
           icon: 'solar:pen-bold-duotone',
           iconClass: '!text-info',
@@ -97,7 +97,7 @@ const {
           onClick: () => createOrUpdate(row)
         });
 
-        const deleteBtn = row?.documentStatus === 'SUSPENDED' && h(ButtonIcon, {
+        const deleteBtn = ['SUSPENDED', 'WAITING_FOR_WAREHOUSE'].includes(row?.documentStatus) && h(ButtonIcon, {
           size: 'small',
           icon: 'solar:trash-bin-trash-bold-duotone',
           withConfirm: true,
