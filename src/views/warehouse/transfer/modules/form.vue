@@ -9,7 +9,7 @@ import { WdTransferService } from '@/services/main/wd-transfer.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { useRoute, useRouter } from 'vue-router';
-import { formatDate, getSelectLabel, treeListWithDisabledIds } from '@/utils/helper';
+import { formatDate, formatNumberWithSpaces, getSelectLabel, treeListWithDisabledIds } from '@/utils/helper';
 
 const router = useRouter()
 const route = useRoute()
@@ -139,7 +139,7 @@ const save = async (status) => {
         documentStatus: status,
       }
 
-      await WdTransferService[route.params?.id ? 'update' : 'create'](payload);
+      await WdTransferService.create(payload);
 
       window.$message?.success($t(`messages.${route.params?.id ? 'update' : 'create'}`));
 
@@ -326,23 +326,24 @@ onMounted(() => {
             <tr v-for="(item, index) in form.whDocumentItems" :key="index">
               <td>{{ index + 1 }}</td>
               <td>
-                {{ item?.item?.name }}
+                {{ item?.item?.name || item?.itemName }}
               </td>
               <td>
-                {{ item.termOfItem }}
+                {{ item?.termOfItem }}
               </td>
               <td>
-                {{ item.count }}
+                {{ formatNumberWithSpaces(item?.count) }}
                 <!-- <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
                 :schema="v$.whDocumentItems.$each.$response.$data[index].count" :error-text="false" /> -->
               </td>
               <td>
-                {{ item.priceSale }}
+                {{ formatNumberWithSpaces(item?.priceSale) }}
                 <!-- <CInputNumber v-model:value="item.priceSale" :disabled="loading" :placeholder="$t('priceSale')"
                 :schema="v$.whDocumentItems.$each.$response.$data[index].priceSale" :error-text="false" /> -->
               </td>
               <td class="flex flex-row justify-center">
-                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)" />
+                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
+                  :disabled="form?.whDocumentItems?.length < 2" />
               </td>
             </tr>
           </tbody>
