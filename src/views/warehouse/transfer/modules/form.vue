@@ -356,7 +356,7 @@ onMounted(() => {
           {{ $t('back') }}
         </NButton>
         <NButton size="medium" type="warning" :loading="loading" @click="save('SUSPENDED')">
-          {{ $t('save') }}
+          {{ $t( form.documentStatus === 'WAITING_FOR_WAREHOUSE' ? 'backAll' : 'save') }}
         </NButton>
         <NButton size="medium" type="primary" :loading="loading"
           @click="save(form.documentStatus === 'WAITING_FOR_WAREHOUSE' ? 'READY' : 'WAITING_FOR_WAREHOUSE')">
