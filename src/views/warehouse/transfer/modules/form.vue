@@ -342,8 +342,7 @@ onMounted(() => {
                 :schema="v$.whDocumentItems.$each.$response.$data[index].priceSale" :error-text="false" /> -->
               </td>
               <td class="flex flex-row justify-center">
-                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)"
-                  :disabled="form?.whDocumentItems?.length < 2" />
+                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)" />
               </td>
             </tr>
           </tbody>
