@@ -52,10 +52,10 @@ const rules = {
 
   whDocumentItems: {
     $each: helpers.forEach({
-      priceSale: {},
       termOfItem: {},
       count: { required },
       itemId: { required },
+      priceSale: { required },
       incomePrice: { required },
     })
   }
