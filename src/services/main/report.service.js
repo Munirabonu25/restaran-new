@@ -16,6 +16,16 @@ const ReportService = {
   report30: data => {
     return api.post(`/report/report30`, data)
   },
+  serviceSummaryByPeriod: data => {
+    return api.post(`/report/service-summary-by-period`, data)
+  },
+  serviceSummaryByDepartments: data => {
+    return api.post(`/report/service-summary-by-departments`, data)
+  },
+  byZetReport: data => {
+    return api.post(`/report/by-zet-report`, data)
+  },
+
 }
 
 export { ReportService }

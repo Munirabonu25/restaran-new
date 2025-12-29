@@ -391,6 +391,36 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             icon: 'solar:document-bold-duotone',
           }
         },
+        {
+          name: 'report_service-summary-by-period',
+          path: '/report/service-summary-by-period',
+          meta: {
+            title: 'serviceSummaryByPeriod',
+            i18nKey: 'serviceSummaryByPeriod',
+            permission: 'view report service-summary-by-period',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+        {
+          name: 'report_service-summary-by-departments',
+          path: '/report/service-summary-by-departments',
+          meta: {
+            title: 'serviceSummaryByDepartments',
+            i18nKey: 'serviceSummaryByDepartments',
+            permission: 'view report service-summary-by-departments',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+        {
+          name: 'report_zet-report',
+          path: '/report/zet-report',
+          meta: {
+            title: 'zetReport',
+            i18nKey: 'zetReport',
+            permission: 'view report by-zet-report',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
       ]
     },
     {

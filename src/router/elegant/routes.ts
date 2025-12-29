@@ -40,6 +40,17 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
+    name: 'check',
+    path: '/check/:id',
+    component: 'layout.blank$view.check',
+    props: true,
+    meta: {
+      title: 'check',
+      constant: true,
+      i18nKey: 'check'
+    }
+  },
+  {
     name: 'contractor',
     path: '/contractor',
     component: 'layout.base',
@@ -586,6 +597,24 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'report_service-summary-by-departments',
+        path: '/report/service-summary-by-departments',
+        component: 'view.report_service-summary-by-departments',
+        meta: {
+          title: 'report_service-summary-by-departments',
+          i18nKey: 'report_service-summary-by-departments'
+        }
+      },
+      {
+        name: 'report_service-summary-by-period',
+        path: '/report/service-summary-by-period',
+        component: 'view.report_service-summary-by-period',
+        meta: {
+          title: 'report_service-summary-by-period',
+          i18nKey: 'report_service-summary-by-period'
+        }
+      },
+      {
         name: 'report_service-usage',
         path: '/report/service-usage',
         component: 'view.report_service-usage',
@@ -601,6 +630,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         meta: {
           title: 'serviceUsageCount',
           i18nKey: 'serviceUsageCount'
+        }
+      },
+      {
+        name: 'report_zet-report',
+        path: '/report/zet-report',
+        component: 'view.report_zet-report',
+        meta: {
+          title: 'report_zet-report',
+          i18nKey: 'report_zet-report'
         }
       }
     ]
@@ -736,16 +774,5 @@ export const generatedRoutes: GeneratedRoute[] = [
         ]
       }
     ]
-  },
-  {
-    name: 'check',
-    path: '/check/:id',
-    component: 'layout.blank$view.check',
-    props: true,
-    meta: {
-      title: 'check',
-      constant: true,
-      i18nKey: 'check'
-    }
   }
 ];

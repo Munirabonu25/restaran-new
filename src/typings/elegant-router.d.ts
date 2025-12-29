@@ -20,6 +20,7 @@ declare module "@elegant-router/types" {
     "403": "/403";
     "404": "/404";
     "500": "/500";
+    "check": "/check/:id";
     "contractor": "/contractor";
     "contractor_buyer": "/contractor/buyer";
     "contractor_buyer_view": "/contractor/buyer/view/:id";
@@ -73,8 +74,11 @@ declare module "@elegant-router/types" {
     "report": "/report";
     "report_certificate-expiring": "/report/certificate-expiring";
     "report_report30": "/report/report30";
+    "report_service-summary-by-departments": "/report/service-summary-by-departments";
+    "report_service-summary-by-period": "/report/service-summary-by-period";
     "report_service-usage": "/report/service-usage";
     "report_service-usage-count": "/report/service-usage-count";
+    "report_zet-report": "/report/zet-report";
     "sign": "/sign";
     "warehouse": "/warehouse";
     "warehouse_income": "/warehouse/income";
@@ -89,7 +93,6 @@ declare module "@elegant-router/types" {
     "warehouse_transfer_create": "/warehouse/transfer/create";
     "warehouse_transfer_update": "/warehouse/transfer/update/:id";
     "warehouse_transfer_view": "/warehouse/transfer/view/:id";
-    "check": "/check/:id";
   };
 
   /**
@@ -124,6 +127,7 @@ declare module "@elegant-router/types" {
     | "403"
     | "404"
     | "500"
+    | "check"
     | "contractor"
     | "document-setting"
     | "home"
@@ -136,7 +140,6 @@ declare module "@elegant-router/types" {
     | "report"
     | "sign"
     | "warehouse"
-    | "check"
   >;
 
   /**
@@ -204,8 +207,11 @@ declare module "@elegant-router/types" {
     | "report_certificate-expiring"
     | "report"
     | "report_report30"
+    | "report_service-summary-by-departments"
+    | "report_service-summary-by-period"
     | "report_service-usage-count"
     | "report_service-usage"
+    | "report_zet-report"
     | "sign"
     | "warehouse_income_create"
     | "warehouse_income"
