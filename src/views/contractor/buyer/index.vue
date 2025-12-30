@@ -80,6 +80,7 @@ const {
       key: 'operate',
       title: $t('action'),
       align: 'center',
+      minWidth: 220,
       render(row) {
         const viewBtn = h(ButtonIcon, {
           size: 'small',

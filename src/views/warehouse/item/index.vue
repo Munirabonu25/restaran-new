@@ -152,11 +152,11 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
-          <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
-        </div>
-        <div class="col-span-12 md:col-span-4">
           <NTreeSelect :options="itemCategoryList" v-model:value="search.itemCategoryIds" filterable clearable multiple
             key-field="id" label-field="name" :placeholder="$t('itemCategory')" />
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
         </div>
       </div>
     </NCard>

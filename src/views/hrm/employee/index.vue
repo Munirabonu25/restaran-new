@@ -56,7 +56,7 @@ const {
         return `${row?.lastName || ''} ${row?.firstName || ''} ${row?.parentName || ''}`
       }
     },
-    { key: 'pinfl', title: $t('pinfl'), minWidth: 100 },
+    { key: 'pinfl', title: $t('pinfl'), minWidth: 130 },
     { key: 'departmentName', title: $t('department'), minWidth: 100 },
     {
       key: 'position', title: $t('position'), minWidth: 100,
@@ -71,6 +71,7 @@ const {
       key: 'operate',
       title: $t('action'),
       align: 'center',
+      minWidth: 100,
       render(row) {
         const updateBtn = h(ButtonIcon, {
           size: 'small',
@@ -156,11 +157,11 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
-          <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
+          <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
+                       key-field="id" label-field="name" :placeholder="$t('department')" />
         </div>
         <div class="col-span-12 md:col-span-4">
-          <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
-            key-field="id" label-field="name" :placeholder="$t('department')" />
+          <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
         </div>
       </div>
     </NCard>

@@ -101,15 +101,15 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
-          <NInput :placeholder="$t('regNumber')" v-model:value="search.regNumber" clearable />
-        </div>
-        <div class="col-span-12 md:col-span-4">
           <NTreeSelect :options="departmentList" v-model:value="search.departmentIds" filterable clearable multiple check-strategy="all" cascade checkable
             key-field="id" label-field="name" :placeholder="$t('department')" />
         </div>
         <div class="col-span-12 md:col-span-4">
           <NTreeSelect :options="itemCategoryList" v-model:value="search.itemCategoryIds" filterable clearable multiple
             key-field="id" label-field="name" :placeholder="$t('itemCategory')" />
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <NInput :placeholder="$t('regNumber')" v-model:value="search.regNumber" clearable />
         </div>
 
         <n-tabs v-model:value="search.activeTab" type="segment" animated class="col-span-12">

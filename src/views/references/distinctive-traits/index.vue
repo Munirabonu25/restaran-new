@@ -56,6 +56,7 @@ const {
       key: 'operate',
       title: $t('action'),
       align: 'center',
+      minWidth: 100,
       render(row) {
         const updateBtn = h(ButtonIcon, {
           size: 'small',

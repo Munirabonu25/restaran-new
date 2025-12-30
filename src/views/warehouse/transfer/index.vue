@@ -198,15 +198,15 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
-          <NInput :placeholder="$t('regNumber')" v-model:value="search.regNumber" clearable />
-        </div>
-        <div class="col-span-12 md:col-span-4">
           <NTreeSelect :options="departmentList" v-model:value="search.fromDepartmentId" filterable clearable
             key-field="id" label-field="name" :placeholder="$t('fromDepartment')" />
         </div>
         <div class="col-span-12 md:col-span-4">
           <NTreeSelect :options="departmentList" v-model:value="search.toDepartmentId" filterable clearable
             key-field="id" label-field="name" :placeholder="$t('toDepartment')" />
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <NInput :placeholder="$t('regNumber')" v-model:value="search.regNumber" clearable />
         </div>
         <div class="col-span-12 md:col-span-4">
           <NDatePicker v-model:formatted-value="search.startDate" v-maska="'##.##.####'" type="date" :actions="null"
