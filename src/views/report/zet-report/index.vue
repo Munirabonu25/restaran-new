@@ -7,6 +7,9 @@ import { $t } from '@/locales';
 import {PaymentTypeService} from "@/services/main/payment-type.service.js";
 import ButtonIcon from "@/components/custom/button-icon.vue";
 import {NTag} from "naive-ui";
+import {ZetReportService} from "@/services/main/zet-report.service.js";
+import {TokenService} from "@/services/token.service.js";
+import XReport from "@/views/main/sale/modules/x-report.vue";
 
 const departmentList = ref([]);
 
@@ -89,22 +92,22 @@ const {
         )
       }
     },
-    // {
-    //   key: 'operate',
-    //   title: $t('action'),
-    //   align: 'center',
-    //   render(row) {
-    //     const viewBtn = h(ButtonIcon, {
-    //       size: 'small',
-    //       icon: 'solar:eye-bold-duotone',
-    //       iconClass: '!text-info',
-    //       tooltipContent: $t('viewBtn'),
-    //       onClick: () => viewItem(row)
-    //     });
-    //
-    //     return [viewBtn];
-    //   }
-    // }
+    {
+      key: 'operate',
+      title: $t('action'),
+      align: 'center',
+      render(row) {
+        const viewBtn = h(ButtonIcon, {
+          size: 'small',
+          icon: 'solar:eye-bold-duotone',
+          iconClass: '!text-info',
+          tooltipContent: $t('viewBtn'),
+          onClick: () => viewReport(row)
+        });
+
+        return [viewBtn];
+      }
+    }
   ]
 });
 
@@ -113,6 +116,29 @@ const { checkedRowKeys } = useTableOperate(getData);
 watch(search.value, () => {
   getData()
 })
+
+const isOpen = ref(false);
+const xReportData = ref(null);
+
+const openXReport = async (id) => {
+  try {
+    const { data: response } = await ZetReportService.get(id);
+
+    // window.$message?.success(response?.message || $t('messages.closed'));
+
+    xReportData.value = response?.data;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const viewReport = async report => {
+  await openXReport(report.id);
+
+  isOpen.value = true;
+};
 
 const getDepartmentList = async () => {
   try {
@@ -198,6 +224,7 @@ onMounted(() => {
 
     </NCard>
     <!-- </div> -->
+    <XReport :is-open="isOpen" :data="xReportData" @cancel="isOpen = false" />
   </NSpace>
 </template>
 

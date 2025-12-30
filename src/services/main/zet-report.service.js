@@ -4,6 +4,9 @@ const ZetReportService = {
   close: id => {
     return api.get(`/zet-report/close/${id}`);
   },
+  get: id => {
+    return api.get(`/zet-report/get/${id}`);
+  },
   status: id => {
     return api.get(`/zet-report/status/${id}`);
   },

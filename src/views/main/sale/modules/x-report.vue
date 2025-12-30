@@ -28,6 +28,10 @@ const cancel = () => {
     <div>
       <div class="flex flex-col font-semibold">
         <div class="flex flex-row gap-2">
+          <span>{{ $t('reportOpenedBy') }}:</span>
+          <span>{{ data?.cashierFullName }}</span>
+        </div>
+        <div class="flex flex-row gap-2">
           <span>{{ $t('startDate') }}:</span>
           <span>{{ data?.startDate }}</span>
         </div>
