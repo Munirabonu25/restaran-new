@@ -17,6 +17,9 @@ const search = ref({
 });
 
 const processApiData = (apiResponse) => {
+  // If no data → return empty array (no totals row)
+  if (!apiResponse.length) return [];
+
   const dataWithIds = apiResponse.map((row, index) => ({
     ...row,
     id: `payment-${index}-${row.paymentDate}`
