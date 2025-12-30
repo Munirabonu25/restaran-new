@@ -1,10 +1,11 @@
 <script setup>
-import {computed, h, onMounted, ref, watch} from 'vue';
+import { computed, h, onMounted, ref, watch } from 'vue';
 import { ReportService } from '@/services/main/report.service';
 import { DepartmentService } from '@/services/main/department.service';
 import { useTable } from '@/hooks/common/table';
 import { $t } from '@/locales';
-import {PaymentTypeService} from "@/services/main/payment-type.service.js";
+import { PaymentTypeService } from "@/services/main/payment-type.service.js";
+import { getSelectLabel } from "@/utils/helper.js";
 
 const departmentList = ref([]);
 const paymentList = ref([]);
@@ -60,6 +61,11 @@ const formatNumber = (num) => {
   }).format(num);
 };
 
+const getPaymentTitle = (id) => {
+  const payment = paymentList.value.find(p => p.id === id);
+  return getSelectLabel(payment, 'name', true );
+};
+
 const {
   columns,
   columnChecks,
@@ -108,7 +114,7 @@ const {
     },
     {
       key: 'cash',
-      title: $t('cash'),
+      title: computed(() => getPaymentTitle(1)),
       minWidth: 100,
       render(row) {
         const cashPayment = row?.payments?.find(p => p.paymentTypeId === 1);
@@ -117,7 +123,7 @@ const {
     },
     {
       key: 'terminal',
-      title: $t('terminal'),
+      title: computed(() => getPaymentTitle(3)),
       minWidth: 100,
       render(row) {
         const terminalPayment = row?.payments?.find(p => p.paymentTypeId === 3);
@@ -126,7 +132,7 @@ const {
     },
     {
       key: 'transfer',
-      title: $t('transfer'),
+      title: computed(() => getPaymentTitle(4)),
       minWidth: 100,
       render(row) {
         const transferPayment = row?.payments?.find(p => p.paymentTypeId === 4);
@@ -195,7 +201,7 @@ const getPaymentList = async () => {
 };
 
 onMounted(() => {
-  // getPaymentList();
+  getPaymentList();
   getDepartmentList();
 });
 

@@ -6,6 +6,7 @@ import {useTable, useTableOperate} from '@/hooks/common/table';
 import { $t } from '@/locales';
 import {PaymentTypeService} from "@/services/main/payment-type.service.js";
 import ButtonIcon from "@/components/custom/button-icon.vue";
+import {NTag} from "naive-ui";
 
 const departmentList = ref([]);
 
@@ -70,6 +71,23 @@ const {
       key: 'endDate',
       title: $t('endDate'),
       minWidth: 100,
+    },
+    {
+      key: 'status',
+      title: $t('status'),
+      align: 'center',
+      render(row) {
+        return h(
+          NTag,
+          {
+            bordered: false,
+            type: row?.open === false ? 'success' :  'info'
+          },
+          {
+            default: () => row.open ? $t("notClosed") : $t("closed")
+          }
+        )
+      }
     },
     // {
     //   key: 'operate',
