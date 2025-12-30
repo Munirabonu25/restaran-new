@@ -155,7 +155,7 @@ onMounted(() => {
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>
         <div class="flex items-center justify-between">
-          <p>{{ $t('serviceUsage') }}</p>
+          <p>{{ $t('report30') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData" :add-button="false"
             :columnSetting="false" />
