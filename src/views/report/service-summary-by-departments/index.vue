@@ -216,7 +216,7 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
-          <NTreeSelect :options="departmentList" v-model:value="search.departmentIds" filterable clearable remote multiple
+          <NTreeSelect :options="departmentList" v-model:value="search.departmentIds" check-strategy="all" cascade checkable filterable clearable remote multiple
                        key-field="id" label-field="name" :placeholder="$t('department')" />
         </div>
         <div class="col-span-12 md:col-span-4">

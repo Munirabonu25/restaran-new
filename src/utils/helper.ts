@@ -269,7 +269,7 @@ const mapNameToLabel = (list: any) =>
   list.map((item: any) => ({
     ...item,
     label: item.name,
-    children: item.children ? mapNameToLabel(item.children) : [],
+    children: item.children && item.children.length > 0 ? mapNameToLabel(item.children) : undefined
   }))
 
 const deepMap = (array: any, deepKey: any, cb: any) =>

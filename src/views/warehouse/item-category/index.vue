@@ -5,6 +5,7 @@ import { useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import DepartmentForm from './modules/form.vue';
+import {mapNameToLabel} from "@/utils/helper.js";
 
 const activeItem = ref(null);
 const isOpen = ref(false);
@@ -24,7 +25,7 @@ const getData = async () => {
 
     const { data: response } = await ItemCategoryService.list(payload);
 
-    data.value = response.data.list;
+    data.value = mapNameToLabel(response?.data?.list);
   } catch (error) {
     console.log(error);
 

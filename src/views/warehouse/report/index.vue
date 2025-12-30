@@ -104,7 +104,7 @@ onMounted(() => {
           <NInput :placeholder="$t('regNumber')" v-model:value="search.regNumber" clearable />
         </div>
         <div class="col-span-12 md:col-span-4">
-          <NTreeSelect :options="departmentList" v-model:value="search.departmentIds" filterable clearable multiple
+          <NTreeSelect :options="departmentList" v-model:value="search.departmentIds" filterable clearable multiple check-strategy="all" cascade checkable
             key-field="id" label-field="name" :placeholder="$t('department')" />
         </div>
         <div class="col-span-12 md:col-span-4">
