@@ -20,7 +20,6 @@ declare module "@elegant-router/types" {
     "403": "/403";
     "404": "/404";
     "500": "/500";
-    "check": "/check/:id";
     "contractor": "/contractor";
     "contractor_buyer": "/contractor/buyer";
     "contractor_buyer_view": "/contractor/buyer/view/:id";
@@ -53,6 +52,7 @@ declare module "@elegant-router/types" {
     "main_laboratory_external": "/main/laboratory/external/:slug";
     "main_laboratory_internal": "/main/laboratory/internal/:slug";
     "main_sale": "/main/sale";
+    "main_sale_income": "/main/sale/income";
     "manage": "/manage";
     "manage_cash-box": "/manage/cash-box";
     "manage_role": "/manage/role";
@@ -73,6 +73,7 @@ declare module "@elegant-router/types" {
     "references_translate": "/references/translate";
     "report": "/report";
     "report_certificate-expiring": "/report/certificate-expiring";
+    "report_registry-daily": "/report/registry-daily";
     "report_report30": "/report/report30";
     "report_service-summary-by-departments": "/report/service-summary-by-departments";
     "report_service-summary-by-period": "/report/service-summary-by-period";
@@ -93,6 +94,7 @@ declare module "@elegant-router/types" {
     "warehouse_transfer_create": "/warehouse/transfer/create";
     "warehouse_transfer_update": "/warehouse/transfer/update/:id";
     "warehouse_transfer_view": "/warehouse/transfer/view/:id";
+    "check": "/check/:id";
   };
 
   /**
@@ -127,7 +129,6 @@ declare module "@elegant-router/types" {
     | "403"
     | "404"
     | "500"
-    | "check"
     | "contractor"
     | "document-setting"
     | "home"
@@ -140,6 +141,7 @@ declare module "@elegant-router/types" {
     | "report"
     | "sign"
     | "warehouse"
+    | "check"
   >;
 
   /**
@@ -187,6 +189,7 @@ declare module "@elegant-router/types" {
     | "main_candidate_view"
     | "main_laboratory_external"
     | "main_laboratory_internal"
+    | "main_sale_income"
     | "main_sale"
     | "manage_cash-box"
     | "manage_role_create"
@@ -206,6 +209,7 @@ declare module "@elegant-router/types" {
     | "references_translate"
     | "report_certificate-expiring"
     | "report"
+    | "report_registry-daily"
     | "report_report30"
     | "report_service-summary-by-departments"
     | "report_service-summary-by-period"

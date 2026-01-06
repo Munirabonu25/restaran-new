@@ -169,12 +169,15 @@ onMounted(() => {
               <th rowspan="2">{{ $t('index') }}</th>
               <th rowspan="2" class="!text-start">{{ $t('name') }}</th>
               <th rowspan="2">{{ $t('price') }}</th>
+              <th colspan="2">{{ $t('initialRemaining') }}</th>
               <th colspan="2">{{ $t('incomeForThePeriod') }}</th>
               <th colspan="2">{{ $t('salesForThePeriod') }}</th>
               <th colspan="2">{{ $t('otherExpenses') }}</th>
               <th colspan="2">{{ $t('endingBalance') }}</th>
             </tr>
             <tr>
+              <th>{{ $t('count') }}</th>
+              <th>{{ $t('summ') }}</th>
               <th>{{ $t('count') }}</th>
               <th>{{ $t('summ') }}</th>
               <th>{{ $t('count') }}</th>
@@ -198,6 +201,9 @@ onMounted(() => {
 
               <td>{{ formatNumberWithSpaces(item?.initialRemaining || 0) }}</td>
               <td>{{ formatNumberWithSpaces(item?.totalInitialAmount || 0) }}</td>
+
+              <td>{{ formatNumberWithSpaces(item?.incomeCount || 0) }}</td>
+              <td>{{ formatNumberWithSpaces(item?.totalIncomeAmount || 0) }}</td>
 
               <td>{{ formatNumberWithSpaces(item?.expandableCount || 0) }}</td>
               <td>{{ formatNumberWithSpaces(item?.totalExpandableAmount || 0) }}</td>

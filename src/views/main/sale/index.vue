@@ -38,6 +38,10 @@ const selectedCashBox = () => {
   router.push('/manage/cash-box')
 }
 
+const viewIncome = () => {
+  router.push('/main/sale/income')
+}
+
 const zetReportClose = async () => {
   try {
     const { data: response } = await ZetReportService.close(cashBox.value?.id);
@@ -154,6 +158,18 @@ const confirmAction = (type) => {
               </div>
 
               <span class="text-2xl font-semibold">{{ $t('salesList') }}</span>
+            </div>
+          </NButton>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <NButton class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading"
+            @click="viewIncome">
+            <div class="flex flex-col justify-center items-center gap-4">
+              <div class="bg-warning rounded-full p-3">
+                <SvgIcon icon="uim:document-layout-left" class="w-14 h-14 !text-white" />
+              </div>
+
+              <span class="text-2xl font-semibold">{{ $t('incomeList') }}</span>
             </div>
           </NButton>
         </div>

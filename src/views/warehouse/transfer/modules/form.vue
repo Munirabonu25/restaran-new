@@ -297,11 +297,11 @@ onMounted(() => {
           :render-label="item => `${item?.name} / ${$t('remaining')}: ${item?.remaining} / ${$t('price')}: ${item?.priceSale}`"
           value-field="value" class="col-span-12 md:col-span-4" @update:value="handleUpdateValue" filterable />
 
-        <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-4" :label="$t('price')"
-          :schema="newItemV$.price" />
-
         <CInputNumber v-model:value="newItem.count" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('count')" :schema="newItemV$.count" :max="newItem?.remaining" />
+
+        <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-4" :label="$t('price')"
+          :schema="newItemV$.price" />
 
         <NButton class="col-span-12" size="medium" strong secondary type="primary" :loading="loading" @click="addItem">
           {{ $t('addItem') }}

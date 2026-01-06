@@ -51,9 +51,9 @@ const initialValue = {
 const form = ref(jsonClone(initialValue));
 
 const rules = {
-  address: {},
   pinfl: { required },
   gender: { required },
+  address: { required },
   // position: { required },
   lastName: { required },
   firstName: { required },

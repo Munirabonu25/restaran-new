@@ -40,17 +40,6 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
-    name: 'check',
-    path: '/check/:id',
-    component: 'layout.blank$view.check',
-    props: true,
-    meta: {
-      title: 'check',
-      constant: true,
-      i18nKey: 'check'
-    }
-  },
-  {
     name: 'contractor',
     path: '/contractor',
     component: 'layout.base',
@@ -390,7 +379,18 @@ export const generatedRoutes: GeneratedRoute[] = [
         meta: {
           title: 'sale',
           i18nKey: 'sale'
-        }
+        },
+        children: [
+          {
+            name: 'main_sale_income',
+            path: '/main/sale/income',
+            component: 'view.main_sale_income',
+            meta: {
+              title: 'income',
+              i18nKey: 'income'
+            }
+          }
+        ]
       }
     ]
   },
@@ -588,6 +588,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'report_registry-daily',
+        path: '/report/registry-daily',
+        component: 'view.report_registry-daily',
+        meta: {
+          title: 'registryDaily',
+          i18nKey: 'registryDaily'
+        }
+      },
+      {
         name: 'report_report30',
         path: '/report/report30',
         component: 'view.report_report30',
@@ -774,5 +783,16 @@ export const generatedRoutes: GeneratedRoute[] = [
         ]
       }
     ]
+  },
+  {
+    name: 'check',
+    path: '/check/:id',
+    component: 'layout.blank$view.check',
+    props: true,
+    meta: {
+      title: 'check',
+      constant: true,
+      i18nKey: 'check'
+    }
   }
 ];

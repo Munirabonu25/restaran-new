@@ -246,7 +246,7 @@ const formatNumberWithSpaces = (value: any, symbol = ' ') => {
     return ''
   }
 
-  const rounded = Math.round(Number(numberString))
+  const rounded = Number(numberString)
 
   // 3 xonadan keyin belgi (space, comma va h.k.)
   return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, symbol)

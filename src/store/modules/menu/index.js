@@ -362,6 +362,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
+          name: 'report_registry-daily',
+          path: '/report/registry-daily',
+          meta: {
+            title: 'registryDaily',
+            i18nKey: 'registryDaily',
+            permission: 'view report registry-daily',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+        {
           name: 'report_report30',
           path: '/report/report30',
           meta: {

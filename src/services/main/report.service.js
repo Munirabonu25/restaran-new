@@ -7,6 +7,9 @@ const ReportService = {
   serviceUsageCount: data => {
     return api.post(`/report/service-usage-count`, data)
   },
+  registryDaily: data => {
+    return api.post(`/report/registry-daily`, data)
+  },
   certificateExpiring: data => {
     return api.post(`/report/certificate/expiring`, data)
   },
