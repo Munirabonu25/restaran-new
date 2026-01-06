@@ -53,6 +53,7 @@ declare module "@elegant-router/types" {
     "main_laboratory_internal": "/main/laboratory/internal/:slug";
     "main_sale": "/main/sale";
     "main_sale_income": "/main/sale/income";
+    "main_sale_registry-daily": "/main/sale/registry-daily";
     "manage": "/manage";
     "manage_cash-box": "/manage/cash-box";
     "manage_role": "/manage/role";
@@ -191,6 +192,7 @@ declare module "@elegant-router/types" {
     | "main_laboratory_internal"
     | "main_sale_income"
     | "main_sale"
+    | "main_sale_registry-daily"
     | "manage_cash-box"
     | "manage_role_create"
     | "manage_role"

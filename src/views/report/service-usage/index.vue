@@ -132,12 +132,12 @@ onMounted(() => {
           <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
             key-field="id" label-field="name" :placeholder="$t('department')" />
         </div>
-        <div class="col-span-6 md:col-span-4">
+        <div class="col-span-6 md:col-span-2">
           <NDatePicker v-model:formatted-value="search.startDate" v-maska="'##.##.####'" type="date" :actions="null"
             format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('startDate')" :first-day-of-week="0"
             clearable />
         </div>
-        <div class="col-span-6 md:col-span-4">
+        <div class="col-span-6 md:col-span-2">
           <NDatePicker v-model:formatted-value="search.endDate" v-maska="'##.##.####'" type="date" :actions="null"
             format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('endDate')" :first-day-of-week="0"
             clearable />

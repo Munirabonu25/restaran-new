@@ -199,6 +199,7 @@ const routeMap: RouteMap = {
   "main_laboratory_internal": "/main/laboratory/internal/:slug",
   "main_sale": "/main/sale",
   "main_sale_income": "/main/sale/income",
+  "main_sale_registry-daily": "/main/sale/registry-daily",
   "manage": "/manage",
   "manage_cash-box": "/manage/cash-box",
   "manage_role": "/manage/role",

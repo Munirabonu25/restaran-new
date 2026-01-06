@@ -28,6 +28,8 @@ const {
   loading,
 } = useTable({
   apiFn: async () => {
+    if (!search.value.departmentId) return
+
     const payload = {
       search: search.value
     }
@@ -205,15 +207,15 @@ onMounted(() => {
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
-          <NTreeSelect :options="departmentList" v-model:value="search.departmentIds" check-strategy="all" cascade checkable filterable clearable remote multiple
-                       key-field="id" label-field="name" :placeholder="$t('department')" />
+          <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
+            key-field="id" label-field="name" :placeholder="$t('department')" />
         </div>
-        <div class="col-span-6 md:col-span-4">
+        <div class="col-span-6 md:col-span-2">
           <NDatePicker v-model:formatted-value="search.startDate" v-maska="'##.##.####'" type="date" :actions="null"
             format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('startDate')" :first-day-of-week="0"
             clearable />
         </div>
-        <div class="col-span-6 md:col-span-4">
+        <div class="col-span-6 md:col-span-2">
           <NDatePicker v-model:formatted-value="search.endDate" v-maska="'##.##.####'" type="date" :actions="null"
             format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('endDate')" :first-day-of-week="0"
             clearable />
@@ -249,7 +251,8 @@ onMounted(() => {
           <thead>
             <tr>
               <th>{{ $t('index') }}</th>
-              <th>{{ $t('departmentName') }}</th>
+              <th>{{ $t('fullName') }}</th>
+              <th>{{ $t('time') }}</th>
               <th>{{ $t('serviceName') }}</th>
               <th>{{ $t('amount') }}</th>
             </tr>
@@ -263,12 +266,17 @@ onMounted(() => {
               <template v-if="value.children?.length">
                 <tr v-for="(item, index) in value.children" :key="item.id || index">
                   <td>{{ index + 1 }}</td>
-                  <td>{{ item?.departmentName }}</td>
+                  <td>
+                    {{ item?.candidateLastName }}
+                    {{ item?.candidateFirstName }}
+                    {{ item?.candidateParentName }}
+                  </td>
+                  <td>{{ item?.paymentDate }}</td>
                   <td>{{ item?.serviceTypeName }}</td>
                   <td>{{ formatNumberWithSpaces(item?.amount) }}</td>
                 </tr>
                 <tr>
-                  <td colspan="3" class="text-center font-semibold">{{ $t('total') }}</td>
+                  <td colspan="4" class="text-center font-semibold">{{ $t('total') }}</td>
                   <td class="font-semibold">
                     {{formatNumberWithSpaces(value.children.reduce((sum, current) => sum + (current?.amount || 0), 0))}}
                   </td>

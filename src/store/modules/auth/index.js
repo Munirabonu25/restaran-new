@@ -33,7 +33,7 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
     }
 
     TokenService.removeToken();
-    TokenService.removeCashBox();
+    // TokenService.removeCashBox();
     TokenService.removeUserInfo();
     TokenService.removePermissions();
     TokenService.removeRefreshToken();

@@ -48,6 +48,7 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   main_laboratory_internal: () => import("@/views/main/laboratory/internal/[slug].vue"),
   main_sale_income: () => import("@/views/main/sale/income/index.vue"),
   main_sale: () => import("@/views/main/sale/index.vue"),
+  "main_sale_registry-daily": () => import("@/views/main/sale/registry-daily/index.vue"),
   "manage_cash-box": () => import("@/views/manage/cash-box/index.vue"),
   manage_role_create: () => import("@/views/manage/role/create/index.vue"),
   manage_role: () => import("@/views/manage/role/index.vue"),

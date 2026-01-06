@@ -42,6 +42,10 @@ const viewIncome = () => {
   router.push('/main/sale/income')
 }
 
+const viewRegistryDaily = () => {
+  router.push('/main/sale/registry-daily')
+}
+
 const zetReportClose = async () => {
   try {
     const { data: response } = await ZetReportService.close(cashBox.value?.id);
@@ -165,11 +169,23 @@ const confirmAction = (type) => {
           <NButton class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading"
             @click="viewIncome">
             <div class="flex flex-col justify-center items-center gap-4">
-              <div class="bg-warning rounded-full p-3">
-                <SvgIcon icon="uim:document-layout-left" class="w-14 h-14 !text-white" />
+              <div class="bg-info rounded-full p-3">
+                <SvgIcon icon="solar:cloud-download-bold-duotone" class="w-14 h-14 !text-white" />
               </div>
 
               <span class="text-2xl font-semibold">{{ $t('incomeList') }}</span>
+            </div>
+          </NButton>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <NButton class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading"
+            @click="viewRegistryDaily">
+            <div class="flex flex-col justify-center items-center gap-4">
+              <div class="bg-primary rounded-full p-3">
+                <SvgIcon icon="solar:bill-list-bold-duotone" class="w-14 h-14 !text-white" />
+              </div>
+
+              <span class="text-2xl font-semibold">{{ $t('registryDaily') }}</span>
             </div>
           </NButton>
         </div>

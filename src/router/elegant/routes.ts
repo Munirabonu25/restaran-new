@@ -389,6 +389,15 @@ export const generatedRoutes: GeneratedRoute[] = [
               title: 'income',
               i18nKey: 'income'
             }
+          },
+          {
+            name: 'main_sale_registry-daily',
+            path: '/main/sale/registry-daily',
+            component: 'view.main_sale_registry-daily',
+            meta: {
+              title: 'registryDaily',
+              i18nKey: 'registryDaily'
+            }
           }
         ]
       }
