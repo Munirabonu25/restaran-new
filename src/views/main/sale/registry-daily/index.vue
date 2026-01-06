@@ -34,7 +34,7 @@ const {
     const payload = {
       search: {
         ...search.value,
-        departmentId: cashBox.value?.id
+        departmentId: cashBox.value?.departmentId
       }
     }
 
@@ -84,7 +84,8 @@ const downloadExcel = async () => {
   /* ================= HEADER ================= */
   const headers = [
     $t('index'),
-    $t('departmentName'),
+    $t('fullName'),
+    $t('time'),
     $t('serviceName'),
     $t('amount')
   ]
@@ -112,7 +113,8 @@ const downloadExcel = async () => {
 
         worksheet.addRow([
           index + 1,
-          item?.departmentName || '',
+          `${item?.candidateLastName || ''} ${item?.candidateFirstName || ''} ${item?.candidateParentName || ''}`,
+          item?.paymentDate,
           item?.serviceTypeName || '',
           item?.amount || 0
         ])
@@ -120,6 +122,7 @@ const downloadExcel = async () => {
 
       // 🔹 TOTAL ROW
       const totalRow = worksheet.addRow([
+        '',
         '',
         '',
         $t('total'),
@@ -156,7 +159,6 @@ const downloadExcel = async () => {
   link.click()
   URL.revokeObjectURL(link.href)
 }
-
 
 const getDepartmentList = async () => {
   try {
