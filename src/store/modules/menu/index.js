@@ -382,6 +382,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
+          name: 'report_report5',
+          path: '/report/report5',
+          meta: {
+            title: 'report5',
+            i18nKey: 'report5',
+            permission: 'view report5',
+            icon: 'solar:document-bold-duotone',
+          }
+        },
+        {
           name: 'report_service-usage-count',
           path: '/report/service-usage-count',
           meta: {

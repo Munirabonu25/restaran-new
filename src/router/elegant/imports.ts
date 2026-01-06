@@ -69,6 +69,7 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   report: () => import("@/views/report/index.vue"),
   "report_registry-daily": () => import("@/views/report/registry-daily/index.vue"),
   report_report30: () => import("@/views/report/report30/index.vue"),
+  report_report5: () => import("@/views/report/report5/index.vue"),
   "report_service-summary-by-departments": () => import("@/views/report/service-summary-by-departments/index.vue"),
   "report_service-summary-by-period": () => import("@/views/report/service-summary-by-period/index.vue"),
   "report_service-usage-count": () => import("@/views/report/service-usage-count/index.vue"),

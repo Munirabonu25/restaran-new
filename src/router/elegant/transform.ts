@@ -222,6 +222,7 @@ const routeMap: RouteMap = {
   "report_certificate-expiring": "/report/certificate-expiring",
   "report_registry-daily": "/report/registry-daily",
   "report_report30": "/report/report30",
+  "report_report5": "/report/report5",
   "report_service-summary-by-departments": "/report/service-summary-by-departments",
   "report_service-summary-by-period": "/report/service-summary-by-period",
   "report_service-usage": "/report/service-usage",
