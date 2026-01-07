@@ -279,6 +279,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
+          name: 'references_item-unit',
+          path: '/references/item-unit',
+          meta: {
+            title: 'itemUnit',
+            permission: 'view item-unit',
+            i18nKey: 'itemUnit',
+            icon: 'duo-icons:box-2',
+          }
+        },
+        {
           name: 'warehouse_min-max',
           path: '/warehouse/min-max',
           meta: {
@@ -470,16 +480,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             permission: 'view bank',
             i18nKey: 'bank',
             icon: 'solar:buildings-2-bold-duotone',
-          }
-        },
-        {
-          name: 'references_item-unit',
-          path: '/references/item-unit',
-          meta: {
-            title: 'itemUnit',
-            permission: 'view item-unit',
-            i18nKey: 'itemUnit',
-            icon: 'duo-icons:box-2',
           }
         },
         {
