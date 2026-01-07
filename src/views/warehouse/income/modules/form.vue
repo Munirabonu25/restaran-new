@@ -256,6 +256,7 @@ onMounted(() => {
             <tr>
               <th>№</th>
               <th>{{ $t('item') }}</th>
+              <th>{{ $t('itemUnit') }}</th>
               <th>{{ $t('termOfItem') }}</th>
               <th>{{ $t('count') }}</th>
               <th>{{ $t('incomePrice') }}</th>
@@ -270,6 +271,9 @@ onMounted(() => {
                 <CSelect v-model:value="item.itemId" :disabled="loading" :placeholder="$t('item')" :options="itemList"
                   :schema="v$.whDocumentItems.$each.$response.$data[index].itemId" :render-label="item => item?.name"
                   value-field="id" :error-text="false" />
+              </td>
+              <td class="min-w-[150px]">
+                {{itemList?.find(i => i.id === item.itemId)?.itemUnit?.name}}
               </td>
               <td class="min-w-[150px]">
                 <CDatepicker v-model:value="item.termOfItem"

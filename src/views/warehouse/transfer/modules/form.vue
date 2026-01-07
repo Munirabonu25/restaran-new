@@ -68,12 +68,14 @@ const newItemInitialValue = {
   item: null,
   itemId: null,
   remaining: '',
+  itemUnit: null,
 };
 
 const newItem = ref(jsonClone(newItemInitialValue));
 
 const newItemRules = {
   item: {},
+  itemUnit: {},
   count: { required },
   price: { required },
   itemId: { required },
@@ -86,6 +88,7 @@ const setDefaultNewItem = () => {
   newItem.value.price = ''
   newItem.value.item = null
   newItem.value.itemId = null
+  newItem.value.itemUnit = null
 
   newItemV$.value.$reset()
 }
@@ -98,6 +101,7 @@ const addItem = () => {
       count: newItem.value.count,
       priceSale: newItem.value.price,
       itemId: newItem.value.item?.id,
+      itemUnit: newItem.value.item?.itemUnit || null,
       termOfItem: newItem.value.item?.termOfItem || '',
     })
 
@@ -295,13 +299,18 @@ onMounted(() => {
         <CSelect v-model:value="newItem.itemId" :disabled="loading" :label="$t('item')" :options="itemList"
           :schema="newItemV$.itemId"
           :render-label="item => `${item?.name} / ${$t('remaining')}: ${item?.remaining} / ${$t('price')}: ${item?.priceSale}`"
-          value-field="value" class="col-span-12 md:col-span-4" @update:value="handleUpdateValue" filterable />
+          value-field="value" class="col-span-12 md:col-span-5" @update:value="handleUpdateValue" filterable />
 
-        <CInputNumber v-model:value="newItem.count" :disabled="loading" class="col-span-12 md:col-span-4"
+        <CInputNumber v-model:value="newItem.count" :disabled="loading" class="col-span-12 md:col-span-3"
           :label="$t('count')" :schema="newItemV$.count" :max="newItem?.remaining" />
-
-        <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-4" :label="$t('price')"
+        <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-2" :label="$t('price')"
           :schema="newItemV$.price" />
+        <label class="col-span-12 md:col-span-2">
+          <div class="text">
+            {{ $t('itemUnit') }}
+          </div>
+          <NInput :value="newItem?.itemUnit?.name" clearable disabled />
+        </label>
 
         <NButton class="col-span-12" size="medium" strong secondary type="primary" :loading="loading" @click="addItem">
           {{ $t('addItem') }}
@@ -316,6 +325,7 @@ onMounted(() => {
             <tr>
               <th>№</th>
               <th>{{ $t('item') }}</th>
+              <th>{{ $t('itemUnit') }}</th>
               <th>{{ $t('termOfItem') }}</th>
               <th>{{ $t('count') }}</th>
               <th>{{ $t('priceSale') }}</th>
@@ -327,6 +337,9 @@ onMounted(() => {
               <td>{{ index + 1 }}</td>
               <td>
                 {{ item?.item?.name || item?.itemName }}
+              </td>
+              <td>
+                {{ item?.item?.itemUnit?.name || item?.itemUnit?.name }}
               </td>
               <td>
                 {{ item?.termOfItem }}

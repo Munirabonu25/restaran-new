@@ -52,6 +52,7 @@ const {
     { key: 'index', title: $t('index'), width: 64 },
     { key: 'name', title: $t('name'), minWidth: 100 },
     { key: 'category.name', title: $t('categoryName'), minWidth: 100 },
+    { key: 'itemUnit.name', title: $t('itemUnit'), minWidth: 100 },
 
     {
       key: 'operate',

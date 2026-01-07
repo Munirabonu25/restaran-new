@@ -473,6 +473,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
+          name: 'references_item-unit',
+          path: '/references/item-unit',
+          meta: {
+            title: 'itemUnit',
+            permission: 'view item-unit',
+            i18nKey: 'itemUnit',
+            icon: 'duo-icons:box-2',
+          }
+        },
+        {
           name: 'references_position',
           path: '/references/position',
           meta: {

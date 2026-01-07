@@ -5,6 +5,7 @@ import useVuelidate from '@vuelidate/core';
 import { ItemCategoryService } from '@/services/main/item-category.service';
 import { ItemService } from '@/services/main/item.service';
 import { DepartmentService } from '@/services/main/department.service';
+import { ItemUnitService } from '@/services/main/item-unit.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
 import { getSelectLabel, treeListWithDisabledIds } from '@/utils/helper';
@@ -25,11 +26,15 @@ const { item, isOpen } = toRefs(props);
 
 const itemCategoryList = ref([])
 const departmentList = ref([])
+const itemUnitList = ref([])
 const loading = ref(false);
 
 const initialValue = {
   name: '',
   category: {
+    id: null
+  },
+  itemUnit: {
     id: null
   },
   itemMinMaxValues: [],
@@ -42,6 +47,7 @@ const form = ref(jsonClone(initialValue));
 const rules = {
   name: { required },
   category: { id: { required } },
+  itemUnit: { id: { required } },
   itemMinMaxValues: {
     $each: helpers.forEach({
       minValue: { required },
@@ -107,6 +113,7 @@ const getUpdatingItem = async id => {
     form.value.id = updateItem?.id;
     form.value.name = updateItem?.name || '';
     form.value.category.id = updateItem?.category?.id || null;
+    form.value.itemUnit.id = updateItem?.itemUnit?.id || null;
     form.value.itemMinMaxValues = updateItem?.itemMinMaxValues || [];
 
     form.value.status = updateItem?.status;
@@ -139,6 +146,24 @@ const removeItem = (index) => {
   form.value.itemMinMaxValues.splice(index, 1)
 }
 
+const getItemUnitList = async () => {
+  try {
+    const { data: response } = await ItemUnitService.list({
+      limit: 1000,
+      page: 0,
+      search: {
+        value: "",
+      }
+    });
+
+    itemUnitList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
 const getItemCategoryList = async () => {
   try {
     const { data: response } = await ItemCategoryService.list({
@@ -156,6 +181,7 @@ const getItemCategoryList = async () => {
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
   }
 }
+
 
 const getDepartmentList = async () => {
   try {
@@ -189,6 +215,7 @@ watch(
 
       getItemCategoryList()
       getDepartmentList()
+      getItemUnitList()
     }
   },
   { immediate: true }
@@ -198,14 +225,17 @@ watch(
 <template>
   <NModal class="w-7xl" :title="$t(item ? 'update-item' : 'add-item')" :show="isOpen" preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CTreeSelect v-model:value="form.category.id" :disabled="loading" class="col-span-12 md:col-span-6"
+      <CTreeSelect v-model:value="form.category.id" :disabled="loading" class="col-span-12 md:col-span-4"
         :label="$t('itemCategory')" :options="itemCategoryList" :schema="v$.category.id"
         :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
-      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')"
+      <CTreeSelect v-model:value="form.itemUnit.id" :disabled="loading" class="col-span-12 md:col-span-4"
+        :label="$t('itemUnit')" :options="itemUnitList" :schema="v$.itemUnit.id"
+        :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
+      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('name')"
         :schema="v$.name" />
 
       <div class="col-span-12 overflow-x-auto">
-        <n-table :single-line="false" >
+        <n-table :single-line="false">
           <thead>
             <tr>
               <th>№</th>

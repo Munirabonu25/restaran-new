@@ -161,8 +161,10 @@ onMounted(() => {
             <tr>
               <th>{{ $t('index') }}</th>
               <th>{{ $t('name') }}</th>
+              <th>{{ $t('itemUnit') }}</th>
               <th style="text-align: center;">{{ $t('remaining') }}</th>
-              <th v-for="(dep, key) in search.departmentIds" :key="key" style="text-align: center;">{{ getCaptionDepWithId(dep)?.name }}</th>
+              <th v-for="(dep, key) in search.departmentIds" :key="key" style="text-align: center;">{{
+                getCaptionDepWithId(dep)?.name }}</th>
             </tr>
           </thead>
 
@@ -170,6 +172,7 @@ onMounted(() => {
             <tr v-for="(item, index) in data" :key="item.id || index">
               <td>{{ index + 1 }}</td>
               <td class="min-w-[200px]">{{ item?.name }}</td>
+              <td>{{ item?.itemUnit?.name }}</td>
               <td class="whitespace-nowrap text-center">{{ formatNumberWithSpaces(item?.remaining) }}</td>
               <td v-for="(dep, key) in search.departmentIds" :key="key" class="whitespace-nowrap text-center">
                 {{formatNumberWithSpaces(item?.depsWithRemaining?.find(foo => foo?.depId === dep)?.depRemaining)}}

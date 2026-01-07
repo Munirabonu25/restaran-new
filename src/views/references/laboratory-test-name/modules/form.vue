@@ -248,6 +248,7 @@ watch(
           <tr>
             <th>№</th>
             <th>{{ $t('item') }}</th>
+            <th>{{ $t('itemUnit') }}</th>
             <th>{{ $t('count') }}</th>
             <th style="text-align: center;">{{ $t('actions') }}</th>
           </tr>
@@ -260,6 +261,9 @@ watch(
                 <CSelect v-model:value="item.itemId" :disabled="loading" :placeholder="$t('item')" :options="itemList"
                   :schema="v$.expendableItems.$each.$response.$data[index].itemId" :render-label="item => item?.name"
                   value-field="id" :error-text="false" />
+              </td>
+              <td>
+                {{itemList?.find(i => i.id === item.itemId)?.itemUnit?.name}}
               </td>
               <td>
                 <CInputNumber v-model:value="item.amount" :disabled="loading" :placeholder="$t('amount')"

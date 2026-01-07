@@ -504,6 +504,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'references_item-unit',
+        path: '/references/item-unit',
+        component: 'view.references_item-unit',
+        meta: {
+          title: 'references_item-unit',
+          i18nKey: 'references_item-unit'
+        }
+      },
+      {
         name: 'references_laboratory-answer',
         path: '/references/laboratory-answer',
         component: 'view.references_laboratory-answer',
@@ -619,8 +628,8 @@ export const generatedRoutes: GeneratedRoute[] = [
         path: '/report/report5',
         component: 'view.report_report5',
         meta: {
-          title: 'report_report5',
-          i18nKey: 'report_report5'
+          title: 'report5',
+          i18nKey: 'report5'
         }
       },
       {

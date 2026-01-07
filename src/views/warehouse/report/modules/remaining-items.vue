@@ -16,6 +16,8 @@
 					 /> -->
           <dx-column dataField="name" :caption="$t('name')" :allowSorting="true" :allowFiltering="true"
             :allowGrouping="false" :allowReordering:="false" />
+          <dx-column dataField="itemUnit.name" :caption="$t('itemUnit')" :allowSorting="true" :allowFiltering="true"
+            :allowGrouping="false" :allowReordering:="false" />
           <!-- <dx-column  dataField="barcodes" :caption="$t('barcode')"
 						:calculateCellValue="(data) =>
 							data.barcodes.map((barcode) => barcode.barcode).join(', ')
@@ -25,9 +27,12 @@
 						" :caption="$t('wdIncome.additionalInfo')" cell-template="diff-cell-template" alignment="center"
 						:allowFiltering="true" :allowSorting="true" /> -->
 
-          <dx-column v-if="activeTab === 'department'" :caption="$t('count')" dataField="remaining" alignment="center" />
-          <dx-column v-if="activeTab === 'income-price'" :caption="$t('incomePrice')" dataField="incomePrice" alignment="center" />
-          <dx-column v-if="activeTab === 'price-sale'" :caption="$t('priceSale')" dataField="priceSale" alignment="center" />
+          <dx-column v-if="activeTab === 'department'" :caption="$t('count')" dataField="remaining"
+            alignment="center" />
+          <dx-column v-if="activeTab === 'income-price'" :caption="$t('incomePrice')" dataField="incomePrice"
+            alignment="center" />
+          <dx-column v-if="activeTab === 'price-sale'" :caption="$t('priceSale')" dataField="priceSale"
+            alignment="center" />
         </dx-column>
         <template #diff-cell-template="{ data }">
           <table class="w-full">

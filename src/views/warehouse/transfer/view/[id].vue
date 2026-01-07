@@ -89,6 +89,7 @@ onMounted(() => {
             <tr>
               <th>№</th>
               <th>{{ $t('item') }}</th>
+              <th>{{ $t('itemUnit') }}</th>
               <th>{{ $t('termOfItem') }}</th>
               <th>{{ $t('count') }}</th>
               <th>{{ $t('incomePrice') }}</th>
@@ -100,6 +101,9 @@ onMounted(() => {
               <td>{{ index + 1 }}</td>
               <td>
                 {{ item?.itemName }}
+              </td>
+              <td>
+                {{ item?.itemUnit?.name }}
               </td>
               <td>
                 {{ item?.termOfItem }}
