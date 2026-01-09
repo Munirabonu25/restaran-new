@@ -68,14 +68,12 @@ const newItemInitialValue = {
   item: null,
   itemId: null,
   remaining: '',
-  itemUnit: null,
 };
 
 const newItem = ref(jsonClone(newItemInitialValue));
 
 const newItemRules = {
   item: {},
-  itemUnit: {},
   count: { required },
   price: { required },
   itemId: { required },
@@ -88,7 +86,6 @@ const setDefaultNewItem = () => {
   newItem.value.price = ''
   newItem.value.item = null
   newItem.value.itemId = null
-  newItem.value.itemUnit = null
 
   newItemV$.value.$reset()
 }
@@ -101,7 +98,6 @@ const addItem = () => {
       count: newItem.value.count,
       priceSale: newItem.value.price,
       itemId: newItem.value.item?.id,
-      itemUnit: newItem.value.item?.itemUnit || null,
       termOfItem: newItem.value.item?.termOfItem || '',
     })
 
@@ -109,10 +105,12 @@ const addItem = () => {
   }
 }
 
+const activeItem = computed(() => itemList.value.find(i => i.value === newItem.value.itemId))
+
 const removeItem = (index) => {
-  if (form.value.whDocumentItems?.length > 1) {
-    form.value.whDocumentItems.splice(index, 1)
-  }
+  // if (form.value.whDocumentItems?.length > 1) {
+  form.value.whDocumentItems.splice(index, 1)
+  // }
 }
 
 const handleUpdateValue = (value) => {
@@ -299,18 +297,24 @@ onMounted(() => {
         <CSelect v-model:value="newItem.itemId" :disabled="loading" :label="$t('item')" :options="itemList"
           :schema="newItemV$.itemId"
           :render-label="item => `${item?.name} / ${$t('remaining')}: ${item?.remaining} / ${$t('price')}: ${item?.priceSale}`"
-          value-field="value" class="col-span-12 md:col-span-5" @update:value="handleUpdateValue" filterable />
-
-        <CInputNumber v-model:value="newItem.count" :disabled="loading" class="col-span-12 md:col-span-3"
-          :label="$t('count')" :schema="newItemV$.count" :max="newItem?.remaining" />
-        <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-2" :label="$t('price')"
-          :schema="newItemV$.price" />
+          value-field="value" class="col-span-12 md:col-span-4" @update:value="handleUpdateValue" filterable />
         <label class="col-span-12 md:col-span-2">
           <div class="text">
             {{ $t('itemUnit') }}
           </div>
-          <NInput :value="newItem?.itemUnit?.name" clearable disabled />
+          <NInput :value="activeItem?.itemUnit?.name || ''" clearable disabled />
         </label>
+
+        <CInputNumber v-model:value="newItem.count" :disabled="loading" class="col-span-12 md:col-span-2"
+          :label="$t('count')" :schema="newItemV$.count" :max="newItem?.remaining" />
+        <label class="col-span-12 md:col-span-2">
+          <div class="text">
+            {{ $t('volume') }}
+          </div>
+          <NInput :value="`${activeItem?.volume || ''} ${activeItem?.volumeUnit?.name || ''}`" clearable disabled />
+        </label>
+        <CInput v-model:value="newItem.price" disabled class="col-span-12 md:col-span-2" :label="$t('price')"
+          :schema="newItemV$.price" />
 
         <NButton class="col-span-12" size="medium" strong secondary type="primary" :loading="loading" @click="addItem">
           {{ $t('addItem') }}
@@ -328,6 +332,7 @@ onMounted(() => {
               <th>{{ $t('itemUnit') }}</th>
               <th>{{ $t('termOfItem') }}</th>
               <th>{{ $t('count') }}</th>
+              <th>{{ $t('volume') }}</th>
               <th>{{ $t('priceSale') }}</th>
               <th style="text-align: center;">{{ $t('actions') }}</th>
             </tr>
@@ -345,9 +350,15 @@ onMounted(() => {
                 {{ item?.termOfItem }}
               </td>
               <td>
-                {{ formatNumberWithSpaces(item?.count) }}
-                <!-- <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
-                :schema="v$.whDocumentItems.$each.$response.$data[index].count" :error-text="false" /> -->
+                <!-- {{ formatNumberWithSpaces(item?.count) }} -->
+                <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
+                  :schema="v$.whDocumentItems.$each.$response.$data[index].count" :error-text="false" />
+              </td>
+              <td>
+                <template v-if="item?.item?.volume || item?.volume">
+                  {{ item?.count * (item?.item?.volume || item?.volume) }}
+                  {{ item?.item?.volumeUnit?.name || item?.volumeUnit?.name }}
+                </template>
               </td>
               <td>
                 {{ formatNumberWithSpaces(item?.priceSale) }}

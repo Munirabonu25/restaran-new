@@ -259,6 +259,7 @@ onMounted(() => {
               <th>{{ $t('itemUnit') }}</th>
               <th>{{ $t('termOfItem') }}</th>
               <th>{{ $t('count') }}</th>
+              <th>{{ $t('volume') }}</th>
               <th>{{ $t('incomePrice') }}</th>
               <th>{{ $t('priceSale') }}</th>
               <th style="text-align: center;">{{ $t('actions') }}</th>
@@ -283,6 +284,12 @@ onMounted(() => {
               <td class="min-w-[150px]">
                 <CInputNumber v-model:value="item.count" :disabled="loading" :placeholder="$t('count')"
                   :schema="v$.whDocumentItems.$each.$response.$data[index].count" :error-text="false" />
+              </td>
+              <td class="whitespace-nowrap text-warning">
+                {{item.count ? item.count * itemList?.find(i => i.id === item.itemId)?.volume : itemList?.find(i => i.id
+                  ===
+                item.itemId)?.volume}}
+                {{itemList?.find(i => i.id === item.itemId)?.volumeUnit?.name}}
               </td>
               <td class="min-w-[150px]">
                 <CInputNumber v-model:value="item.incomePrice" :disabled="loading" :placeholder="$t('incomePrice')"

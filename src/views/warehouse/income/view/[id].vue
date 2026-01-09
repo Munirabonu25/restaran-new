@@ -2,6 +2,7 @@
 import { WdIncomeService } from '@/services/main/wd-income.service'
 import { useRoute, useRouter } from 'vue-router';
 import { onMounted, ref } from 'vue';
+import { formatNumberWithSpaces } from '@/utils/helper';
 
 const router = useRouter()
 const route = useRoute()
@@ -64,7 +65,9 @@ onMounted(() => {
               <th>{{ $t('itemUnit') }}</th>
               <th>{{ $t('termOfItem') }}</th>
               <th>{{ $t('count') }}</th>
+              <th>{{ $t('volume') }}</th>
               <th>{{ $t('incomePrice') }}</th>
+              <th>{{ $t('totalPrice') }}</th>
               <th>{{ $t('priceSale') }}</th>
             </tr>
           </thead>
@@ -81,16 +84,38 @@ onMounted(() => {
                 {{ item?.termOfItem }}
               </td>
               <td>
-                {{ item?.count }}
+                {{ formatNumberWithSpaces(item?.count) }}
               </td>
               <td>
-                {{ item?.incomePrice }}
+                {{ formatNumberWithSpaces(item?.count * item?.volume) }}
+                {{ item?.volumeUnit?.name }}
               </td>
               <td>
-                {{ item?.priceSale }}
+                {{ formatNumberWithSpaces(item?.incomePrice) }}
+              </td>
+              <td>
+                {{ formatNumberWithSpaces(item?.count * item?.incomePrice) }}
+              </td>
+              <td>
+                {{ formatNumberWithSpaces(item?.priceSale) }}
               </td>
             </tr>
           </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="text-end">{{ $t('total') }}</td>
+              <td>{{formatNumberWithSpaces(data?.whDocumentItems?.reduce((a, b) => a + (b?.count || 0), 0))}}</td>
+              <td>
+                {{formatNumberWithSpaces(data?.whDocumentItems?.reduce((a, b) => a + ((b?.count || 0) * (b?.volume ||
+                  0)), 0))}}
+              </td>
+              <td></td>
+              <td>
+                {{formatNumberWithSpaces(data?.whDocumentItems?.reduce((a, b) => a + (b?.count || 0) * (b?.incomePrice
+                  || 0), 0))}}
+              </td>
+            </tr>
+          </tfoot>
         </n-table>
       </div>
     </div>

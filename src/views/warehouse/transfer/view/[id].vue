@@ -92,6 +92,7 @@ onMounted(() => {
               <th>{{ $t('itemUnit') }}</th>
               <th>{{ $t('termOfItem') }}</th>
               <th>{{ $t('count') }}</th>
+              <th>{{ $t('volume') }}</th>
               <th>{{ $t('incomePrice') }}</th>
               <th>{{ $t('priceSale') }}</th>
             </tr>
@@ -110,6 +111,10 @@ onMounted(() => {
               </td>
               <td>
                 {{ item?.count }}
+              </td>
+              <td>
+                {{ item?.count * item?.volume }}
+                {{ item?.volumeUnit?.name }}
               </td>
               <td>
                 {{ item?.incomePrice }}

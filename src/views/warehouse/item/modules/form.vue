@@ -31,13 +31,11 @@ const loading = ref(false);
 
 const initialValue = {
   name: '',
-  category: {
-    id: null
-  },
-  itemUnit: {
-    id: null
-  },
+  volume: '',
   itemMinMaxValues: [],
+  category: { id: null },
+  itemUnit: { id: null },
+  volumeUnit: { id: null },
 
   status: "ACTIVE",
 };
@@ -45,7 +43,9 @@ const initialValue = {
 const form = ref(jsonClone(initialValue));
 
 const rules = {
+  volume: {},
   name: { required },
+  volumeUnit: { id: {} },
   category: { id: { required } },
   itemUnit: { id: { required } },
   itemMinMaxValues: {
@@ -112,8 +112,10 @@ const getUpdatingItem = async id => {
 
     form.value.id = updateItem?.id;
     form.value.name = updateItem?.name || '';
+    form.value.volume = updateItem?.volume || '';
     form.value.category.id = updateItem?.category?.id || null;
     form.value.itemUnit.id = updateItem?.itemUnit?.id || null;
+    form.value.volumeUnit.id = updateItem?.volumeUnit?.id || null;
     form.value.itemMinMaxValues = updateItem?.itemMinMaxValues || [];
 
     form.value.status = updateItem?.status;
@@ -233,6 +235,11 @@ watch(
         :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-4" :label="$t('name')"
         :schema="v$.name" />
+      <CInputNumber v-model:value="form.volume" :disabled="loading" class="col-span-12 md:col-span-4"
+        :label="$t('volume')" :schema="v$.volume" />
+      <CTreeSelect v-model:value="form.volumeUnit.id" :disabled="loading" class="col-span-12 md:col-span-4"
+        :label="$t('volumeUnit')" :options="itemUnitList" :schema="v$.volumeUnit.id"
+        :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
 
       <div class="col-span-12 overflow-x-auto">
         <n-table :single-line="false">
