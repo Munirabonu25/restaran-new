@@ -5,6 +5,7 @@ import { UserService } from '@/services/main/user.service';
 import { useTable, useTableOperate } from '@/hooks/common/table';
 import { DepartmentService } from '@/services/main/department.service';
 import { RoleService } from '@/services/main/role.service';
+import UserAccessForm from './modules/user-access-form.vue';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import UserForm from './modules/form.vue';
@@ -93,6 +94,15 @@ const {
       align: 'center',
       minWidth: 100,
       render(row) {
+        const userAccessBtn = h(ButtonIcon, {
+          size: 'small',
+          icon: 'lets-icons:setting-alt-fill',
+          iconClass: '!text-info',
+          permission: 'update user',
+          tooltipContent: $t('updateBtn'),
+          onClick: () => setUserAccess(row)
+        });
+
         const updateBtn = h(ButtonIcon, {
           size: 'small',
           icon: 'solar:pen-bold-duotone',
@@ -112,7 +122,7 @@ const {
           positiveClick: () => handleDelete(row)
         });
 
-        return [updateBtn, deleteBtn];
+        return [userAccessBtn, updateBtn, deleteBtn];
       }
     }
   ]
@@ -145,7 +155,13 @@ watch(search.value, () => {
 const createOrUpdate = (item = null) => {
   activeItem.value = item;
 
-  isOpen.value = true;
+  isOpen.value = 'form';
+};
+
+const setUserAccess = (item) => {
+  activeItem.value = item;
+
+  isOpen.value = 'user-access';
 };
 
 const succesForm = () => {
@@ -237,9 +253,9 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
-          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
-          @update:checked-row-keys="checkedRowKeys = $event" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys"
+          :row-props="getRowProps" @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 
       <div class="mt-20px flex justify-end">
@@ -251,7 +267,9 @@ onMounted(() => {
     </NCard>
     <!-- </div> -->
 
-    <UserForm :is-open="isOpen" :item="activeItem" @cancel="isOpen = false" @success="succesForm" />
+    <UserForm :is-open="isOpen === 'form'" :item="activeItem" @cancel="isOpen = false" @success="succesForm" />
+    <UserAccessForm :is-open="isOpen === 'user-access'" :item="activeItem" @cancel="isOpen = false"
+      @success="succesForm" />
   </NSpace>
 </template>
 

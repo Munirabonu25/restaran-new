@@ -68,7 +68,7 @@ const {
         return `${row?.candidate?.lastName || ''} ${row?.candidate?.firstName || ''} ${row?.candidate?.parentName || ''}`
       }
     },
-    { key: 'candidate.pinfl', title: $t('pinfl'), minWidth: 100 },
+    { key: 'candidate.pinfl', title: $t('pinfl'), minWidth: 130 },
     { key: 'candidate.birthDate', title: $t('birthDate'), minWidth: 100 },
     { key: 'candidate.address', title: $t('address'), minWidth: 100 },
     {

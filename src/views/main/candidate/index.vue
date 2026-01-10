@@ -5,6 +5,7 @@ import { useTable, useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
+import CandidateForm from './modules/form-modal.vue';
 import filters from './modules/filters.vue';
 
 const router = useRouter()
@@ -14,6 +15,9 @@ const props = defineProps({
     type: String
   },
 });
+
+const activeItem = ref(null)
+const isOpen = ref(false)
 
 const search = ref({
   value: '',
@@ -69,6 +73,18 @@ const {
       title: $t('action'),
       align: 'center',
       render(row) {
+        const updateBtn = h(ButtonIcon, {
+          size: 'small',
+          icon: 'solar:pen-bold-duotone',
+          iconClass: '!text-info',
+          permission: 'create candidate',
+          tooltipContent: $t('updateBtn'),
+          onClick: () => {
+            activeItem.value = row
+            isOpen.value = 'candidate-form'
+          }
+        });
+
         const viewBtn = h(ButtonIcon, {
           size: 'small',
           icon: 'solar:eye-bold-duotone',
@@ -77,12 +93,12 @@ const {
           onClick: () => viewItem(row)
         });
 
-        const updateBtn = h(ButtonIcon, {
+        const registrationBtn = h(ButtonIcon, {
           size: 'small',
           icon: 'tabler:plus',
-          iconClass: '!text-info',
+          iconClass: '!text-primary',
           permission: 'create candidate',
-          tooltipContent: $t('updateBtn'),
+          tooltipContent: $t('registrationBtn'),
           onClick: () => createOrUpdate(row)
         });
 
@@ -96,7 +112,7 @@ const {
           positiveClick: () => handleDelete(row)
         });
 
-        return [viewBtn, updateBtn, deleteBtn];
+        return [updateBtn, viewBtn, registrationBtn, deleteBtn];
       }
     }
   ]
@@ -121,6 +137,11 @@ const handleDelete = async item => {
 watch(search.value, () => {
   pagination.onUpdatePage(1)
 })
+
+const succesForm = () => {
+  isOpen.value = false
+  getData()
+}
 
 const createOrUpdate = (item = null) => {
   if (item) {
@@ -151,8 +172,8 @@ const viewItem = item => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
-          :pagination="false" bordered :single-line="false" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">
@@ -162,6 +183,9 @@ const viewItem = item => {
           @update:page="mobilePagination.onUpdatePage" @update:page-size="mobilePagination.onUpdatePageSize" />
       </div>
     </NCard>
+
+    <CandidateForm :is-open="Boolean(isOpen === 'candidate-form')" :item="activeItem" @cancel="isOpen = false"
+      @success="succesForm" />
     <!-- </div> -->
   </NSpace>
 </template>

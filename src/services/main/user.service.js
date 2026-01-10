@@ -15,6 +15,9 @@ const UserService = {
   },
   delete: id => {
     return api.delete(`/user/delete/${id}`);
+  },
+  setDepartmentAccess: (id, payload) => {
+    return api.post(`/user/set-department-access/${id}`, payload);
   }
 };
 

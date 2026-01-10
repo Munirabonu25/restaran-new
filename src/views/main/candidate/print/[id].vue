@@ -14,6 +14,16 @@ const usageData = ref(null)
 
 const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
 
+const fields = computed(() => is86.value ? [
+  { field: 'medicalCertificate' },
+  { field: 'narcologyCertificate' },
+  { field: 'psychiatricCertificate' },
+  { field: 'additionalFile' },
+] : [
+  { field: 'medicalCertificate' },
+  { field: 'additionalFile' },
+])
+
 const cancel = () => {
   router.push(`/main/candidate`)
 }
@@ -49,6 +59,32 @@ onMounted(() => {
         <NButton v-if="!usageData?.certificateUrl" size="medium" type="info" :loading="loading" @click="printPage">
           {{ $t('print') }}
         </NButton>
+      </div>
+    </NCard>
+
+    <NCard class="card-wrapper my-2 no-print">
+      <div v-for="item in fields" :key="item.field">
+        <h3 class="font-semibold">
+          {{ $t(item.field) }}
+        </h3>
+
+        <div v-if="usageData?.[item.field]"
+          class="flex items-center justify-between border rounded ps-2 bg-gray-50 dark:bg-gray-800">
+          <div class="flex items-center gap-2 min-w-0">
+            <SvgIcon icon="el:paper-clip" />
+
+            <span class="truncate">
+              {{ usageData[item.field]?.name || $t('fileNotFound') }}
+            </span>
+          </div>
+
+          <ButtonIcon icon="solar:download-bold-duotone" iconClass="!text-success" :tooltipContent="$t('download')"
+            size="small" :disabled="!usageData[item.field]?.id" @click="downloadFile(usageData[item.field])" />
+        </div>
+
+        <div v-else class="text-sm text-gray-400 italic">
+          {{ $t('noFile') }}
+        </div>
       </div>
     </NCard>
 

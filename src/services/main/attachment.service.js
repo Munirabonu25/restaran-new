@@ -8,7 +8,7 @@ const AttachmentService = {
     return api.delete(`/attachment/delete/${id}`)
   },
   download: id => {
-    return api.get(`/file/download?path=${id?.replace('images/', '')}`, {
+    return api.get(`/attachment/download/${id}`, {
       responseType: "blob",
     })
   }
