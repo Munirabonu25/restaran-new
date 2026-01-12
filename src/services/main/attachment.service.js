@@ -11,7 +11,10 @@ const AttachmentService = {
     return api.get(`/attachment/download/${id}`, {
       responseType: "blob",
     })
-  }
+  },
+  convertPdf: data => {
+    return api.post(`/attachment/convert-pdf`, data)
+  },
 }
 
 export { AttachmentService }

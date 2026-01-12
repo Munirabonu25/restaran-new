@@ -323,10 +323,68 @@ const disableFutureDates = (ts: any) => {
   return ts > today.getTime()
 }
 
+const blobToBase64 = (blob: any) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+};
+
+const downloadPdfFromBase64 = (base64: any, fileName = "document.pdf") => {
+  const byteCharacters = atob(base64);
+  const byteNumbers = new Array(byteCharacters.length);
+
+  for (let i = 0; i < byteCharacters.length; i++) {
+    byteNumbers[i] = byteCharacters.charCodeAt(i);
+  }
+
+  const byteArray = new Uint8Array(byteNumbers);
+  const blob = new Blob([byteArray], { type: "application/pdf" });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = fileName;
+
+  document.body.appendChild(link);
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+  document.body.removeChild(link);
+};
+
+const bgBlur = ({ color, imgUrl, blur = 6 }: any) => {
+  if (imgUrl) {
+    return {
+      position: 'relative',
+      backgroundImage: `url(${imgUrl})`,
+      '&::before': {
+        top: 0,
+        left: 0,
+        zIndex: 9,
+        content: '""',
+        width: '100%',
+        height: '100%',
+        position: 'absolute',
+        backgroundColor: color,
+        backdropFilter: `blur(${blur}px)`,
+        WebkitBackdropFilter: `blur(${blur}px)`,
+      },
+    }
+  }
+  return {
+    backgroundColor: color,
+    backdropFilter: `blur(${blur}px)`,
+    WebkitBackdropFilter: `blur(${blur}px)`,
+  }
+}
+
 export {
   isset,
   toRaw,
   toRGB,
+  bgBlur,
   cutText,
   deepMap,
   timeAgo,
@@ -335,6 +393,7 @@ export {
   formatDate,
   onlyNumber,
   stringToHTML,
+  blobToBase64,
   randomNumbers,
   diffTimeByNow,
   setTodaysDate,
@@ -345,6 +404,7 @@ export {
   getLabelTranslates,
   listWithDisabledIds,
   capitalizeFirstLetter,
+  downloadPdfFromBase64,
   formatNumberWithSpaces,
   treeListWithDisabledIds
 }

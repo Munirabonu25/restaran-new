@@ -8,8 +8,9 @@ const props = defineProps({
 
 let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
 const qrRef = ref(null);
+const qrBase64 = ref(null);
 
-onMounted(() => {
+onMounted(async () => {
   const qrCode = new QRCodeStyling({
     width: 150,
     height: 150,
@@ -32,6 +33,10 @@ onMounted(() => {
   });
 
   qrCode.append(qrRef.value);
+
+  const blob = await qrCode.getRawData("png");
+  qrBase64.value = await blobToBase64(blob);
+
 });
 </script>
 

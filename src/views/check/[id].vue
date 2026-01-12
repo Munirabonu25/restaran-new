@@ -4,16 +4,22 @@ import { useThemeStore } from '@/store/modules/theme';
 import useVuelidate from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
 import { PublicService } from '@/services/public.service';
+import { AttachmentService } from '@/services/main/attachment.service'
 import { ref } from 'vue';
 import { useRoute } from 'vue-router';
-import Certificate from '@/views/main/candidate-certificate/view/modules/certificate.vue';
+import pdfDocument from './modules/pdf';
+import QRCodeStyling from "qr-code-styling";
+import { blobToBase64 } from '@/utils/helper';
 
 const themeStore = useThemeStore();
 const appStore = useAppStore();
 const route = useRoute()
 
+let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
+
 const usageData = ref(null)
 const loading = ref(false)
+const base64 = ref(null)
 
 const initialValue = {
   password: ''
@@ -25,11 +31,61 @@ const rules = {
   password: { required }
 };
 
-const v$ = useVuelidate(rules, form, { $scope: false });
+const v$ = useVuelidate(rules, form);
 
 const validate = async () => {
   return await v$.value.$validate();
 };
+
+const getQrCodeBase64 = async (usageData) => {
+  const qrCode = new QRCodeStyling({
+    width: 150,
+    height: 150,
+    data: `${qrUrl}/check/${usageData?.uuid}`,
+    image: "/logo-full.png",
+    dotsOptions: {
+      color: "#333333",
+      type: "rounded"
+    },
+    backgroundOptions: {
+      color: "#ffffff"
+    },
+    cornersSquareOptions: {
+      color: "#000000",
+      type: "extra-rounded"
+    },
+    cornersDotOptions: {
+      color: "#2563eb"
+    }
+  });
+
+  const blob = await qrCode.getRawData("png");
+
+  return await blobToBase64(blob);
+}
+
+const getPdf = async () => {
+  try {
+    const payload = {
+      body: pdfDocument.getHtml({
+        usageData: usageData.value,
+        qrBase64: await getQrCodeBase64(usageData.value),
+      }),
+    }
+
+    const { data: response } = await AttachmentService.convertPdf(payload);
+
+    base64.value = response?.data;
+
+    // downloadPdfFromBase64(
+    //   response,
+    //   `tibbiy-malumotnoma-${usageData.value?.orderNumber}.pdf`
+    // );
+
+  } catch (error) {
+    console.log(error);
+  }
+}
 
 const handleSubmit = async () => {
   if (await validate()) {
@@ -42,6 +98,8 @@ const handleSubmit = async () => {
       const { data: response } = await PublicService.verifyDocument(payload);
 
       usageData.value = response.data
+
+      getPdf();
     } catch (error) {
       console.log(error);
 
@@ -55,11 +113,14 @@ const handleSubmit = async () => {
 <template>
   <div :class="{
     'relative size-full flex-center overflow-hidden': !usageData,
-    'overflow-auto': usageData
+    'flex flex-row justify-center overflow-auto': usageData
   }">
-    <div v-if="usageData" class="flex flex-row justify-center certificate py-20 w-[220mm]">
-      <Certificate :usageData="usageData" />
-    </div>
+
+    <NCard v-if="usageData">
+      <div v-if="base64">
+        <iframe class="w-full h-[800px]" :src="`data:application/pdf;base64,` + base64" />
+      </div>
+    </NCard>
 
     <NCard v-else :bordered="false" class="relative z-4 w-auto rd-12px">
       <div class="w-400px lt-sm:w-300px">

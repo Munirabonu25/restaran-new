@@ -27,12 +27,12 @@
 						" :caption="$t('wdIncome.additionalInfo')" cell-template="diff-cell-template" alignment="center"
 						:allowFiltering="true" :allowSorting="true" /> -->
 
-          <dx-column v-if="activeTab === 'department'" :caption="$t('count')" dataField="remaining"
-            alignment="center" />
+          <dx-column v-if="activeTab === 'department'" :caption="$t('count')" dataField="remaining" alignment="center"
+            :calculate-cell-value="(data) => formatNumberWithSpaces(`${data}`)" />
           <dx-column v-if="activeTab === 'income-price'" :caption="$t('incomePrice')" dataField="incomePrice"
-            alignment="center" />
+            alignment="center" :calculate-cell-value="(data) => formatNumberWithSpaces(`${data}`)" />
           <dx-column v-if="activeTab === 'price-sale'" :caption="$t('priceSale')" dataField="priceSale"
-            alignment="center" />
+            alignment="center" :calculate-cell-value="(data) => formatNumberWithSpaces(`${data}`)" />
         </dx-column>
         <template #diff-cell-template="{ data }">
           <table class="w-full">

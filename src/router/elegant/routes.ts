@@ -165,13 +165,12 @@ export const generatedRoutes: GeneratedRoute[] = [
   {
     name: 'login',
     path: '/login/:module(pwd-login|code-login|register|reset-pwd|bind-wechat)?',
-    component: 'layout.blank$view.login',
+    component: 'layout.base$view.login',
     props: true,
     meta: {
       title: 'login',
       i18nKey: 'login',
-      constant: true,
-      hideInMenu: true
+      constant: true
     }
   },
   {
@@ -814,11 +813,10 @@ export const generatedRoutes: GeneratedRoute[] = [
   {
     name: 'check',
     path: '/check/:id',
-    component: 'layout.blank$view.check',
+    component: 'layout.base$view.check',
     props: true,
     meta: {
       title: 'check',
-      constant: true,
       i18nKey: 'check'
     }
   }

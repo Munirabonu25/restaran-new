@@ -2,16 +2,21 @@
 import { CandidateService } from '@/services/main/candidate.service'
 import { AttachmentService } from '@/services/main/attachment.service'
 import { useRoute, useRouter } from 'vue-router';
+import QRCodeStyling from "qr-code-styling";
 import { computed, onMounted, ref } from 'vue';
-import Certificate from './modules/certificate.vue';
 import { $t } from '@/locales';
+import pdfDocument from './modules/pdf';
+import { blobToBase64 } from '@/utils/helper';
 
 const router = useRouter()
 const route = useRoute()
 
 let baseUrl = import.meta.env.VITE_SERVICE_BASE_URL;
+let qrUrl = import.meta.env.VITE_SERVICE_QR_URL;
 
 const usageData = ref(null)
+const loading = ref(false)
+const base64 = ref(null)
 
 const cancel = () => {
   router.back()
@@ -21,15 +26,73 @@ const printPage = () => {
   window.print()
 }
 
-const getUsageService = async () => {
-  try {
-    const { data: response } = await CandidateService.getUsageService(route?.params?.id);
+const getQrCodeBase64 = async (usageData) => {
+  const qrCode = new QRCodeStyling({
+    width: 150,
+    height: 150,
+    data: `${qrUrl}/check/${usageData?.uuid}`,
+    image: "/logo-full.png",
+    dotsOptions: {
+      color: "#333333",
+      type: "rounded"
+    },
+    backgroundOptions: {
+      color: "#ffffff"
+    },
+    cornersSquareOptions: {
+      color: "#000000",
+      type: "extra-rounded"
+    },
+    cornersDotOptions: {
+      color: "#2563eb"
+    }
+  });
 
-    usageData.value = response.data;
+  const blob = await qrCode.getRawData("png");
+
+  return await blobToBase64(blob);
+}
+
+const getPdf = async () => {
+  try {
+    const payload = {
+      body: pdfDocument.getHtml({
+        usageData: usageData.value,
+        qrBase64: await getQrCodeBase64(usageData.value),
+      }),
+    }
+
+    const { data: response } = await AttachmentService.convertPdf(payload);
+
+    base64.value = response?.data;
+
+    // downloadPdfFromBase64(
+    //   response,
+    //   `tibbiy-malumotnoma-${usageData.value?.orderNumber}.pdf`
+    // );
+
   } catch (error) {
     console.log(error);
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+const getUsageService = async () => {
+  try {
+    loading.value = true;
+
+    const { data: response } = await CandidateService.getUsageService(route?.params?.id);
+
+    usageData.value = response.data;
+
+    getPdf();
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  } finally {
+    loading.value = false;
   }
 }
 
@@ -83,9 +146,6 @@ onMounted(() => {
         <NButton size="medium" :loading="loading" @click="cancel">
           {{ $t('back') }}
         </NButton>
-        <NButton size="medium" type="info" :loading="loading" @click="printPage">
-          {{ $t('print') }}
-        </NButton>
       </div>
     </NCard>
 
@@ -115,16 +175,24 @@ onMounted(() => {
       </div>
     </NCard>
 
-    <template v-if="is83">
+    <NCard v-if="is83">
+      <Loader :loading="loading" />
+
+      <div v-if="base64">
+        <embed class="w-full h-[800px]" :src="`data:application/pdf;base64,` + base64" />
+      </div>
+    </NCard>
+
+    <!-- <template v-if="is83">
       <div class="print-area p-4">
         <div class="flex flex-row justify-center certificate">
           <Certificate :usageData="usageData" />
         </div>
       </div>
-    </template>
+    </template> -->
 
     <template v-if="is86">
-      <NCard class="card-wrapper mb-2">
+      <NCard class="card-wrapper">
         <h3 class="font-semibold">
           {{ $t('candidateCertificate') }}
         </h3>
@@ -144,13 +212,10 @@ onMounted(() => {
       </NCard>
     </template>
 
-    <NCard class="card-wrapper no-print">
+    <NCard class="card-wrapper no-print mt-2">
       <div class="flex flex-row justify-end space-x-2">
         <NButton size="medium" :loading="loading" @click="cancel">
           {{ $t('back') }}
-        </NButton>
-        <NButton v-if="is83" size="medium" type="info" :loading="loading" @click="printPage">
-          {{ $t('print') }}
         </NButton>
       </div>
     </NCard>

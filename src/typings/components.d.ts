@@ -43,6 +43,7 @@ declare module 'vue' {
     IconUilSearch: typeof import('~icons/uil/search')['default']
     IconVscodeIconsFileTypeExcel: typeof import('~icons/vscode-icons/file-type-excel')['default']
     LangSwitch: typeof import('./../components/common/lang-switch.vue')['default']
+    Loader: typeof import('./../components/loader/index.vue')['default']
     LookForward: typeof import('./../components/custom/look-forward.vue')['default']
     MenuToggler: typeof import('./../components/common/menu-toggler.vue')['default']
     NAlert: typeof import('naive-ui')['NAlert']
