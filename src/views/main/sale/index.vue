@@ -7,6 +7,7 @@ import { $t } from '@/locales';
 import ZReportForm from './modules/z-report-form.vue';
 import XReport from './modules/x-report.vue';
 import ServiceUsageByCashBox from './modules/service-usage-by-cash-box.vue';
+import PlasmaLabPayment from './modules/plasma-lab-payment.vue';
 
 const router = useRouter()
 
@@ -84,6 +85,10 @@ const getServiceUsageByCashBox = async () => {
 
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
   }
+}
+
+const plasmaLabPayment = async () => {
+  isOpen.value = 'plasma-lab-payment'
 }
 
 const confirmAction = (type) => {
@@ -189,6 +194,18 @@ const confirmAction = (type) => {
             </div>
           </NButton>
         </div>
+        <div class="col-span-12 md:col-span-4">
+          <NButton class="w-full h-[200px]" size="medium" tertiary type="primary" :loading="loading"
+            @click="plasmaLabPayment">
+            <div class="flex flex-col justify-center items-center gap-4">
+              <div class="bg-primary rounded-full p-3">
+                <SvgIcon icon="solar:bill-list-bold-duotone" class="w-14 h-14 !text-white" />
+              </div>
+
+              <span class="text-2xl font-semibold">{{ $t('plasmaLabPayment') }}</span>
+            </div>
+          </NButton>
+        </div>
       </div>
     </template>
     <template v-else>
@@ -213,5 +230,6 @@ const confirmAction = (type) => {
     <XReport :is-open="Boolean(isOpen === 'x-report')" :data="data" @cancel="isOpen = false" />
     <ServiceUsageByCashBox :is-open="Boolean(isOpen === 'service-usage-by-cash-box')" @cancel="isOpen = false"
       :cashBoxId="cashBox?.id" />
+    <PlasmaLabPayment :is-open="Boolean(isOpen === 'plasma-lab-payment')" @cancel="isOpen = false" @success="isOpen = false" />
   </div>
 </template>

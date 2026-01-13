@@ -65,6 +65,27 @@ const cancel = () => {
           </tbody>
         </n-table>
       </div>
+      <div class="intro-y my-4">
+        <h2 class="mr-auto text-[18px] font-semibold">{{ $t('plasmaLabPayments') }}</h2>
+        <n-table :single-line="false">
+          <thead>
+            <tr>
+              <th>{{ $t('paymentType') }}</th>
+              <th>{{ $t('value') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(item, index) in data?.plasmaLabPayments" :key="index">
+              <td>
+                {{ getSelectLabel(item, 'name') }}
+              </td>
+              <td>
+                {{ formatNumberWithSpaces(item?.value) }}
+              </td>
+            </tr>
+          </tbody>
+        </n-table>
+      </div>
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">

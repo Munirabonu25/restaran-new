@@ -16,6 +16,9 @@ const ZetReportService = {
   create: id => {
     return api.get(`/zet-report/create/${id}`);
   },
+  plasmaLabPayment: (id, payload) => {
+    return api.post(`/plasma-lab-payment/create/${id}`, payload);
+  },
 };
 
 export { ZetReportService };

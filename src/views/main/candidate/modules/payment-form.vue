@@ -275,7 +275,7 @@ watch(
         :schema="v$.promotionComment" type="textarea" />
 
       <CInputNumber size="large" v-model:value="form.additionalPrice" class="col-span-12" :label="$t('additionalPrice')"
-        :schema="v$.percentage" :disabled="isDisabled || loading">
+        :schema="v$.additionalPrice" :disabled="isDisabled || loading">
         <template #suffix>
           SO'M
         </template>
