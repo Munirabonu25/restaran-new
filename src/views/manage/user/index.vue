@@ -99,7 +99,7 @@ const {
           icon: 'lets-icons:setting-alt-fill',
           iconClass: '!text-info',
           permission: 'update user',
-          tooltipContent: $t('updateBtn'),
+          tooltipContent: $t('userAccess'),
           onClick: () => setUserAccess(row)
         });
 
@@ -122,7 +122,9 @@ const {
           positiveClick: () => handleDelete(row)
         });
 
-        return [userAccessBtn, updateBtn, deleteBtn];
+        return [
+          h('div', { class: 'flex flex-row' }, [userAccessBtn, updateBtn, deleteBtn])
+        ];
       }
     }
   ]

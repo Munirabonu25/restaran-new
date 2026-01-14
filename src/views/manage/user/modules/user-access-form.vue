@@ -79,7 +79,7 @@ const getUpdatingItem = async id => {
 
     form.value = {
       id: updateItem?.id,
-      departmentIds: updateItem?.accessdepartmentIds || []
+      departmentIds: updateItem?.accessDepartmentIds || []
     };
   } catch (error) {
     // eslint-disable-next-line no-console
