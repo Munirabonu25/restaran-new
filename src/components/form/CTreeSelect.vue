@@ -16,6 +16,7 @@ const props = withDefaults(
     medium?: boolean;
     multiple?: boolean;
     small?: boolean;
+    disabled?: boolean;
     errorText?: boolean
   }>(),
   {

@@ -10,15 +10,15 @@ const props = withDefaults(
 );
 
 const getType = () => {
-  if (['READY', 'PAID'].includes(props.item?.[props?.paramName])) {
+  if (['READY', 'PAID', 'ACCEPTED'].includes(props.item?.[props?.paramName])) {
     return 'success'
   }
 
-  else if (['SUSPENDED'].includes(props.item?.[props?.paramName])) {
+  else if (['SUSPENDED', 'PENDING'].includes(props.item?.[props?.paramName])) {
     return 'warning'
   }
 
-  else if (['CANCEL', 'UNPAID'].includes(props.item?.[props?.paramName])) {
+  else if (['CANCEL', 'UNPAID', 'REJECTED'].includes(props.item?.[props?.paramName])) {
     return 'error'
   }
 
@@ -33,6 +33,6 @@ const getType = () => {
 
 <template>
   <n-tag :bordered="false" :type="getType()">
-    {{ $t(`${translateKey ? translateKey + '.' : ''}${item[paramName]}`) }}
+    {{ $t(`${translateKey ? translateKey + '.' : ''}${item?.[paramName]}`) }}
   </n-tag>
 </template>

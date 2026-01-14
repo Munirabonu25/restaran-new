@@ -199,7 +199,7 @@ const confirmAction = (type) => {
             @click="plasmaLabPayment">
             <div class="flex flex-col justify-center items-center gap-4">
               <div class="bg-primary rounded-full p-3">
-                <SvgIcon icon="solar:bill-list-bold-duotone" class="w-14 h-14 !text-white" />
+                <SvgIcon icon="lets-icons:money-duotone" class="w-14 h-14 !text-white" />
               </div>
 
               <span class="text-2xl font-semibold">{{ $t('plasmaLabPayment') }}</span>

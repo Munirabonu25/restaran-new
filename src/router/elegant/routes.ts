@@ -754,6 +754,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'warehouse_item-history',
+        path: '/warehouse/item-history',
+        component: 'view.warehouse_item-history',
+        meta: {
+          title: 'itemHistory',
+          i18nKey: 'itemHistory'
+        }
+      },
+      {
         name: 'warehouse_min-max',
         path: '/warehouse/min-max',
         component: 'view.warehouse_min-max',
@@ -770,6 +779,44 @@ export const generatedRoutes: GeneratedRoute[] = [
           title: 'warehouseReport',
           i18nKey: 'warehouseReport'
         }
+      },
+      {
+        name: 'warehouse_request',
+        path: '/warehouse/request',
+        component: 'view.warehouse_request',
+        meta: {
+          title: 'warehouseRequest',
+          i18nKey: 'warehouseRequest'
+        },
+        children: [
+          {
+            name: 'warehouse_request_create',
+            path: '/warehouse/request/create',
+            component: 'view.warehouse_request_create',
+            meta: {
+              title: 'warehouseRequestCreate',
+              i18nKey: 'warehouseRequestCreate'
+            }
+          },
+          {
+            name: 'warehouse_request_update',
+            path: '/warehouse/request/update/:id',
+            component: 'view.warehouse_request_update',
+            meta: {
+              title: 'warehouseRequestUpdate',
+              i18nKey: 'warehouseRequestUpdate'
+            }
+          },
+          {
+            name: 'warehouse_request_view',
+            path: '/warehouse/request/view/:id',
+            component: 'view.warehouse_request_view',
+            meta: {
+              title: 'warehouseRequestView',
+              i18nKey: 'warehouseRequestView'
+            }
+          }
+        ]
       },
       {
         name: 'warehouse_transfer',

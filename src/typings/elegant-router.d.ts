@@ -91,8 +91,13 @@ declare module "@elegant-router/types" {
     "warehouse_income_view": "/warehouse/income/view/:id";
     "warehouse_item": "/warehouse/item";
     "warehouse_item-category": "/warehouse/item-category";
+    "warehouse_item-history": "/warehouse/item-history";
     "warehouse_min-max": "/warehouse/min-max";
     "warehouse_report": "/warehouse/report";
+    "warehouse_request": "/warehouse/request";
+    "warehouse_request_create": "/warehouse/request/create";
+    "warehouse_request_update": "/warehouse/request/update/:id";
+    "warehouse_request_view": "/warehouse/request/view/:id";
     "warehouse_transfer": "/warehouse/transfer";
     "warehouse_transfer_create": "/warehouse/transfer/create";
     "warehouse_transfer_update": "/warehouse/transfer/update/:id";
@@ -228,9 +233,14 @@ declare module "@elegant-router/types" {
     | "warehouse_income_update"
     | "warehouse_income_view"
     | "warehouse_item-category"
+    | "warehouse_item-history"
     | "warehouse_item"
     | "warehouse_min-max"
     | "warehouse_report"
+    | "warehouse_request_create"
+    | "warehouse_request"
+    | "warehouse_request_update"
+    | "warehouse_request_view"
     | "warehouse_transfer_create"
     | "warehouse_transfer"
     | "warehouse_transfer_update"

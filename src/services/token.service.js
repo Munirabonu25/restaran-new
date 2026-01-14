@@ -1,6 +1,7 @@
 import { localStg } from '@/utils/storage';
 
 const LAST_LOGIN_USER_ID_KEY = 'lastLoginUserId';
+const DEPARTMENT_ID_KEY = 'departmentId';
 const REFRESH_TOKEN_KEY = 'refreshToken';
 const ZET_REPORT_ID_KEY = 'zetReportId';
 const ACCES_TOKEN_KEY = 'accessToken';
@@ -36,6 +37,17 @@ const TokenService = {
   setGlobalTabs(data) {
     localStg.set(GLOBAL_TABS_KEY, data);
   },
+
+  removeDepartmentId() {
+    localStg.remove(DEPARTMENT_ID_KEY);
+  },
+  getDepartmentId() {
+    return localStg.get(DEPARTMENT_ID_KEY);
+  },
+  setDepartmentId(data) {
+    localStg.set(DEPARTMENT_ID_KEY, data);
+  },
+
 
   removeCashBox() {
     localStg.remove(CASH_BOX_KEY);

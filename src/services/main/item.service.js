@@ -22,6 +22,9 @@ const ItemService = {
   maxValues: payload => {
     return api.post(`/item-status/max-values`, payload)
   },
+  itemStatusHistory: payload => {
+    return api.post('/item-status/history', payload)
+  },
 }
 
 export { ItemService }

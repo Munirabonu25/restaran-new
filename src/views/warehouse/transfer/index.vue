@@ -13,7 +13,6 @@ const router = useRouter()
 
 const activeTab = ref('suspended')
 const departmentList = ref([])
-const contractorList = ref([]);
 
 const search = ref({
   regNumber: '',
@@ -165,30 +164,8 @@ const getDepartmentList = async () => {
   }
 }
 
-const getContractorList = async () => {
-  try {
-    const payload = {
-      page: 0,
-      limit: 1000,
-      search: {
-        value: '',
-        contractorType: 'SUPPLIER'
-      }
-    }
-
-    const { data: response } = await ContractorService.list(payload);
-
-    contractorList.value = response.data.list;
-  } catch (error) {
-    console.log(error);
-
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
-  }
-}
-
 onMounted(() => {
   getDepartmentList()
-  getContractorList()
 })
 </script>
 

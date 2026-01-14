@@ -14,7 +14,6 @@ import { formatDate, formatNumberWithSpaces, getSelectLabel, treeListWithDisable
 const router = useRouter()
 const route = useRoute()
 
-const contractorList = ref([]);
 const departmentList = ref([]);
 const loading = ref(false);
 const itemList = ref([]);
@@ -203,27 +202,6 @@ const getDepartmentList = async () => {
   }
 }
 
-const getContractorList = async () => {
-  try {
-    const payload = {
-      page: 0,
-      limit: 1000,
-      search: {
-        value: '',
-        contractorType: 'SUPPLIER'
-      }
-    }
-
-    const { data: response } = await ContractorService.list(payload);
-
-    contractorList.value = response.data.list;
-  } catch (error) {
-    console.log(error);
-
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
-  }
-}
-
 const getItemList = async (search) => {
   if (form.value.fromDepartmentId) {
     try {
@@ -259,7 +237,6 @@ onMounted(() => {
   }
 
   getDepartmentList();
-  getContractorList();
 })
 </script>
 

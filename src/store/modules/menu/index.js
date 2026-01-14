@@ -259,6 +259,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
+          name: 'warehouse_request',
+          path: '/warehouse/request',
+          meta: {
+            title: 'request',
+            i18nKey: 'request',
+            permission: 'view warehouse-request',
+            icon: 'solar:inbox-out-bold-duotone',
+          }
+        },
+        {
           name: 'warehouse_item-category',
           path: '/warehouse/item-category',
           meta: {
@@ -275,6 +285,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             title: 'item',
             permission: 'view item',
             i18nKey: 'item',
+            icon: 'solar:pipette-bold-duotone',
+          }
+        },
+        {
+          name: 'warehouse_item-history',
+          path: '/warehouse/item-history',
+          meta: {
+            title: 'itemHistory',
+            permission: 'view item-history',
+            i18nKey: 'itemHistory',
             icon: 'solar:pipette-bold-duotone',
           }
         },

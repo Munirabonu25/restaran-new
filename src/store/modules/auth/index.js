@@ -84,6 +84,7 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
 
     TokenService.setUserInfo(userInfo.value);
     TokenService.setPermissions(data.permissions);
+    TokenService.setDepartmentId(data.departmentId);
 
     if (withToken) {
       accessToken.value = data.token;
