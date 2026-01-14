@@ -92,16 +92,16 @@ const {
           onClick: () => viewItem(row)
         });
 
-        const updateBtn = ['SUSPENDED', 'WAITING_FOR_WAREHOUSE'].includes(row?.documentStatus) && h(ButtonIcon, {
-          size: 'small',
-          icon: 'solar:pen-bold-duotone',
-          iconClass: '!text-info',
-          permission: 'update warehouse-request',
-          tooltipContent: $t('updateBtn'),
-          onClick: () => createOrUpdate(row)
-        });
+        // const updateBtn = ['SUSPENDED'].includes(row?.documentStatus) && h(ButtonIcon, {
+        //   size: 'small',
+        //   icon: 'solar:pen-bold-duotone',
+        //   iconClass: '!text-info',
+        //   permission: 'update warehouse-request',
+        //   tooltipContent: $t('updateBtn'),
+        //   onClick: () => createOrUpdate(row)
+        // });
 
-        const deleteBtn = ['SUSPENDED', 'WAITING_FOR_WAREHOUSE'].includes(row?.documentStatus) && h(ButtonIcon, {
+        const deleteBtn = ['PENDING'].includes(row?.documentStatus) && h(ButtonIcon, {
           size: 'small',
           icon: 'solar:trash-bin-trash-bold-duotone',
           withConfirm: true,
@@ -111,7 +111,7 @@ const {
           positiveClick: () => handleDelete(row)
         });
 
-        return [viewBtn, updateBtn, deleteBtn];
+        return [viewBtn, deleteBtn];
       }
     }
   ]
