@@ -121,7 +121,7 @@ const { onDeleted } = useTableOperate(getData);
 
 const handleDelete = async item => {
   try {
-    await UserService.delete(item?.id);
+    await WdRequestService.delete(item?.id);
 
     onDeleted();
 

@@ -44,7 +44,7 @@ const rules = {
 
   whRequestItems: {
     $each: helpers.forEach({
-      count: { required },
+      count: {},
       itemId: { required },
     })
   }
