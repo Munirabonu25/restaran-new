@@ -58,9 +58,11 @@ const {
     {
       key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
       render(row) {
-        return row?.laboratories?.map(item => item?.laboratoryServiceTypeName)?.join(', ')
+        return [...row?.laboratories, ...row?.laboratoryTests]?.map(item => item?.labTestName || item?.laboratoryServiceTypeName)?.join(', ')
       }
     },
+    { key: 'servicePrice', title: $t('servicePrice'), minWidth: 100 },
+    { key: 'afterServicePrice', title: $t('afterServicePrice'), minWidth: 100 },
     {
       key: 'paymentStatus', title: $t('paymentStatus'), minWidth: 100,
       render(row) {
@@ -159,9 +161,9 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
-          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
-          @update:checked-row-keys="checkedRowKeys = $event" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys"
+          :row-props="getRowProps" @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 
       <!-- <div class="mt-20px flex justify-end">

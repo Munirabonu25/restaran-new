@@ -132,6 +132,7 @@ watch(
               <th class="py-2 px-2">{{ $t('laboratoryTestName') }}</th>
               <th class="py-2 px-2">{{ $t('price') }}</th>
               <th class="py-2 px-2">{{ $t('qty') }}</th>
+              <th class="py-2 px-2">{{ $t('remaining') }}</th>
               <th class="py-2 px-2">{{ $t('totalPrice') }}</th>
             </tr>
           </thead>
@@ -144,6 +145,7 @@ watch(
               <td class="py-2 px-2">{{ item?.laboratoryTestName }}</td>
               <td class="py-2 px-2">{{ item?.price }}</td>
               <td class="py-2 px-2">{{ item?.qty }}</td>
+              <td class="py-2 px-2">{{ item?.remaining }}</td>
               <td class="py-2 px-2">{{ item?.totalPrice }}</td>
             </tr>
           </tbody>
