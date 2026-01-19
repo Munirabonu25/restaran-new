@@ -1,14 +1,14 @@
 <script setup>
-import {computed, h, onMounted, ref, watch} from 'vue';
+import { computed, h, onMounted, ref, watch } from 'vue';
 import { ReportService } from '@/services/main/report.service';
 import { DepartmentService } from '@/services/main/department.service';
-import {useTable, useTableOperate} from '@/hooks/common/table';
+import { useTable, useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
-import {PaymentTypeService} from "@/services/main/payment-type.service.js";
+import { PaymentTypeService } from "@/services/main/payment-type.service.js";
 import ButtonIcon from "@/components/custom/button-icon.vue";
-import {NTag} from "naive-ui";
-import {ZetReportService} from "@/services/main/zet-report.service.js";
-import {TokenService} from "@/services/token.service.js";
+import { NTag } from "naive-ui";
+import { ZetReportService } from "@/services/main/zet-report.service.js";
+import { TokenService } from "@/services/token.service.js";
 import XReport from "@/views/main/sale/modules/x-report.vue";
 
 const departmentList = ref([]);
@@ -84,7 +84,7 @@ const {
           NTag,
           {
             bordered: false,
-            type: row?.open === false ? 'success' :  'info'
+            type: row?.open ? 'success' : 'error'
           },
           {
             default: () => row.open ? $t("notClosed") : $t("closed")
@@ -173,17 +173,17 @@ onMounted(() => {
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
           <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
-                       key-field="id" label-field="name" :placeholder="$t('department')" />
+            key-field="id" label-field="name" :placeholder="$t('department')" />
         </div>
         <div class="col-span-12 md:col-span-2">
           <NDatePicker v-model:formatted-value="search.startDate" v-maska="'##.##.####'" type="date" :actions="null"
-                       format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('startDate')" :first-day-of-week="0"
-                       clearable />
+            format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('startDate')" :first-day-of-week="0"
+            clearable />
         </div>
         <div class="col-span-12 md:col-span-2">
           <NDatePicker v-model:formatted-value="search.endDate" v-maska="'##.##.####'" type="date" :actions="null"
-                       format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('endDate')" :first-day-of-week="0"
-                       clearable />
+            format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('endDate')" :first-day-of-week="0"
+            clearable />
         </div>
       </div>
     </NCard>
@@ -194,32 +194,21 @@ onMounted(() => {
           <p>{{ $t('zetReport') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
-                                :add-button="false" />
+            :add-button="false" />
         </div>
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable
-          size='small'
-          :scroll-x="1000"
-          :loading="loading"
-          :columns="columns"
-          :data="data"
-          :row-key="row => row.id"
-          :pagination="false"
-          bordered
-          :single-line="false"
-          :checked-row-keys="checkedRowKeys"
-          :row-props="getRowProps"
-          @update:checked-row-keys="checkedRowKeys = $event"
-        />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys"
+          :row-props="getRowProps" @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 
       <div class="mt-20px flex justify-end">
         <NPagination v-model:page="mobilePagination.page" v-model:page-size="mobilePagination.pageSize"
-                     :item-count="mobilePagination.itemCount" :page-sizes="mobilePagination.pageSizes"
-                     :page-slot="mobilePagination.pageSlot" :show-size-picker="mobilePagination.showSizePicker"
-                     @update:page="mobilePagination.onUpdatePage" @update:page-size="mobilePagination.onUpdatePageSize" />
+          :item-count="mobilePagination.itemCount" :page-sizes="mobilePagination.pageSizes"
+          :page-slot="mobilePagination.pageSlot" :show-size-picker="mobilePagination.showSizePicker"
+          @update:page="mobilePagination.onUpdatePage" @update:page-size="mobilePagination.onUpdatePageSize" />
       </div>
 
     </NCard>
