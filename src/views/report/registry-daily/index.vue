@@ -3,15 +3,14 @@ import { h, onMounted, ref, watch, computed } from 'vue';
 import { ReportService } from '@/services/main/report.service';
 import { PaymentTypeService } from "@/services/main/payment-type.service.js";
 import { DepartmentService } from '@/services/main/department.service';
-import { useTable } from '@/hooks/common/table';
-import StatusTag from '@/components/custom/status-tag.vue';
 import { getSelectLabel, formatNumberWithSpaces } from "@/utils/helper.js";
 import { $t } from '@/locales';
 import ExcelJS from 'exceljs';
-import { NTag } from 'naive-ui';
 
 const departmentList = ref([])
 const paymentList = ref([])
+const loading = ref(false)
+const data = ref(null)
 
 const search = ref({
   value: '',
@@ -20,15 +19,11 @@ const search = ref({
   departmentId: null
 })
 
-const {
-  columns,
-  columnChecks,
-  data,
-  getData,
-  loading,
-} = useTable({
-  apiFn: async () => {
-    if (!search.value.departmentId) return
+const getData = async () => {
+  if (!search.value.departmentId) return
+
+  try {
+    loading.value = true
 
     const payload = {
       search: search.value
@@ -36,27 +31,17 @@ const {
 
     const { data: response } = await ReportService.registryDaily(payload);
 
-    return {
-      data: {
-        records: response.data,
-      }
-    };
-  },
-  showTotal: true,
-  apiParams: {
-    current: 1,
-    size: 50
-  },
-  columns: () => [
-    { key: 'index', title: $t('index'), width: 64 },
+    data.value = response.data;
+  } catch (error) {
+    console.log(error);
+  } finally {
+    loading.value = false
+  }
+}
 
-    { key: 'departmentName', title: $t('departmentName'), minWidth: 100 },
-    { key: 'serviceTypeName', title: $t('serviceName'), minWidth: 100 },
-    { key: 'amount', title: $t('amount'), minWidth: 100 },
-  ]
-});
+const computedData = computed(() => paymentList.value.map(payment => ({ ...payment, children: data.value?.dailyRegister?.filter(item => item?.paymentTypeId === payment?.id) })))
 
-const computedData = computed(() => paymentList.value.map(payment => ({ ...payment, children: data.value?.filter(item => item?.paymentTypeId === payment?.id) })))
+const computedPlasmaData = computed(() => paymentList.value?.filter(payment => payment?.code?.toLowerCase() !== 'bank').map(payment => ({ ...payment, children: data.value?.dailyPlasmaLab?.filter(item => item?.paymentTypeId === payment?.id) })))
 
 watch(search.value, () => {
   getData()
@@ -67,8 +52,15 @@ const downloadExcel = async () => {
   const worksheet = workbook.addWorksheet($t('registryDaily'))
 
   /* ================= TITLE ================= */
-  worksheet.addRow([`${$t('registryDaily')}: ${formatNumberWithSpaces(data.value?.reduce((a, b) => a + (b?.amount || 0), 0))}`])
-  worksheet.mergeCells('A1:D1')
+  const totalAmount = [
+    ...(data.value?.dailyRegister || []),
+    ...(data.value?.dailyPlasmaLab || [])
+  ].reduce((a, b) => a + (b?.amount || 0), 0)
+
+  worksheet.addRow([
+    `${$t('registryDaily')}: ${formatNumberWithSpaces(totalAmount)}`
+  ])
+  worksheet.mergeCells('A1:E1')
 
   const titleRow = worksheet.getRow(1)
   titleRow.font = { bold: true, size: 14 }
@@ -77,29 +69,23 @@ const downloadExcel = async () => {
 
   worksheet.addRow([])
 
-  /* ================= HEADER ================= */
-  const headers = [
+  /* ================= REGISTRY HEADER ================= */
+  worksheet.addRow([
     $t('index'),
     $t('fullName'),
     $t('time'),
     $t('serviceName'),
     $t('amount')
-  ]
-
-  worksheet.addRow(headers)
+  ])
   worksheet.getRow(3).font = { bold: true }
 
-  /* ================= DATA ================= */
+  /* ================= REGISTRY DATA ================= */
   computedData.value.forEach(group => {
-    // 🔹 GROUP TITLE
     const groupRow = worksheet.addRow([
       getSelectLabel(group, 'name', true)
     ])
-
-    const rowNumber = groupRow.number
-    worksheet.mergeCells(`A${rowNumber}:D${rowNumber}`)
+    worksheet.mergeCells(`A${groupRow.number}:D${groupRow.number}`)
     groupRow.font = { bold: true }
-    groupRow.alignment = { vertical: 'middle' }
 
     if (group.children?.length) {
       let total = 0
@@ -116,7 +102,6 @@ const downloadExcel = async () => {
         ])
       })
 
-      // 🔹 TOTAL ROW
       const totalRow = worksheet.addRow([
         '',
         '',
@@ -124,7 +109,6 @@ const downloadExcel = async () => {
         $t('total'),
         total
       ])
-
       totalRow.font = { bold: true }
     } else {
       const noDataRow = worksheet.addRow([$t('noData')])
@@ -132,15 +116,69 @@ const downloadExcel = async () => {
       noDataRow.alignment = { horizontal: 'center' }
     }
 
-    worksheet.addRow([]) // space between groups
+    worksheet.addRow([])
+  })
+
+  /* ================= PLASMA LAB ================= */
+  worksheet.addRow([])
+  worksheet.addRow([$t('plasmaLab')])
+  worksheet.mergeCells(`A${worksheet.lastRow.number}:C${worksheet.lastRow.number}`)
+
+  const plasmaTitleRow = worksheet.lastRow
+  plasmaTitleRow.font = { bold: true, size: 13 }
+  plasmaTitleRow.alignment = { horizontal: 'center' }
+
+  worksheet.addRow([])
+
+  worksheet.addRow([
+    $t('index'),
+    $t('time'),
+    $t('amount')
+  ])
+  worksheet.getRow(worksheet.lastRow.number).font = { bold: true }
+
+  computedPlasmaData.value.forEach(group => {
+    const groupRow = worksheet.addRow([
+      getSelectLabel(group, 'name', true)
+    ])
+    worksheet.mergeCells(`A${groupRow.number}:C${groupRow.number}`)
+    groupRow.font = { bold: true }
+
+    if (group.children?.length) {
+      let total = 0
+
+      group.children.forEach((item, index) => {
+        total += item?.amount || 0
+
+        worksheet.addRow([
+          index + 1,
+          item?.paymentDate,
+          item?.amount || 0
+        ])
+      })
+
+      const totalRow = worksheet.addRow([
+        '',
+        $t('total'),
+        total
+      ])
+      totalRow.font = { bold: true }
+    } else {
+      const noDataRow = worksheet.addRow([$t('noData')])
+      worksheet.mergeCells(`A${noDataRow.number}:C${noDataRow.number}`)
+      noDataRow.alignment = { horizontal: 'center' }
+    }
+
+    worksheet.addRow([])
   })
 
   /* ================= COLUMN WIDTH ================= */
   worksheet.columns = [
     { width: 8 },   // index
-    { width: 35 },  // department
-    { width: 35 },  // service
-    { width: 20 }   // amount
+    { width: 35 },  // fullName / time
+    { width: 20 },  // service / amount
+    { width: 35 },
+    { width: 20 }
   ]
 
   /* ================= EXPORT ================= */
@@ -231,7 +269,10 @@ onMounted(() => {
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>
         <div class="flex items-center justify-between">
-          <p>{{ $t('registryDaily') }}: {{formatNumberWithSpaces(data?.reduce((a, b) => a + (b?.amount || 0), 0))}}
+          <p>{{ $t('registryDaily') }}:
+            {{formatNumberWithSpaces([...data?.dailyPlasmaLab || '', ...data?.dailyRegister || '']?.reduce((a, b) => a +
+              (b?.amount
+                || 0), 0))}}
           </p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
@@ -263,7 +304,9 @@ onMounted(() => {
           <tbody>
             <template v-for="(value, key) in computedData" :key="index">
               <tr>
-                <td colspan="100" class="font-semibold">{{ getSelectLabel(value, 'name', true) }}</td>
+                <td colspan="100" class="font-semibold">
+                  {{ value?.isPlasma ? $t('plasmaLab') : getSelectLabel(value, 'name', true) }}
+                </td>
               </tr>
               <template v-if="value.children?.length">
                 <tr v-for="(item, index) in value.children" :key="item.id || index">
@@ -279,6 +322,48 @@ onMounted(() => {
                 </tr>
                 <tr>
                   <td colspan="4" class="text-center font-semibold">{{ $t('total') }}</td>
+                  <td class="font-semibold">
+                    {{formatNumberWithSpaces(value.children.reduce((sum, current) => sum + (current?.amount || 0), 0))}}
+                  </td>
+                </tr>
+              </template>
+              <tr v-else>
+                <td colspan="100" class="text-center">{{ $t('noData') }}</td>
+              </tr>
+            </template>
+          </tbody>
+        </n-table>
+      </div>
+
+      <h2 class="mr-auto text-[18px] font-semibold my-2">
+        {{ $t('plasmaLab') }}
+      </h2>
+
+      <div class="h-[calc(100%-50px)] overflow-x-auto table-class rounded-md border border-gray-200">
+        <n-table :bordered="false" :single-line="false">
+          <thead>
+            <tr>
+              <th>{{ $t('index') }}</th>
+              <th>{{ $t('time') }}</th>
+              <th>{{ $t('amount') }}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <template v-for="(value, key) in computedPlasmaData" :key="index">
+              <tr>
+                <td colspan="100" class="font-semibold">
+                  {{ value?.isPlasma ? $t('plasmaLab') : getSelectLabel(value, 'name', true) }}
+                </td>
+              </tr>
+              <template v-if="value.children?.length">
+                <tr v-for="(item, index) in value.children" :key="item.id || index">
+                  <td>{{ index + 1 }}</td>
+                  <td>{{ item?.paymentDate }}</td>
+                  <td>{{ formatNumberWithSpaces(item?.amount) }}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" class="text-center font-semibold">{{ $t('total') }}</td>
                   <td class="font-semibold">
                     {{formatNumberWithSpaces(value.children.reduce((sum, current) => sum + (current?.amount || 0), 0))}}
                   </td>
