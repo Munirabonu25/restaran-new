@@ -9,6 +9,232 @@ const getHtml = ({ usageData, qrBase64 }) => {
   <title>Tibbiy maʼlumotnoma</title>
 
   <style>
+    @page {
+      size: 90mm 120mm;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      color: #000;
+      line-height: 1.1;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      width: 90mm;
+      height: 120mm;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      height: 100%;
+      padding: 10px 14px;
+    }
+
+    /* Main layout table to replace Flexbox column */
+    .main-layout {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+    }
+
+    .main-layout td {
+      padding: 0;
+      vertical-align: top;
+    }
+
+    .header-row {
+      height: auto;
+    }
+
+    .content-row {
+      height: 100%; /* Takes available space */
+    }
+
+    .footer-row {
+      position: absolute;
+      bottom: 0;
+      padding: 0 14px 0 6px;
+    }
+
+    .header-name {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    /* Data table styles */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9px;
+      margin-top: 20px;
+    }
+
+    .data-table tr {
+      border: none;
+    }
+
+    .data-table td {
+      padding: 2px 4px;
+      vertical-align: middle;
+      border-radius: 2px;
+      height: 36px;
+    }
+
+    /* Zebra striping */
+    .data-table tr:nth-child(odd) td {
+      background-color: #F8F9FA;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background-color: transparent;
+    }
+
+    .data-table td:first-child {
+      width: 45%;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .data-table td:last-child {
+      width: 55%;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .commission-name {
+      color: #000;
+    }
+
+    /* Footer Table */
+    .footer-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .footer-table td {
+      vertical-align: middle;
+    }
+
+    .footer-text {
+      font-size: 8px;
+      line-height: 1.1;
+      text-align: justify;
+    }
+
+    .verification-code {
+      font-size: 18px;
+      color: #9ca3af;
+      font-weight: bold;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <table class="main-layout">
+    <!-- Header Row -->
+    <tr class="header-row">
+      <td>
+        <div class="header-name">
+          ${usageData?.candidate?.lastName || ""} ${usageData?.candidate?.firstName || ""} ${usageData?.candidate?.parentName || ""}
+        </div>
+      </td>
+    </tr>
+
+    <!-- Content Row -->
+    <tr class="content-row">
+      <td>
+        <table class="data-table">
+          <tr>
+            <td>JSHSHIR</td>
+            <td>${usageData?.candidate?.pinfl || ""}</td>
+          </tr>
+          <tr>
+            <td>
+              Pasport/ ID karta<br>
+              seriya va raqami
+            </td>
+            <td>${usageData?.candidate?.passportNumber || ""}</td>
+          </tr>
+          <tr>
+            <td>Tug'ilgan sana</td>
+            <td>${usageData?.candidate?.birthDate || ""}</td>
+          </tr>
+          <tr>
+            <td>
+              Tibbiy ko'rikdan o'tgan<br>
+              sana
+            </td>
+            <td>${usageData?.createdDate || ""}</td>
+          </tr>
+          <tr>
+            <td>
+              Tibbiy ko'rikdan qayta<br>
+              o'tish sanasi
+            </td>
+            <td>${usageData?.certificateExpireDate || ""}</td>
+          </tr>
+          <tr>
+            <td>
+              Ishlashga ruxsat<br>
+              etiladi
+            </td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>Komissiya raisi F.I.Sh</td>
+            <td class="commission-name">
+              ${usageData?.commissionMember?.lastName || ""} ${usageData?.commissionMember?.firstName || ""}
+              <br>
+              ${usageData?.commissionMember?.parentName || ""}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+<div class="footer-row">
+          <table class="footer-table">
+          <tr>
+            <td style="width: 100;">
+               <img src="${qrBase64}" style="width:100px; height:100px; display:block;" />
+            </td>
+            <td>
+              <div class="verification-code">
+                ${usageData?.verificationCode || ""}
+              </div>
+              <div class="footer-text">
+                QR-kod skaner qilinganda, ushbu hujjatning nusxasi “TShSS TIBBIY KO'RIK” MCHJning rasmiy
+                axborot resursidan tshtk.uz domeni orqali generatsiya qilinadigan tibbiy ma'lumotnoma.
+              </div>
+            </td>
+          </tr>
+        </table>
+</div>
+</body>
+</html>
+`;
+};
+
+const getHtmlOld = ({ usageData, qrBase64 }) => {
+  return `
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tibbiy maʼlumotnoma</title>
+
+  <style>
     * {
       box-sizing: border-box;
       font-family: Arial, sans-serif;

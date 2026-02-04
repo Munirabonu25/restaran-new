@@ -31,21 +31,6 @@ const getQrCodeBase64 = async (usageData) => {
     width: 150,
     height: 150,
     data: `${qrUrl}/check/${usageData?.uuid}`,
-    image: "/logo-full.png",
-    dotsOptions: {
-      color: "#333333",
-      type: "rounded"
-    },
-    backgroundOptions: {
-      color: "#ffffff"
-    },
-    cornersSquareOptions: {
-      color: "#000000",
-      type: "extra-rounded"
-    },
-    cornersDotOptions: {
-      color: "#2563eb"
-    }
   });
 
   const blob = await qrCode.getRawData("png");
@@ -179,7 +164,7 @@ onMounted(() => {
       <Loader :loading="loading" />
 
       <div v-if="base64">
-        <embed class="w-full h-[800px]" :src="`data:application/pdf;base64,` + base64" />
+        <embed class="w-full h-[500px]" :src="`data:application/pdf;base64,` + base64" />
       </div>
     </NCard>
 

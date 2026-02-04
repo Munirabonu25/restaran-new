@@ -280,7 +280,18 @@ export const generatedRoutes: GeneratedRoute[] = [
             meta: {
               title: 'candidateCertificateView',
               i18nKey: 'candidateCertificateView'
-            }
+            },
+            children: [
+              {
+                name: 'main_candidate-certificate_view_modules',
+                path: '/main/candidate-certificate/view/modules/:id',
+                component: 'view.main_candidate-certificate_view_modules',
+                meta: {
+                  title: 'main_candidate-certificate_view_modules',
+                  i18nKey: 'main_candidate-certificate_view_modules'
+                }
+              }
+            ]
           },
           {
             name: 'main_candidate-laboratory_view',
@@ -318,7 +329,18 @@ export const generatedRoutes: GeneratedRoute[] = [
             meta: {
               title: 'candidateCertificateView',
               i18nKey: 'candidateCertificateView'
-            }
+            },
+            children: [
+              {
+                name: 'main_candidate-certificate_view_modules',
+                path: '/main/candidate-certificate/view/modules/:id',
+                component: 'view.main_candidate-certificate_view_modules',
+                meta: {
+                  title: 'main_candidate-certificate_view_modules',
+                  i18nKey: 'main_candidate-certificate_view_modules'
+                }
+              }
+            ]
           }
         ]
       },
