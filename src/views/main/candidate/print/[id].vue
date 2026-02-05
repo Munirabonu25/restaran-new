@@ -120,10 +120,14 @@ onMounted(() => {
               <span class="font-medium">{{ usageData?.candidate?.pinfl }}</span>
             </div>
             <div class="col-span-3 flex flex-col">
+              <span>Паспорт (ИД карта) серияси ва рақами</span>
+              <span class="font-medium">{{ usageData?.candidate?.passportNumber }}</span>
+            </div>
+            <div class="col-span-3 flex flex-col">
               <span>Туғилган сана</span>
               <span class="font-medium">{{ usageData?.candidate?.birthDate }}</span>
             </div>
-            <div class="col-span-6 flex flex-col">
+            <div class="col-span-3 flex flex-col">
               <span>Яшаш манзили</span>
               <span class="font-medium">{{ usageData?.candidate?.address }}</span>
             </div>
