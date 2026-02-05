@@ -186,9 +186,9 @@ const getHtml = ({ usageData, qrBase64 }) => {
           <tr>
             <td>
               Ishlashga ruxsat<br>
-              etiladi
+              beriladi
             </td>
-            <td>-</td>
+            <td></td>
           </tr>
           <tr>
             <td>Komissiya raisi F.I.Sh</td>
