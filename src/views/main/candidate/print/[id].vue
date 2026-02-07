@@ -3,6 +3,7 @@ import { CandidateService } from '@/services/main/candidate.service'
 import { useRoute, useRouter } from 'vue-router';
 import { onMounted, ref } from 'vue';
 import { computed } from 'vue';
+import { AttachmentService } from '@/services/main/attachment.service'
 import { getSelectLabel } from '@/utils/helper';
 
 const router = useRouter()
@@ -43,6 +44,31 @@ const getUsageService = async () => {
     window.$message?.error(error.response?.data?.error || $t('errorMessage'));
   }
 }
+
+const downloadFile = async (file) => {
+  // const link = document.createElement('a');
+  // link.href = `${baseUrl}/${url}`;
+  // link.download = `${baseUrl}/${url}`;
+  // link.target = "_blank";
+  // link.click();
+
+  try {
+    const response = await AttachmentService.download(file?.id);
+
+    var fileURL = window.URL.createObjectURL(new Blob([response.data], response.headers));
+
+    var fileLink = document.createElement('a');
+
+    fileLink.href = fileURL;
+    fileLink.setAttribute('download', file?.name);
+
+    fileLink.click();
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+};
 
 onMounted(() => {
   getUsageService()

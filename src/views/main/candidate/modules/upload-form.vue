@@ -116,6 +116,37 @@ const handleChange = (field, event) => {
   form.value[field] = event?.fileList?.[0]?.file || null
 }
 
+const getFileList = (field) => {
+  const file = form.value[field];
+  if (file && file instanceof File) {
+    return [{
+      id: field,
+      name: file.name,
+      status: 'finished',
+      file: file
+    }];
+  }
+  return [];
+};
+
+const handlePaste = (event, field) => {
+  const items = (event.clipboardData || event.originalEvent.clipboardData).items;
+  let file = null;
+
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].kind === 'file') {
+      file = items[i].getAsFile();
+      break;
+    }
+  }
+
+  if (file) {
+    form.value[field] = file;
+
+    window.$message?.success(`${$t('files.pasted')} ${file?.name}`);
+  }
+};
+
 const getUsageService = async () => {
   try {
     const { data: response } = await CandidateService.getUsageService(props.serviceId);
@@ -146,7 +177,8 @@ watch(
     <div class="grid grid-cols-12 gap-2">
       <div v-for="(item, index) in fields" :key="index"
         :class="is86 ? 'col-span-12 md:col-span-6 lg:col-span-3' : 'col-span-12 md:col-span-6'">
-        <n-upload directory-dnd :max="1" @change="event => handleChange(item?.field, event)">
+        <n-upload directory-dnd :max="1" :file-list="getFileList(item?.field)"
+          @change="event => handleChange(item?.field, event)">
           <n-upload-dragger :class="{ 'border-red-500 bg-red-50 dark:bg-red-900/20': v$?.[item?.field]?.$error }"
             :status="'error'">
             <div class="flex flex-row items-center">
@@ -156,6 +188,10 @@ watch(
               <n-text style="font-size: 16px">
                 {{ $t(`${item?.field}`) }}
               </n-text>
+            </div>
+            <div class="mt-2" @click.stop>
+              <n-input readonly size="small" :placeholder="$t('paste_here_ctrl_v')"
+                @paste="(e) => handlePaste(e, item?.field)" />
             </div>
           </n-upload-dragger>
         </n-upload>

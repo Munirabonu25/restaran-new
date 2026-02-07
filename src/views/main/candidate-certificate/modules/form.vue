@@ -145,8 +145,41 @@ const save = async () => {
 };
 
 const handleChange = (data) => {
-  form.value.files = data?.fileList?.length ? data?.fileList?.map(item => item?.file) : null
+  form.value.files = data?.fileList?.length ? data?.fileList?.map(item => item?.file) : []
 }
+
+const getFileList = () => {
+  const files = form.value.files;
+  if (files && files.length > 0) {
+    return files.map((file, index) => ({
+      id: `file-${index}`,
+      name: file.name,
+      status: 'finished',
+      file: file
+    }));
+  }
+  return [];
+};
+
+const handlePaste = (event) => {
+  const items = (event.clipboardData || event.originalEvent.clipboardData).items;
+  let newFiles = [];
+
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].kind === 'file') {
+      newFiles.push(items[i].getAsFile());
+    }
+  }
+
+  if (newFiles.length > 0) {
+    if (!form.value.files) form.value.files = [];
+    // Ensure we don't duplicate files if possible, but n-upload usually handles unique files by ID/object reference.
+    // However, if we just push, it works.
+    form.value.files = [...form.value.files, ...newFiles];
+
+    window.$message?.success(`${$t('files.pasted')} ${newFiles.map(f => f.name).join(', ')}`);
+  }
+};
 
 const downloadFile = async (file) => {
   // const link = document.createElement('a');
@@ -266,17 +299,21 @@ watch(
       <div class="col-span-12 border" />
       <template v-if="is86">
         <div class="col-span-12">
-          <n-upload directory-dnd @change="handleChange" multiple>
+          <n-upload directory-dnd @change="handleChange" :file-list="getFileList()" multiple>
             <n-upload-dragger :class="{ 'border-red-500 bg-red-50 dark:bg-red-900/20': v$.files?.$error }"
               :status="'error'">
-              <div style="margin-bottom: 12px">
+              <div class="flex flex-row items-center">
                 <n-icon size="48" :depth="3">
                   <SvgIcon icon="solar:cloud-upload-bold-duotone" />
                 </n-icon>
+                <n-text style="font-size: 16px">
+                  {{ $t('clickOrDrag') }}
+                </n-text>
               </div>
-              <n-text style="font-size: 16px">
-                {{ $t('clickOrDrag') }}
-              </n-text>
+              <div class="mt-2" @click.stop>
+                <n-input readonly size="small" :placeholder="$t('paste_here_ctrl_v') || 'Paste (Ctrl+V) here'"
+                  @paste="handlePaste" />
+              </div>
             </n-upload-dragger>
           </n-upload>
           <p v-if="v$.files?.$error" class="mt-[2px] text-sm text-error">
