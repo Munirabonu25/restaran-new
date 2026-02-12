@@ -33,6 +33,7 @@ const loading = ref(false);
 
 const initialValue = {
   pinfl: '',
+  serviceUsageId: null,
   items: [
     {
       id: null,
@@ -47,6 +48,7 @@ const form = ref(jsonClone(initialValue));
 
 const rules = {
   pinfl: {},
+  serviceUsageId: { required },
   items: {
     $each: helpers.forEach({
       id: { required },
@@ -113,6 +115,15 @@ const save = async () => {
   }
 };
 
+const serviceUsagesList = computed(() => {
+  return candidateData.value?.serviceUsages || []
+})
+
+const selectedServiceUsage = computed(() => {
+  if (!form.value.serviceUsageId || !candidateData.value?.serviceUsages) return null
+  return candidateData.value.serviceUsages.find(su => su.id === form.value.serviceUsageId)
+})
+
 const getByPinfl = async (pinfl) => {
   try {
     loading.value = true
@@ -120,10 +131,10 @@ const getByPinfl = async (pinfl) => {
     const { data: response } = await CandidateService.byPinfl(pinfl);
 
     if (response.data) {
-      candidateData.value = {
-        ...response.data,
-        laboratories: response.data?.serviceUsages?.[0]?.laboratories,
-        laboratoryTests: response.data?.serviceUsages?.[0]?.laboratoryTests?.filter(item => item?.forLaboratory)
+      candidateData.value = response.data
+
+      if (response.data?.serviceUsages?.length > 0) {
+        form.value.serviceUsageId = response.data.serviceUsages[0].id
       }
     }
   } catch (error) {
@@ -155,6 +166,7 @@ watch(() => form.value.pinfl, () => {
     getByPinfl(form.value.pinfl)
   } else {
     candidateData.value = null
+    form.value.serviceUsageId = null
     form.value.items = [
       {
         id: null,
@@ -162,6 +174,16 @@ watch(() => form.value.pinfl, () => {
       }
     ]
   }
+})
+
+// Watch for serviceUsageId changes to reset items
+watch(() => form.value.serviceUsageId, () => {
+  form.value.items = [
+    {
+      id: null,
+      sampleNumber: ''
+    }
+  ]
 })
 
 watch(
@@ -180,6 +202,9 @@ watch(
     <div class="grid grid-cols-12 gap-2">
       <CInput v-model:value="form.pinfl" :disabled="loading" :label="$t('pinfl')" :schema="v$.pinfl"
         v-maska="'##############'" class="col-span-12" />
+      <CSelect v-model:value="form.serviceUsageId" :disabled="loading" :label="$t('serviceType')"
+        :options="serviceUsagesList" :render-label="item => `${item?.serviceTypeName} - ${item?.createdDate}`"
+        value-field="id" :error-text="false" class="col-span-12" :schema="v$.serviceUsageId" />
       <template v-if="candidateData">
         <div class="col-span-12 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg">
           <div class="flex flex-row justify-between">
@@ -192,7 +217,7 @@ watch(
           <div class="flex flex-row justify-between">
             <span>{{ $t('serviceType') }}</span>
             <span>
-              {{ candidateData?.serviceUsages?.[0]?.serviceTypeName }}
+              {{ selectedServiceUsage?.serviceTypeName }}
             </span>
           </div>
         </div>
@@ -200,7 +225,7 @@ watch(
         <div class="col-span-12 border"></div>
 
         <div class="col-span-12 md:col-span-4 flex flex-col w-full gap-2 p-3 bg-[#F6F6F6] dark:bg-[#454F5B] rounded-lg"
-          v-for="(item, index) in candidateData?.[laboratoryType === 'LABORATORY' ? 'laboratories' : 'laboratoryTests']"
+          v-for="(item, index) in selectedServiceUsage?.[laboratoryType === 'LABORATORY' ? 'laboratories' : 'laboratoryTests']?.filter(item => laboratoryType === 'LABORATORY' || item?.forLaboratory)"
           :key="index">
           <div class="flex justify-between items-center">
             <span class="font-semibold text-gray-800 dark:text-gray-100 text-sm line-clamp-1">
@@ -247,7 +272,7 @@ watch(
               <td>{{ index + 1 }}</td>
               <td>
                 <CSelect v-model:value="item.id" :disabled="loading" :placeholder="$t('item')"
-                  :options="listWithDisabledIds(candidateData?.[laboratoryType === 'LABORATORY' ? 'laboratories' : 'laboratoryTests']?.filter(item => item?.laboratoryStatus === 'BEFORE_LABORATORY'), form.items?.map((value, key) => key !== index ? value?.id : ''))"
+                  :options="listWithDisabledIds(selectedServiceUsage?.[laboratoryType === 'LABORATORY' ? 'laboratories' : 'laboratoryTests']?.filter(item => item?.laboratoryStatus === 'BEFORE_LABORATORY' && (laboratoryType === 'LABORATORY' || item?.forLaboratory)), form.items?.map((value, key) => key !== index ? value?.id : ''))"
                   :schema="v$.items.$each.$response.$data[index].id"
                   :render-label="item => `${item?.labTestName || item?.laboratoryServiceTypeName}`" value-field="id"
                   :error-text="false" />

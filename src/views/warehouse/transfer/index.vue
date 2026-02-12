@@ -172,6 +172,24 @@ onMounted(() => {
 <template>
   <NSpace vertical :size="16">
     <!-- <div class="min-h-500px flex-col-stretch gap-16px"> -->
+    <n-tabs v-model:value="activeTab" type="segment" animated>
+      <n-tab name="suspended">
+        {{ $t('suspended') }}
+      </n-tab>
+      <n-tab v-if="$can('view transfer-warehouse-tab')" name="warehouse">
+        {{ $t('warehouse') }}
+      </n-tab>
+      <n-tab name="ready">
+        {{ $t('ready') }}
+      </n-tab>
+      <n-tab name="list-pending">
+        {{ $t('list-pending') }}
+      </n-tab>
+      <n-tab name="income-ready">
+        {{ $t('transfer-ready') }}
+      </n-tab>
+    </n-tabs>
+
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12 md:col-span-4">
@@ -195,24 +213,6 @@ onMounted(() => {
             format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('endDate')" :first-day-of-week="0"
             clearable />
         </div>
-
-        <n-tabs v-model:value="activeTab" type="segment" animated class="col-span-12">
-          <n-tab name="suspended">
-            {{ $t('suspended') }}
-          </n-tab>
-          <n-tab v-if="$can('view transfer-warehouse-tab')" name="warehouse">
-            {{ $t('warehouse') }}
-          </n-tab>
-          <n-tab name="ready">
-            {{ $t('ready') }}
-          </n-tab>
-          <n-tab name="list-pending">
-            {{ $t('list-pending') }}
-          </n-tab>
-          <n-tab name="income-ready">
-            {{ $t('transfer-ready') }}
-          </n-tab>
-        </n-tabs>
       </div>
     </NCard>
 
