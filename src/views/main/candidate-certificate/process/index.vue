@@ -6,8 +6,10 @@ import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import CandidateCertificateForm from '../modules/form.vue';
 import Filters from '../../candidate/modules/filters.vue';
+import { ServiceTypeService } from '@/services/main/service-type.service';
 
 const certificateFormModal = ref(false)
+const serviceTypeList = ref([]);
 const activeItem = ref(null)
 
 const search = ref({
@@ -15,6 +17,7 @@ const search = ref({
   departmentId: null,
   contractorId: null,
   paymentStatus: null,
+  serviceTypeId: null,
   medicalExaminationStatus: 'CERTIFICATE_IN_PROGRESS',
 })
 
@@ -28,6 +31,8 @@ const {
   pagination
 } = useTable({
   apiFn: async pagination => {
+    if (!search.value.serviceTypeId) return
+
     const payload = {
       page: pagination?.current - 1,
       limit: pagination?.size,
@@ -101,10 +106,38 @@ const successCertificateForm = async () => {
   getData()
 }
 
+const getServiceTypeList = async () => {
+  try {
+    const { data: response } = await ServiceTypeService.list({
+      limit: 1000,
+      page: 0,
+      search: {
+        value: ""
+      }
+    });
+
+    serviceTypeList.value = response.data.list?.filter(item => ['83', '86'].includes(item.code));
+    search.value.serviceTypeId = serviceTypeList.value[0]?.id
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+onMounted(() => {
+  getServiceTypeList()
+})
 </script>
 
 <template>
   <NSpace vertical :size="16">
+    <n-tabs v-model:value="search.serviceTypeId" type="segment" animated>
+      <n-tab v-for="item in serviceTypeList" :key="item.id" :name="item.id">
+        {{ item.name }}
+      </n-tab>
+    </n-tabs>
+
     <Filters :search="search" />
 
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
@@ -118,8 +151,8 @@ const successCertificateForm = async () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">

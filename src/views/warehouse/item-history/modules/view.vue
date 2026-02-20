@@ -8,7 +8,7 @@ import { DepartmentService } from '@/services/main/department.service';
 import { ItemUnitService } from '@/services/main/item-unit.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
-import { getSelectLabel, treeListWithDisabledIds } from '@/utils/helper';
+import { formatNumberWithSpaces, getSelectLabel, treeListWithDisabledIds } from '@/utils/helper';
 
 const emit = defineEmits(['cancel', 'success']);
 
@@ -128,7 +128,7 @@ watch(
               <th class="py-2 px-2">№</th>
               <th class="py-2 px-2">{{ $t('date') }}</th>
               <th class="py-2 px-2">{{ $t('documentNumber') }}</th>
-              <!-- <th class="py-2 px-2">{{ $t('candidate') }}</th> -->
+              <th class="py-2 px-2">{{ $t('candidate') }}</th>
               <th class="py-2 px-2">{{ $t('laboratoryTestName') }}</th>
               <th class="py-2 px-2">{{ $t('price') }}</th>
               <th class="py-2 px-2">{{ $t('qty') }}</th>
@@ -141,12 +141,12 @@ watch(
               <td class="py-2 px-2">{{ index + 1 }}</td>
               <td class="py-2 px-2">{{ item?.createDate }}</td>
               <td class="py-2 px-2">{{ item?.documentNumber }}</td>
-              <!-- <td class="py-2 px-2">{{ item?.candidateFullName }}</td> -->
+              <td class="py-2 px-2">{{ item?.candidateFullName }}</td>
               <td class="py-2 px-2">{{ item?.laboratoryTestName }}</td>
-              <td class="py-2 px-2">{{ item?.price }}</td>
-              <td class="py-2 px-2">{{ item?.qty }}</td>
-              <td class="py-2 px-2">{{ item?.remaining }}</td>
-              <td class="py-2 px-2">{{ item?.totalPrice }}</td>
+              <td class="py-2 px-2">{{ formatNumberWithSpaces(item?.price) }}</td>
+              <td class="py-2 px-2">{{ formatNumberWithSpaces(item?.qty) }}</td>
+              <td class="py-2 px-2">{{ formatNumberWithSpaces(item?.remaining) }}</td>
+              <td class="py-2 px-2">{{ formatNumberWithSpaces(item?.totalPrice) }}</td>
             </tr>
           </tbody>
         </table>

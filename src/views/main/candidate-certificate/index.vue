@@ -114,8 +114,8 @@ const print = (item) => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
-          :pagination="false" bordered :single-line="false" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" />
       </div>
 
       <div class="mt-20px flex justify-end">

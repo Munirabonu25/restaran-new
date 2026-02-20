@@ -21,6 +21,8 @@ const isOpen = ref(false)
 
 const search = ref({
   value: '',
+  minAge: null,
+  maxAge: null,
   departmentId: null,
   contractorId: props.contractorId || null,
 })
@@ -159,7 +161,7 @@ const viewItem = item => {
 
 <template>
   <NSpace vertical :size="16">
-    <filters :search="search" :hiddenContractor="props.contractorId" />
+    <filters :search="search" :hiddenContractor="props.contractorId" showAgeFilter />
 
     <NCard class="card-wrapper sm:flex-1-hidden" body-class="ht50">
       <template #header>

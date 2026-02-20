@@ -117,10 +117,10 @@ export const useTable = <A extends NaiveUI.TableApiFn>(config: NaiveUI.NaiveTabl
 
   const pagination: PaginationProps = reactive({
     page: 1,
-    pageSize: 10,
+    pageSize: 50,
     showSizePicker: true,
     itemCount: 0,
-    pageSizes: [10, 15, 20, 25, 30],
+    pageSizes: [10, 15, 20, 25, 30, 40, 50, 100],
     onUpdatePage: async (page: number) => {
       pagination.page = page;
 

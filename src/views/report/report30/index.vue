@@ -43,10 +43,7 @@ const {
     };
   },
   showTotal: true,
-  apiParams: {
-    current: 1,
-    size: 50
-  },
+
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
 
@@ -123,6 +120,14 @@ const getDepartmentList = async () => {
   }
 }
 
+const reportColumns = [
+  { title: 'initialRemaining', countKey: 'initialRemaining', amountKey: 'totalInitialAmount' },
+  { title: 'incomeForThePeriod', countKey: 'incomeCount', amountKey: 'totalIncomeAmount' },
+  { title: 'salesForThePeriod', countKey: 'expandableCount', amountKey: 'totalExpandableAmount' },
+  { title: 'otherExpenses', countKey: 'writeOfCount', amountKey: 'totalWriteOfAmount' },
+  { title: 'endingBalance', countKey: 'finalRemaining', amountKey: 'totalFinalAmount' }
+]
+
 onMounted(() => {
   getDepartmentList()
 })
@@ -168,24 +173,16 @@ onMounted(() => {
             <tr>
               <th rowspan="2">{{ $t('index') }}</th>
               <th rowspan="2" class="!text-start">{{ $t('name') }}</th>
-              <th rowspan="2">{{ $t('price') }}</th>
-              <th colspan="2">{{ $t('initialRemaining') }}</th>
-              <th colspan="2">{{ $t('incomeForThePeriod') }}</th>
-              <th colspan="2">{{ $t('salesForThePeriod') }}</th>
-              <th colspan="2">{{ $t('otherExpenses') }}</th>
-              <th colspan="2">{{ $t('endingBalance') }}</th>
+              <th v-if="$can('send-laboratory')" rowspan="2">{{ $t('price') }}</th>
+              <th v-for="col in reportColumns" :key="col.title" :colspan="$can('send-laboratory') ? 2 : 1">
+                {{ $t(col.title) }}
+              </th>
             </tr>
             <tr>
-              <th>{{ $t('count') }}</th>
-              <th>{{ $t('summ') }}</th>
-              <th>{{ $t('count') }}</th>
-              <th>{{ $t('summ') }}</th>
-              <th>{{ $t('count') }}</th>
-              <th>{{ $t('summ') }}</th>
-              <th>{{ $t('count') }}</th>
-              <th>{{ $t('summ') }}</th>
-              <th>{{ $t('count') }}</th>
-              <th>{{ $t('summ') }}</th>
+              <template v-for="col in reportColumns" :key="col.title">
+                <th>{{ $t('count') }}</th>
+                <th v-if="$can('send-laboratory')">{{ $t('summ') }}</th>
+              </template>
             </tr>
           </thead>
 
@@ -197,22 +194,12 @@ onMounted(() => {
                   {{ item?.name }}
                 </div>
               </td>
-              <td>{{ formatNumberWithSpaces(item?.price || 0) }}</td>
+              <td v-if="$can('send-laboratory')">{{ formatNumberWithSpaces(item?.price || 0) }}</td>
 
-              <td>{{ formatNumberWithSpaces(item?.initialRemaining || 0) }}</td>
-              <td>{{ formatNumberWithSpaces(item?.totalInitialAmount || 0) }}</td>
-
-              <td>{{ formatNumberWithSpaces(item?.incomeCount || 0) }}</td>
-              <td>{{ formatNumberWithSpaces(item?.totalIncomeAmount || 0) }}</td>
-
-              <td>{{ formatNumberWithSpaces(item?.expandableCount || 0) }}</td>
-              <td>{{ formatNumberWithSpaces(item?.totalExpandableAmount || 0) }}</td>
-
-              <td>{{ formatNumberWithSpaces(item?.writeOfCount || 0) }}</td>
-              <td>{{ formatNumberWithSpaces(item?.totalWriteOfAmount || 0) }}</td>
-
-              <td>{{ formatNumberWithSpaces(item?.finalRemaining || 0) }}</td>
-              <td>{{ formatNumberWithSpaces(item?.totalFinalAmount || 0) }}</td>
+              <template v-for="col in reportColumns" :key="col.title">
+                <td>{{ formatNumberWithSpaces(item?.[col.countKey] || 0) }}</td>
+                <td v-if="$can('send-laboratory')">{{ formatNumberWithSpaces(item?.[col.amountKey] || 0) }}</td>
+              </template>
             </tr>
           </tbody>
         </n-table>
