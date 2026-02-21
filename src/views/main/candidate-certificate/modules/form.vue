@@ -295,6 +295,16 @@ watch(
             </div>
           </div>
         </div>
+
+        <div>
+          <h3 class="font-semibold">
+            {{ $t('comment') }}
+          </h3>
+
+          <div class="text-sm text-gray-300">
+            {{ usageData?.comment || $t('noComment') }}
+          </div>
+        </div>
       </div>
       <div class="col-span-12 border" />
       <template v-if="is86">
