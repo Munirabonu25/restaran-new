@@ -301,7 +301,7 @@ watch(
             {{ $t('comment') }}
           </h3>
 
-          <div class="text-sm text-gray-300">
+          <div class="text-sm text-warning">
             {{ usageData?.comment || $t('noComment') }}
           </div>
         </div>
