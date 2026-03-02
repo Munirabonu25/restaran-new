@@ -13,3 +13,8 @@ html {
   overflow-x: hidden;
   color: rgb(var(--base-text-color));
 }
+
+.n-card-header,
+.n-card__content {
+  padding: 10px !important;
+}

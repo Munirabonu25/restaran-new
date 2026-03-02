@@ -21,7 +21,7 @@ const getHtml = ({ usageData, qrBase64 }) => {
     }
 
     body {
-      margin: 0;
+      margin: 14px 0 0 14px;
       background: #fff;
       width: 90mm;
       height: 120mm;
