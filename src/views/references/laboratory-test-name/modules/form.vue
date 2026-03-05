@@ -237,6 +237,25 @@ const getDepartmentList = async () => {
   }
 }
 
+const getFilteredDepartmentList = (currentIndex) => {
+  const selectedIds = form.value.laboratoryTestConclusions.reduce((acc, curr, index) => {
+    if (index !== currentIndex && curr.departmentIds?.length) {
+      acc.push(...curr.departmentIds);
+    }
+    return acc;
+  }, []);
+
+  const disableItems = (items) => {
+    return items?.map(item => ({
+      ...item,
+      disabled: selectedIds.includes(item.id),
+      ...(item.children && Array.isArray(item.children) ? { children: disableItems(item.children) } : {})
+    }));
+  };
+
+  return disableItems(departmentList.value);
+};
+
 watch(
   [item, isOpen],
   () => {
@@ -370,7 +389,7 @@ watch(
                 <td>{{ index + 1 }}</td>
                 <td>
                   <CTreeSelect multiple v-model:value="item.departmentIds" :disabled="loading"
-                    class="col-span-12 md:col-span-4" :options="departmentList" :schema="v$.laboratoryTestConclusions.$each.$response.$data[index].departmentIds"
+                    class="col-span-12 md:col-span-4" :options="getFilteredDepartmentList(index)" :schema="v$.laboratoryTestConclusions.$each.$response.$data[index].departmentIds"
                     :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
                 </td>
                 <td>

@@ -5,12 +5,15 @@ import { onMounted, ref } from 'vue';
 import { computed } from 'vue';
 import { AttachmentService } from '@/services/main/attachment.service'
 import { getSelectLabel } from '@/utils/helper';
+import { TokenService } from '@/services/token.service';
+import { assetURL } from '@/enum';
 
 const router = useRouter()
 const route = useRoute()
 
 let baseUrl = import.meta.env.VITE_SERVICE_BASE_URL;
 
+const departmentId = ref(TokenService.getDepartmentId())
 const usageData = ref(null)
 
 const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
@@ -37,7 +40,14 @@ const getUsageService = async () => {
   try {
     const { data: response } = await CandidateService.getUsageService(route?.params?.id);
 
-    usageData.value = response.data;
+    usageData.value = {
+      ...response.data,
+      laboratoryTests: response.data?.laboratoryTests?.map(item => ({
+        ...item,
+        laboratoryTestConclusion: departmentId.value ? item.laboratoryTestConclusions?.find(foo => foo.departmentIds.includes(departmentId.value)) : item.laboratoryTestConclusions?.[0]
+      }))
+    };
+    console.log(usageData.value);
   } catch (error) {
     console.log(error);
 
@@ -191,7 +201,14 @@ onMounted(() => {
                   <tr v-for="(item, index) in usageData?.laboratoryTests" :key="index">
                     <td>{{ item?.labTestName }}</td>
                     <td></td>
-                    <td></td>
+                    <td>
+                      <div class="flex flex-row justify-between" v-if="item?.laboratoryTestConclusion">
+                        {{ item?.laboratoryTestConclusion?.comment }}
+                        <img v-if="item?.laboratoryTestConclusion?.attachment"
+                          :src="`${assetURL}${item?.laboratoryTestConclusion?.attachment?.url}`" alt=""
+                          class="w-[50px] h-[38px]">
+                      </div>
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -251,6 +268,11 @@ onMounted(() => {
     text-align: left;
     vertical-align: middle;
     color: #000;
+  }
+
+  td:nth-child(3) {
+    padding: 2px;
+    font-size: 12px;
   }
 
   th {

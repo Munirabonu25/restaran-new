@@ -6,3 +6,5 @@ export enum SetupStoreId {
   Tab = 'tab-store',
   Menu = 'menu-store'
 }
+
+export const assetURL = import.meta.env.VITE_ASSET_URL

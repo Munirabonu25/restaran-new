@@ -3,6 +3,7 @@ import { ref, watch, computed } from 'vue'
 import { NUpload, NUploadDragger, NImage, NIcon, NButton, NModal, useMessage } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import SvgIcon from '../custom/svg-icon.vue'
+import { assetURL } from '@/enum';
 
 const props = withDefaults(
   defineProps<{
@@ -59,7 +60,7 @@ watch(
     } else if (typeof val === 'string') {
       preview.value = val.startsWith('http')
         ? val
-        : `${import.meta.env.VITE_ASSET_URL || ''}${val}`
+        : `${assetURL}${val}`
     } else if (val instanceof File) {
       preview.value = URL.createObjectURL(val)
     } else {
