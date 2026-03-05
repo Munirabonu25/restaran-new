@@ -4,6 +4,7 @@ import { helpers, required, requiredIf } from '@vuelidate/validators';
 import useVuelidate from '@vuelidate/core';
 import { LaboratoryTestNameService } from '@/services/main/laboratory-test-name.service';
 import { LaboratoryAnswerService } from '@/services/main/laboratory-answer.service';
+import { DepartmentService } from '@/services/main/department.service';
 import { ItemService } from '@/services/main/item.service';
 import { $t } from '@/locales';
 import { jsonClone } from '~/packages/utils/src';
@@ -24,6 +25,8 @@ const { item, isOpen } = toRefs(props);
 
 const laboratoryTypeList = [{ id: 'BACTERIOLOGICAL', name: 'BACTERIOLOGICAL' }, { id: 'CLINICAL', name: 'CLINICAL' }]
 const laboratoryAnswerList = ref([])
+const activeTab = ref('basicInfo')
+const departmentList = ref([])
 const loading = ref(false);
 const itemList = ref([])
 
@@ -35,9 +38,9 @@ const initialValue = {
   applicableGender: '',
   forLaboratory: false,
 
-  laboratoryAnswerIds: [],
-
   expendableItems: [],
+  laboratoryAnswerIds: [],
+  laboratoryTestConclusions: [],
 
   status: "ACTIVE",
 };
@@ -45,6 +48,8 @@ const initialValue = {
 const form = ref(jsonClone(initialValue));
 
 const rules = {
+  base64: {},
+  comment: {},
   name: { required },
   price: { required },
   orderNumber: { required },
@@ -53,11 +58,17 @@ const rules = {
   laboratoryType: {
     required: requiredIf(() => form.value.forLaboratory)
   },
-
   expendableItems: {
     $each: helpers.forEach({
       amount: { required },
       itemId: { required },
+    })
+  },
+  laboratoryTestConclusions: {
+    $each: helpers.forEach({
+      base64: { required },
+      comment: { required },
+      departmentIds: { required },
     })
   }
 };
@@ -71,6 +82,8 @@ const validate = async () => {
 const setDefault = () => {
   form.value = jsonClone(initialValue);
 
+  activeTab.value = 'basicInfo'
+
   v$.value.$reset();
 };
 
@@ -83,6 +96,18 @@ const addItem = () => {
 
 const removeItem = (index) => {
   form.value.expendableItems.splice(index, 1)
+}
+
+const addSign = () => {
+  form.value.laboratoryTestConclusions.push({
+    comment: '',
+    base64: null,
+    departmentIds: [],
+  })
+}
+
+const removeSign = (index) => {
+  form.value.laboratoryTestConclusions.splice(index, 1)
 }
 
 const cancel = () => {
@@ -129,11 +154,17 @@ const getUpdatingItem = async id => {
     form.value.id = updateItem?.id;
     form.value.name = updateItem?.name || '';
     form.value.price = updateItem?.price || '';
+    form.value.comment = updateItem?.comment || '';
     form.value.orderNumber = +updateItem?.orderNumber || '';
+    form.value.base64 = updateItem?.attachment?.url || null;
     form.value.forLaboratory = updateItem?.forLaboratory || false;
     form.value.laboratoryType = updateItem?.laboratoryType || null;
     form.value.applicableGender = updateItem?.applicableGender || '';
     form.value.laboratoryAnswerIds = updateItem?.laboratoryAnswers?.map(item => item?.id);
+    form.value.laboratoryTestConclusions = updateItem?.laboratoryTestConclusions?.map(item => ({
+      ...item,
+      base64: item?.attachment?.url || null,
+    }));
 
     form.value.expendableItems = updateItem?.expendableItems?.map(expendable => ({ ...expendable, itemId: expendable?.item?.id || null, amount: expendable?.amount || '' })) || []
 
@@ -186,6 +217,26 @@ const getLaboratoryAnswerList = async () => {
   }
 }
 
+const getDepartmentList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: ''
+      }
+    }
+
+    const { data: response } = await DepartmentService.list(payload);
+
+    departmentList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
 watch(
   [item, isOpen],
   () => {
@@ -198,6 +249,7 @@ watch(
 
       getItemList()
       getLaboratoryAnswerList()
+      getDepartmentList()
     }
   },
   { immediate: true }
@@ -205,88 +257,154 @@ watch(
 </script>
 
 <template>
-  <NModal class="w-4xl" :title="$t(item ? 'update-laboratoryTestName' : 'add-laboratoryTestName')" :show="isOpen"
+  <NModal class="w-6xl" :title="$t(item ? 'update-laboratoryTestName' : 'add-laboratoryTestName')" :show="isOpen"
     preset="card" @close="cancel">
     <div class="grid grid-cols-12 gap-2">
-      <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')"
-        :schema="v$.name" />
-      <div class="col-span-12 md:col-span-6">
-        <label for="applicableGender">
-          {{ $t('gender') }}
+      <n-tabs v-model:value="activeTab" type="segment" animated class="col-span-12">
+        <n-tab name="basicInfo">
+          {{ $t('basicInfo') }}
+        </n-tab>
+        <n-tab name="signInfo">
+          {{ $t('signInfo') }}
+        </n-tab>
+      </n-tabs>
 
-          <n-radio-group v-model:value="form.applicableGender" name="gender" class="flex gap-4 mt-2">
-            <n-radio value="MALE">{{ $t('male') }}</n-radio>
-            <n-radio value="FEMALE">{{ $t('female') }}</n-radio>
-            <n-radio value="BOTH">{{ $t('both') }}</n-radio>
-          </n-radio-group>
-        </label>
-        <p v-if="v$.applicableGender.$error" class="mt-[2px] text-sm text-error">
-          {{ $t('error.empty') }}
-        </p>
-      </div>
-      <CInputNumber v-model:value="form.orderNumber" :disabled="loading" class="col-span-12 md:col-span-6"
-        :label="$t('orderNumber')" :schema="v$.orderNumber" />
-      <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12 md:col-span-6"
-        :label="$t('price')" :schema="v$.price" />
+      <template v-if="activeTab === 'basicInfo'">
+        <CInput v-model:value="form.name" :disabled="loading" class="col-span-12 md:col-span-6" :label="$t('name')"
+          :schema="v$.name" />
+        <div class="col-span-12 md:col-span-6">
+          <label for="applicableGender">
+            {{ $t('gender') }}
 
-      <CSelect v-if="form.forLaboratory" v-model:value="form.laboratoryType" :disabled="loading"
-        class="col-span-12 md:col-span-6" :label="$t('laboratoryType')" :options="laboratoryTypeList"
-        :schema="v$.laboratoryType" :render-label="item => $t(`${item?.name}`)" value-field="id" />
+            <n-radio-group v-model:value="form.applicableGender" name="gender" class="flex gap-4 mt-2">
+              <n-radio value="MALE">{{ $t('male') }}</n-radio>
+              <n-radio value="FEMALE">{{ $t('female') }}</n-radio>
+              <n-radio value="BOTH">{{ $t('both') }}</n-radio>
+            </n-radio-group>
+          </label>
+          <p v-if="v$.applicableGender.$error" class="mt-[2px] text-sm text-error">
+            {{ $t('error.empty') }}
+          </p>
+        </div>
+        <CInputNumber v-model:value="form.orderNumber" :disabled="loading" class="col-span-12 md:col-span-6"
+          :label="$t('orderNumber')" :schema="v$.orderNumber" />
+        <CInputNumber v-model:value="form.price" :disabled="loading" class="col-span-12 md:col-span-6"
+          :label="$t('price')" :schema="v$.price" />
 
-      <div class="col-span-12 md:col-span-6 flex items-center">
-        <n-checkbox v-model:checked="form.forLaboratory">
-          {{ $t('forLaboratory') }}
-        </n-checkbox>
-      </div>
+        <CSelect v-if="form.forLaboratory" v-model:value="form.laboratoryType" :disabled="loading"
+          class="col-span-12 md:col-span-6" :label="$t('laboratoryType')" :options="laboratoryTypeList"
+          :schema="v$.laboratoryType" :render-label="item => $t(`${item?.name}`)" value-field="id" />
 
-      <CSelect v-model:value="form.laboratoryAnswerIds" :disabled="loading" class="col-span-12"
-        :label="$t('laboratoryAnswer')" :options="laboratoryAnswerList" :schema="v$.laboratoryAnswerIds"
-        :render-label="item => item?.name" multiple value-field="id" />
+        <div class="col-span-12 md:col-span-6 flex items-center">
+          <n-checkbox v-model:checked="form.forLaboratory">
+            {{ $t('forLaboratory') }}
+          </n-checkbox>
+        </div>
 
-      <n-table :single-line="false" class="col-span-12">
-        <thead>
-          <tr>
-            <th>№</th>
-            <th>{{ $t('item') }}</th>
-            <th>{{ $t('itemUnit') }}</th>
-            <th>{{ $t('count') }}</th>
-            <th style="text-align: center;">{{ $t('actions') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <template v-if="form.expendableItems?.length">
-            <tr v-for="(item, index) in form.expendableItems" :key="index">
-              <td>{{ index + 1 }}</td>
-              <td>
-                <CSelect v-model:value="item.itemId" :disabled="loading" :placeholder="$t('item')" :options="itemList"
-                  :schema="v$.expendableItems.$each.$response.$data[index].itemId" :render-label="item => item?.name"
-                  value-field="id" :error-text="false" />
-              </td>
-              <td>
-                {{itemList?.find(i => i.id === item.itemId)?.itemUnit?.name}}
-              </td>
-              <td>
-                <CInputNumber v-model:value="item.amount" :disabled="loading" :placeholder="$t('amount')"
-                  :schema="v$.expendableItems.$each.$response.$data[index].amount" :error-text="false" />
-              </td>
-              <td class="flex flex-row justify-center">
-                <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
-                <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)" />
-              </td>
-            </tr>
-          </template>
-          <template v-else>
+        <CSelect v-model:value="form.laboratoryAnswerIds" :disabled="loading" class="col-span-12"
+          :label="$t('laboratoryAnswer')" :options="laboratoryAnswerList" :schema="v$.laboratoryAnswerIds"
+          :render-label="item => item?.name" multiple value-field="id" />
+
+        <div class="col-span-12 overflow-x-auto">
+          <n-table :single-line="false" size="small">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th style="min-width: 200px;">{{ $t('item') }}</th>
+                <th style="min-width: 200px;">{{ $t('itemUnit') }}</th>
+                <th style="min-width: 200px;">{{ $t('count') }}</th>
+                <th style="text-align: center; min-width: 100px;">{{ $t('actions') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template v-if="form.expendableItems?.length">
+                <tr v-for="(item, index) in form.expendableItems" :key="index">
+                  <td>{{ index + 1 }}</td>
+                  <td>
+                    <CSelect v-model:value="item.itemId" :disabled="loading" :placeholder="$t('item')"
+                      :options="itemList" :schema="v$.expendableItems.$each.$response.$data[index].itemId"
+                      :render-label="item => item?.name" value-field="id" :error-text="false" />
+                  </td>
+                  <td>
+                    {{itemList?.find(i => i.id === item.itemId)?.itemUnit?.name}}
+                  </td>
+                  <td>
+                    <CInputNumber v-model:value="item.amount" :disabled="loading" :placeholder="$t('amount')"
+                      :schema="v$.expendableItems.$each.$response.$data[index].amount" :error-text="false" />
+                  </td>
+                  <td class="flex flex-row justify-center">
+                    <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addItem()" />
+                    <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeItem(index)" />
+                  </td>
+                </tr>
+              </template>
+              <template v-else>
+                <tr>
+                  <td colspan="100">
+                    <NButton class="w-full" size="medium" strong secondary type="primary" :loading="loading"
+                      @click="addItem">
+                      {{ $t('addItem') }}
+                    </NButton>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </n-table>
+        </div>
+      </template>
+
+      <div v-else class="col-span-12 overflow-x-auto">
+        <n-table :single-line="false" size="small">
+          <thead>
             <tr>
-              <td colspan="100">
-                <NButton class="w-full" size="medium" strong secondary type="primary" :loading="loading"
-                  @click="addItem">
-                  {{ $t('addItem') }}
-                </NButton>
-              </td>
+              <th>№</th>
+              <th style="width: 30%; min-width: 200px;">{{ $t('department') }}</th>
+              <th style="width: 30%; min-width: 200px;">{{ $t('signImg') }}</th>
+              <th style="width: 30%; min-width: 200px;">{{ $t('comment') }}</th>
+              <th style="text-align: center; width: 10%; min-width: 100px;">{{ $t('actions') }}</th>
             </tr>
-          </template>
-        </tbody>
-      </n-table>
+          </thead>
+          <tbody>
+            <template v-if="form.laboratoryTestConclusions?.length">
+              <tr v-for="(item, index) in form.laboratoryTestConclusions" :key="index">
+                <td>{{ index + 1 }}</td>
+                <td>
+                  <CTreeSelect multiple v-model:value="item.departmentIds" :disabled="loading"
+                    class="col-span-12 md:col-span-4" :options="departmentList" :schema="v$.laboratoryTestConclusions.$each.$response.$data[index].departmentIds"
+                    :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
+                </td>
+                <td>
+                  <CUploadImage v-model="item.base64" :errorText="false"
+                    :schema="v$.laboratoryTestConclusions.$each.$response.$data[index].base64" :max-size="204800"
+                    class="col-span-12 md:col-span-4" />
+                  <!-- helper-text="*.jpeg, *.jpg, *.png (max 200KB)"  -->
+                </td>
+                <td>
+                  <CInput v-model:value="item.comment" :errorText="false" :disabled="loading"
+                    :placeholder="$t('comment')"
+                    :schema="v$.laboratoryTestConclusions.$each.$response.$data[index].comment" type="textarea" />
+                </td>
+                <td>
+                  <div class="flex flex-row justify-center items-center">
+                    <ButtonIcon icon="tabler:plus" icon-class="!text-primary" @click="addSign()" />
+                    <ButtonIcon icon="tabler:minus" icon-class="!text-error" @click="removeSign(index)" />
+                  </div>
+                </td>
+              </tr>
+            </template>
+            <template v-else>
+              <tr>
+                <td colspan="100">
+                  <NButton class="w-full" size="medium" strong secondary type="primary" :loading="loading"
+                    @click="addSign">
+                    {{ $t('addSign') }}
+                  </NButton>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </n-table>
+      </div>
     </div>
     <template #footer>
       <div class="flex flex-row justify-end space-x-2">

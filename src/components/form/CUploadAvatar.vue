@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue'
-import { NUpload, NUploadDragger, NImage, NIcon, useMessage } from 'naive-ui'
+import { NUpload, NUploadDragger, NImage, NIcon, NButton, NModal, useMessage } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import SvgIcon from '../custom/svg-icon.vue'
 
@@ -34,6 +34,22 @@ const emits = defineEmits<{
 const { t } = useI18n()
 const message = useMessage()
 const preview = ref<string>('')
+const showPreview = ref(false)
+
+const handleDelete = () => {
+  emits('update:modelValue', null)
+  preview.value = ''
+}
+
+const handleDownload = () => {
+  if (!preview.value) return
+  const link = document.createElement('a')
+  link.href = preview.value
+  link.download = props.modelValue instanceof File ? props.modelValue.name : 'downloaded_image'
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+}
 
 watch(
   () => props.modelValue,
@@ -89,13 +105,35 @@ const handleUpload = async ({ file }: any) => {
       <NUploadDragger>
         <div class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-md">
           <template v-if="hasFile">
-            <NImage :src="preview" alt="avatar" object-fit="cover" width="100%" height="100%" class="rounded-md" />
+            <NImage :src="preview" alt="avatar" object-fit="cover" width="100%" height="100%" class="rounded-md" preview-disabled />
             <div
-              class="upload-box-photo absolute inset-0 flex flex-col items-center justify-center bg-black/40 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-              <NIcon size="32">
-                <SvgIcon icon="solar:camera-add-bold" />
-              </NIcon>
-              <span class="text-xs mt-1">{{ t('update-photo') }}</span>
+              class="upload-box-photo absolute inset-0 flex flex-col items-center justify-center bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+
+              <div class="pointer-events-none flex flex-col items-center justify-center mb-3">
+                <NIcon size="32">
+                  <SvgIcon icon="solar:camera-add-bold" />
+                </NIcon>
+                <span class="text-xs mt-1">{{ t('update-photo') }}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <NButton circle size="small" type="info" @click.stop="showPreview = true" title="View">
+                  <template #icon>
+                    <NIcon><SvgIcon icon="solar:eye-bold" /></NIcon>
+                  </template>
+                </NButton>
+                <NButton circle size="small" type="success" @click.stop="handleDownload" title="Download">
+                  <template #icon>
+                    <NIcon><SvgIcon icon="solar:download-bold" /></NIcon>
+                  </template>
+                </NButton>
+                <NButton circle size="small" type="error" @click.stop="handleDelete" title="Delete">
+                  <template #icon>
+                    <NIcon><SvgIcon icon="solar:trash-bin-trash-bold" /></NIcon>
+                  </template>
+                </NButton>
+              </div>
+
             </div>
           </template>
 
@@ -122,6 +160,12 @@ const handleUpload = async ({ file }: any) => {
       :class="[size === 'small' ? 'text-xs' : '']">
       {{ $t('error.empty') }}
     </p>
+
+    <NModal v-model:show="showPreview">
+      <div class="flex items-center justify-center outline-none">
+        <img :src="preview" class="max-w-[90vw] max-h-[90vh] object-contain rounded-md shadow-lg bg-white dark:bg-gray-800" />
+      </div>
+    </NModal>
   </div>
 </template>
 
