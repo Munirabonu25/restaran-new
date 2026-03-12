@@ -16,7 +16,6 @@ declare module 'vue' {
     CInput: typeof import('./../components/form/CInput.vue')['default']
     CInputNumber: typeof import('./../components/form/CInputNumber.vue')['default']
     ConfirmationModal: typeof import('./../components/custom/confirmation-modal.vue')['default']
-    copy: typeof import('./../components/form/CUploadAvatar copy.vue')['default']
     CountTo: typeof import('./../components/custom/count-to.vue')['default']
     CSelect: typeof import('./../components/form/CSelect.vue')['default']
     CSignatureMobileButton: typeof import('./../components/form/CSignatureMobileButton.vue')['default']

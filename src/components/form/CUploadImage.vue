@@ -106,24 +106,25 @@ const handleUpload = async ({ file }: any) => {
       <NUploadDragger>
         <div class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-md">
           <template v-if="hasFile">
-            <NImage :src="preview" alt="image" object-fit="cover" width="100%" height="100%" class="rounded-md" preview-disabled />
+            <NImage :src="preview" alt="image" object-fit="cover" width="100%" height="100%" class="rounded-md"
+              preview-disabled />
             <div
               class="upload-box-photo absolute inset-0 flex flex-col items-center justify-center bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity">
 
               <div class="flex items-center gap-2">
-                <NButton circle size="small" type="info" @click.stop="showPreview = true" title="View">
+                <NButton circle size="small" type="info" @click.stop="showPreview = true" :title="$t('view')">
                   <template #icon>
-                    <NIcon><SvgIcon icon="solar:eye-bold" /></NIcon>
+                    <SvgIcon icon="solar:eye-bold" class="!text-white" />
                   </template>
                 </NButton>
-                <NButton circle size="small" type="success" @click.stop="handleDownload" title="Download">
+                <NButton circle size="small" type="success" @click.stop="handleDownload" :title="$t('download')">
                   <template #icon>
-                    <NIcon><SvgIcon icon="solar:download-bold" /></NIcon>
+                    <SvgIcon icon="solar:download-bold" class="!text-white" />
                   </template>
                 </NButton>
-                <NButton circle size="small" type="error" @click.stop="handleDelete" title="Delete">
+                <NButton circle size="small" type="error" @click.stop="handleDelete" :title="$t('delete')">
                   <template #icon>
-                    <NIcon><SvgIcon icon="solar:trash-bin-trash-bold" /></NIcon>
+                    <SvgIcon icon="solar:trash-bin-trash-bold" class="!text-white" />
                   </template>
                 </NButton>
               </div>
@@ -157,7 +158,8 @@ const handleUpload = async ({ file }: any) => {
 
     <NModal v-model:show="showPreview">
       <div class="flex items-center justify-center outline-none">
-        <img :src="preview" class="max-w-[90vw] max-h-[90vh] object-contain rounded-md shadow-lg bg-white dark:bg-gray-800" />
+        <img :src="preview"
+          class="max-w-[90vw] max-h-[90vh] object-contain rounded-md shadow-lg bg-white dark:bg-gray-800" />
       </div>
     </NModal>
   </div>
