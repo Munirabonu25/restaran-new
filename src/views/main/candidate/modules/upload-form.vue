@@ -38,8 +38,8 @@ const form = ref(jsonClone(initialValue));
 const is86 = computed(() => usageData.value?.serviceTypeCode === '86')
 
 const rules = {
-  comment: {},
   additionalFile: {},
+  comment: {required},
   medicalCertificate: { required },
   narcologyCertificate: {
     required: requiredIf(() => is86.value)

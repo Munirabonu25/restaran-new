@@ -6,8 +6,12 @@ import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
 import Filters from '../candidate/modules/filters.vue';
+import updateExpireDate from './modules/update-expire-date.vue';
 
 const router = useRouter()
+
+const updateExpireDateModal = ref(false)
+const activeItem = ref(null)
 
 const search = ref({
   value: '',
@@ -54,6 +58,7 @@ const {
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
     { key: 'certificateCreatedDate', title: $t('certificateCreatedDate'), minWidth: 100 },
+    { key: 'certificateExpireDate', title: $t('certificateExpireDate'), minWidth: 100 },
     {
       key: 'fullName', title: $t('fullName'), minWidth: 100,
       render(row) {
@@ -83,7 +88,19 @@ const {
           onClick: () => print(row)
         });
 
-        return [viewBtn];
+        const updatBtn = row?.medicalExaminationStatus === 'CERTIFICATE_ISSUED' && h(ButtonIcon, {
+          size: 'small',
+          icon: 'solar:pen-bold-duotone',
+          iconClass: '!text-info',
+          permission: 'update certificate-expire-date',
+          tooltipContent: $t('updateCertificateExpireDateBtn'),
+          onClick: () => {
+            activeItem.value = row
+            updateExpireDateModal.value = true
+          }
+        });
+
+        return [viewBtn, updatBtn];
       }
     }
   ]
@@ -92,6 +109,11 @@ const {
 watch(search.value, () => {
   pagination.onUpdatePage(1)
 })
+
+const successUpdateExpireDateForm = () => {
+  updateExpireDateModal.value = false
+  getData()
+}
 
 const print = (item) => {
   router.push(`/main/candidate-certificate/view/${item?.id}`)
@@ -126,6 +148,9 @@ const print = (item) => {
       </div>
     </NCard>
     <!-- </div> -->
+
+    <update-expire-date :service-id="activeItem?.id" :isOpen="updateExpireDateModal"
+      @cancel="updateExpireDateModal = false" @success="successUpdateExpireDateForm" />
   </NSpace>
 </template>
 

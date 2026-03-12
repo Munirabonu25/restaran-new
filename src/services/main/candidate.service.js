@@ -49,6 +49,9 @@ const CandidateService = {
   certificateIssued: (data) => {
     return api.post(`/candidate/certificate-issued`, data)
   },
+  updateExpireDate: (data) => {
+    return api.post(`/candidate-service-usage/update-expire-date`, data)
+  },
   serviceUsageByCashBox: (data) => {
     return api.post(`/candidate-service-usage/by-cash-box`, data)
   },
