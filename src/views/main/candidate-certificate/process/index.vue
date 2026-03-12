@@ -68,6 +68,12 @@ const {
     { key: 'candidate.birthDate', title: $t('birthDate'), minWidth: 100 },
     { key: 'candidate.address', title: $t('address'), minWidth: 100 },
     { key: 'serviceTypeName', title: $t('serviceName'), minWidth: 100 },
+    {
+      key: 'comment', title: $t('comment'), minWidth: 100,
+      render(row) {
+        return row?.comment || row?.promotionComment || ''
+      }
+    },
     // {
     //   key: 'laboratoryServiceType', title: $t('laboratoryServiceType'), minWidth: 100,
     //   render(row) {
