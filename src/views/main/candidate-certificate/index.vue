@@ -37,7 +37,7 @@ const {
       search: search.value
     }
 
-    const { data: response } = await CandidateService.serviceUsageList(payload);
+    const { data: response } = await CandidateService.listPreparedCertificate(payload);
 
     return {
       data: {

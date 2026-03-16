@@ -15,6 +15,7 @@ html {
 }
 
 .n-card-header,
-.n-card__content {
+.n-card__content,
+.n-card__footer {
   padding: 10px !important;
 }
