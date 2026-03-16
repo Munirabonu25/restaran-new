@@ -42,7 +42,7 @@ const {
       }
     }
 
-    const { data: response } = await CandidateService.serviceUsageList(payload);
+    const { data: response } = await CandidateService.serviceUsageListMedicalExamination(payload);
 
     return {
       data: {
@@ -50,7 +50,7 @@ const {
         total: response.data?.total,
         records: response.data?.list?.map(item => ({
           ...item,
-          laboratories: [...item?.laboratories, ...item?.laboratoryTests?.filter(item => item?.forLaboratory)]
+          laboratories: [...(item?.laboratories || []), ...item?.laboratoryTests?.filter(item => item?.forLaboratory)]
         })),
       }
     };

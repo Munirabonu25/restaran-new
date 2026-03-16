@@ -39,7 +39,7 @@ const {
       search: search.value
     }
 
-    const { data: response } = await CandidateService.serviceUsageList(payload);
+    const { data: response } = await CandidateService.listProcessCertificate(payload);
 
     return {
       data: {
