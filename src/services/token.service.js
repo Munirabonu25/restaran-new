@@ -100,18 +100,18 @@ const TokenService = {
   },
 
   removeLocale() {
-    localStg.remove(LOCALE_KEY);
+    localStorage.removeItem(LOCALE_KEY);
   },
   setLocale(lang) {
-    localStg.set(LOCALE_KEY, lang);
+    localStorage.setItem(LOCALE_KEY, lang);
   },
   getLocale() {
-    const locale = localStg.get(LOCALE_KEY);
+    const locale = localStorage.getItem(LOCALE_KEY);
 
     if (locale && locale !== 'undefined') {
       return locale;
     }
-    return 'lt';
+    return 'uz';
   },
 
   removeUserInfo() {
