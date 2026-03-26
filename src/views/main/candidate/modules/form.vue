@@ -44,6 +44,7 @@ const initialValue = {
   // position: '',
   firstName: '',
   birthDate: '',
+  workplace: '',
   parentName: '',
   phoneNumber: '',
   passportNumber: '',
@@ -64,6 +65,7 @@ const initialValue = {
 const form = ref(jsonClone(initialValue));
 
 const rules = {
+  workplace: {},
   photoBase64: {},
   pinfl: { required },
   gender: { required },
@@ -235,6 +237,7 @@ const setItem = (updateItem) => {
   form.value.address = updateItem?.address || '';
   // form.value.position = updateItem?.position || '';
   form.value.lastName = updateItem?.lastName || '';
+  form.value.workplace = updateItem?.workplace || '';
   form.value.firstName = updateItem?.firstName || '';
   form.value.birthDate = updateItem?.birthDate || '';
   form.value.parentName = updateItem?.parentName || '';
@@ -446,9 +449,12 @@ onMounted(() => {
           :options="genderList" :schema="v$.gender" :render-label="item => $t(`${item?.name}`)" value-field="id" />
         <CSelect v-model:value="form.contractor.id" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('BUYER')" :options="contractorList" :schema="v$.contractor.id" :render-label="item => item?.name"
-          value-field="id" />
+          value-field="id"
+          @update:value="form.workplace = contractorList.find(item => item.id === form.contractor.id)?.name" />
         <CInput v-model:value="form.address" :disabled="loading" class="col-span-12 md:col-span-4"
           :label="$t('address')" :schema="v$.address" />
+        <CInput v-model:value="form.workplace" :disabled="loading || form.contractor.id"
+          class="col-span-12 md:col-span-4" :label="$t('workplace')" :schema="v$.workplace" />
 
         <div class="col-span-12 border"></div>
 

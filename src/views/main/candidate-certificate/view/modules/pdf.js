@@ -338,7 +338,7 @@ const getHtmlOld = ({ usageData, qrBase64 }) => {
       </tr>
       <tr>
         <td>Иш / ўқиш жойи</td>
-        <td><div class="print-bg">${usageData?.candidate?.workplace || ""}</div></td>
+        <td><div class="print-bg">${usageData?.candidate?.contractor?.name || usageData?.candidate?.workplace || ""}</div></td>
       </tr>
       <tr>
         <td>Тиббий кўрик санаси</td>

@@ -173,7 +173,9 @@ onMounted(() => {
             </div>
             <div class="col-span-3 flex flex-col">
               <span>Иш/ўқиш жойи</span>
-              <span class="font-medium">{{ usageData?.candidate?.workplace }}</span>
+              <span class="font-medium">
+                {{ usageData?.candidate?.contractor?.name || usageData?.candidate?.workplace }}
+              </span>
             </div>
             <div v-if="is86" class="col-span-3 flex flex-col">
               <span>Категория</span>

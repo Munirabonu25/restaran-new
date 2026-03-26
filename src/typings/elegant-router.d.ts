@@ -20,7 +20,6 @@ declare module "@elegant-router/types" {
     "403": "/403";
     "404": "/404";
     "500": "/500";
-    "check": "/check/:id";
     "contractor": "/contractor";
     "contractor_buyer": "/contractor/buyer";
     "contractor_buyer_view": "/contractor/buyer/view/:id";
@@ -103,6 +102,7 @@ declare module "@elegant-router/types" {
     "warehouse_transfer_create": "/warehouse/transfer/create";
     "warehouse_transfer_update": "/warehouse/transfer/update/:id";
     "warehouse_transfer_view": "/warehouse/transfer/view/:id";
+    "check": "/check/:id";
   };
 
   /**
@@ -137,7 +137,6 @@ declare module "@elegant-router/types" {
     | "403"
     | "404"
     | "500"
-    | "check"
     | "contractor"
     | "document-setting"
     | "home"
@@ -150,6 +149,7 @@ declare module "@elegant-router/types" {
     | "report"
     | "sign"
     | "warehouse"
+    | "check"
   >;
 
   /**

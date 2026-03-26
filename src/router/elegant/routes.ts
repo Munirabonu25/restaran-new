@@ -40,17 +40,6 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
-    name: 'check',
-    path: '/check/:id',
-    component: 'layout.blank$view.check',
-    props: true,
-    meta: {
-      title: 'check',
-      constant: true,
-      i18nKey: 'check'
-    }
-  },
-  {
     name: 'contractor',
     path: '/contractor',
     component: 'layout.base',
@@ -890,5 +879,16 @@ export const generatedRoutes: GeneratedRoute[] = [
         ]
       }
     ]
+  },
+  {
+    name: 'check',
+    path: '/check/:id',
+    component: 'layout.blank$view.check',
+    props: true,
+    meta: {
+      title: 'check',
+      constant: true,
+      i18nKey: 'check'
+    }
   }
 ];
