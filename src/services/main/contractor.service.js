@@ -22,6 +22,12 @@ const ContractorService = {
   saldoContractorBalanceHistory: data => {
     return api.post(`/saldo/contractor-balance-history`, data)
   },
+  reconciliationActHistory: id => {
+    return api.get(`/contractor/reconciliation-act-history/${id}`)
+  },
+  reconciliationActView: data => {
+    return api.post(`/contractor/reconciliation-act-view`, data)
+  },
 }
 
 export { ContractorService }

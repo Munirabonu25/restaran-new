@@ -14,6 +14,29 @@ const activeTab = ref('candidates')
 const isOpen = ref(false);
 const data = ref(null)
 
+const tabs = [
+  {
+    name: 'candidates',
+    label: 'candidates',
+    icon: 'solar:users-group-two-rounded-bold-duotone',
+  },
+  {
+    name: 'history',
+    label: 'history',
+    icon: 'uim:history-alt',
+  },
+  {
+    name: 'act-view',
+    label: 'act-view',
+    icon: 'uim:history-alt',
+  },
+  {
+    name: 'act-history',
+    label: 'act-history',
+    icon: 'uim:history-alt',
+  },
+]
+
 const getData = async () => {
   try {
     const { data: response } = await ContractorService.get(route.params?.id)
@@ -54,7 +77,7 @@ onMounted(() => {
         </div>
       </template>
 
-      <div class="flex flex-col pb-5 -mx-5 border-b lg:flex-row border-slate-200/60 dark:border-darkmode-400">
+      <div class="flex flex-col pb-5 border-b lg:flex-row border-slate-200/60 dark:border-darkmode-400">
         <div class="flex items-center justify-center flex-1 px-5 lg:justify-start">
           <div class="relative flex-none w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 image-fit">
             <img alt="Tibbiy ko'rik" class="rounded-full"
@@ -72,7 +95,7 @@ onMounted(() => {
           </div>
         </div>
         <div
-          class="flex-1 px-5 pt-5 mt-6 border-t border-l border-r lg:mt-0 border-slate-200/60 dark:border-darkmode-400 lg:border-t-0 lg:pt-0">
+          class="flex-1 px-5 pt-5 mt-6 border-t border-l lg:mt-0 border-slate-200/60 dark:border-darkmode-400 lg:border-t-0 lg:pt-0">
           <div class="font-medium text-center lg:text-left lg:mt-3">
             {{ $t('details') }}
           </div>
@@ -94,14 +117,9 @@ onMounted(() => {
       </div>
 
       <n-tabs v-model:value="activeTab" type="line" animated>
-        <n-tab name="candidates">
-          <SvgIcon icon="solar:users-group-two-rounded-bold-duotone" class="w-6 h-6 mr-2"
-            :class="{ '!text-primary': activeTab === 'candidates' }" />
-          {{ $t('candidates') }}
-        </n-tab>
-        <n-tab name="history">
-          <SvgIcon icon="uim:history-alt" class="w-6 h-6 mr-2" :class="{ '!text-primary': activeTab === 'history' }" />
-          {{ $t('history') }}
+        <n-tab v-for="tab in tabs" :key="tab.name" :name="tab.name">
+          <SvgIcon :icon="tab.icon" class="w-6 h-6 mr-2" :class="{ '!text-primary': activeTab === tab.name }" />
+          {{ $t(tab.label) }}
         </n-tab>
       </n-tabs>
     </NCard>
