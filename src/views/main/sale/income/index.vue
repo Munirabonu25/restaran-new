@@ -12,7 +12,7 @@ import StatusTag from '@/components/custom/status-tag.vue';
 
 const router = useRouter()
 
-const cashBox = ref(JSON.parse(TokenService.getCashBox()))
+const cashBox = ref(TokenService.getCashBox())
 const activeTab = ref('list-pending')
 const departmentList = ref([])
 const contractorList = ref([]);

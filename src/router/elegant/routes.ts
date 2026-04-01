@@ -329,7 +329,7 @@ export const generatedRoutes: GeneratedRoute[] = [
             meta: {
               title: 'candidateCertificateView',
               i18nKey: 'candidateCertificateView'
-            },
+            }
           }
         ]
       },

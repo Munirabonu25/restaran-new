@@ -20,7 +20,7 @@ const route = useRoute()
 
 const serviceLicenseCategoryList = ref([{ id: 'A' }, { id: 'B', }, { id: 'C', }, { id: 'D', }, { id: 'E' }])
 const genderList = [{ id: 'MALE', name: 'MALE' }, { id: 'FEMALE', name: 'FEMALE' }]
-const cashBox = ref(JSON.parse(TokenService.getCashBox()))
+const cashBox = ref(TokenService.getCashBox())
 const laboratoryServiceTypeList = ref([]);
 const laboratoryTestNameList = ref([]);
 const distinctiveTraitsList = ref([]);

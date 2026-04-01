@@ -53,10 +53,10 @@ const TokenService = {
     localStg.remove(CASH_BOX_KEY);
   },
   getCashBox() {
-    return localStg.get(CASH_BOX_KEY);
+    return JSON.parse(localStg.get(CASH_BOX_KEY));
   },
   setCashBox(data) {
-    localStg.set(CASH_BOX_KEY, data);
+    localStg.set(CASH_BOX_KEY, JSON.stringify(data));
   },
 
   removeZetReportId() {

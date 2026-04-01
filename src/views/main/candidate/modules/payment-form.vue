@@ -28,7 +28,7 @@ const props = defineProps({
 
 const { serviceId, isOpen } = toRefs(props);
 
-const cashBox = ref(JSON.parse(TokenService.getCashBox()))
+const cashBox = ref(TokenService.getCashBox())
 const zetReportId = ref(TokenService.getZetReportId())
 const contractorList = ref([])
 const usageData = ref(null)

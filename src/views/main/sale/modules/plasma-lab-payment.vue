@@ -22,7 +22,7 @@ const props = defineProps({
 
 const { isOpen } = toRefs(props);
 
-const cashBox = ref(JSON.parse(TokenService.getCashBox()))
+const cashBox = ref(TokenService.getCashBox())
 const zetReportId = ref(TokenService.getZetReportId())
 const loading = ref(false);
 const canPay = ref(false);

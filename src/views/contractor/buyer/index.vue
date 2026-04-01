@@ -61,6 +61,7 @@ const {
     // { type: 'selection', width: 48 },
     { key: 'index', title: $t('index'), width: 64 },
     { key: 'name', title: $t('name'), minWidth: 100 },
+    { key: 'departmentName', title: $t('departmentName'), minWidth: 100 },
     { key: 'inn', title: $t('inn'), minWidth: 100 },
     { key: 'phoneNumber', title: $t('phoneNumber'), minWidth: 100 },
     { key: 'address', title: $t('address'), minWidth: 100 },

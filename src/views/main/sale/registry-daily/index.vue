@@ -8,7 +8,7 @@ import { TokenService } from '@/services/token.service';
 import { $t } from '@/locales';
 import ExcelJS from 'exceljs';
 
-const cashBox = ref(JSON.parse(TokenService.getCashBox()))
+const cashBox = ref(TokenService.getCashBox())
 
 const departmentList = ref([])
 const paymentList = ref([])

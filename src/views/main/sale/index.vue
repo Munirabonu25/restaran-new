@@ -11,7 +11,7 @@ import PlasmaLabPayment from './modules/plasma-lab-payment.vue';
 
 const router = useRouter()
 
-const cashBox = ref(JSON.parse(TokenService.getCashBox()))
+const cashBox = ref(TokenService.getCashBox())
 const loading = ref(false)
 const isOpen = ref(false)
 const data = ref(null)

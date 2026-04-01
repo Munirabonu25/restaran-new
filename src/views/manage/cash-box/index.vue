@@ -7,7 +7,7 @@ import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import CashBoxForm from './modules/form.vue';
 
-const activeItem = ref(null);
+const cashBox = ref(TokenService.getCashBox());
 const isOpen = ref(false);
 
 const search = ref({
@@ -64,12 +64,13 @@ const {
         const saveBtn = h(ButtonIcon, {
           size: 'small',
           icon: 'lets-icons:save-fill',
-          iconClass: '!text-success',
+          iconClass: cashBox.value?.id === row?.id ? '!text-success' : '!text-gray',
           // permission: 'update cash-box',
           tooltipContent: $t('saveBtn'),
           onClick: () => {
             window.$message?.success($t(`messages.saved`));
-            TokenService.setCashBox(JSON.stringify(row))
+            TokenService.setCashBox(row)
+            cashBox.value = row
           }
         });
 
@@ -159,9 +160,9 @@ const succesForm = () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000":loading="loading" :columns="columns" :data="data" :row-key="row => row.id" :pagination="false"
-          bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
-          @update:checked-row-keys="checkedRowKeys = $event" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys"
+          :row-props="getRowProps" @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 
       <div class="mt-20px flex justify-end">
