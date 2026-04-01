@@ -29,9 +29,12 @@ const loading = ref(false);
 
 const initialValue = {
   inn: '',
+  mfo: '',
+  oked: '',
   name: '',
   address: '',
   phoneNumber: '',
+  accountNumber: '',
   contractNumber: '',
   departmentId: null,
   organizationInformation: '',
@@ -43,11 +46,13 @@ const initialValue = {
 const form = ref(jsonClone(initialValue));
 
 const rules = {
+  mfo: {},
+  oked: {},
   inn: { required },
+  accountNumber: {},
   name: { required },
   address: { required },
   phoneNumber: { required },
-  departmentId: { required },
   contractNumber: { required },
   organizationInformation: { required },
   // contractorType: { required },
@@ -113,9 +118,12 @@ const getUpdatingItem = async id => {
 
     form.value.id = updateItem?.id;
     form.value.inn = updateItem?.inn || '';
+    form.value.mfo = updateItem?.mfo || '';
+    form.value.oked = updateItem?.oked || '';
     form.value.name = updateItem?.name || '';
     form.value.address = updateItem?.address || '';
     form.value.phoneNumber = updateItem?.phoneNumber || '';
+    form.value.accountNumber = updateItem?.accountNumber || '';
     form.value.departmentId = updateItem?.departmentId || null;
     form.value.contractNumber = updateItem?.contractNumber || '';
     form.value.organizationInformation = updateItem?.organizationInformation || '';
@@ -178,6 +186,10 @@ watch(
         value-field="id" />
       <CInput v-model:value="form.name" :disabled="loading" class="col-span-12" :label="$t('name')" :schema="v$.name" />
       <CInput v-model:value="form.inn" :disabled="loading" class="col-span-12" :label="$t('inn')" :schema="v$.inn" />
+      <CInput v-model:value="form.accountNumber" :disabled="loading" class="col-span-12" :label="$t('accountNumber')"
+        :schema="v$.accountNumber" />
+      <CInput v-model:value="form.mfo" :disabled="loading" class="col-span-12" :label="$t('mfo')" :schema="v$.mfo" />
+      <CInput v-model:value="form.oked" :disabled="loading" class="col-span-12" :label="$t('oked')" :schema="v$.oked" />
       <CInput v-model:value="form.phoneNumber" :disabled="loading" class="col-span-12" :label="$t('phoneNumber')"
         :schema="v$.phoneNumber" v-maska="'+998 ## ### ## ##'" />
       <CInput v-model:value="form.address" :disabled="loading" class="col-span-12" :label="$t('address')"

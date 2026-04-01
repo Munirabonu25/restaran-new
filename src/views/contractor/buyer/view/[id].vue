@@ -111,6 +111,24 @@ onMounted(() => {
                 {{ data?.organizationInformation || '---' }}
               </span>
             </div>
+
+            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-400 text-[15px]">
+              <SvgIcon icon="solar:bill-list-bold-duotone" class="w-5 h-5 text-primary flex-shrink-0" />
+              <span class="font-medium whitespace-nowrap">{{ $t('accountNumber') }}:</span>
+              <span class="truncate" :title="data?.accountNumber">{{ data?.accountNumber || '---' }}</span>
+            </div>
+
+            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-400 text-[15px]">
+              <SvgIcon icon="solar:bill-list-bold-duotone" class="w-5 h-5 text-primary flex-shrink-0" />
+              <span class="font-medium whitespace-nowrap">{{ $t('mfo') }}:</span>
+              <span class="truncate" :title="data?.mfo">{{ data?.mfo || '---' }}</span>
+            </div>
+
+            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-400 text-[15px]">
+              <SvgIcon icon="solar:bill-list-bold-duotone" class="w-5 h-5 text-primary flex-shrink-0" />
+              <span class="font-medium whitespace-nowrap">{{ $t('oked') }}:</span>
+              <span class="truncate" :title="data?.oked">{{ data?.oked || '---' }}</span>
+            </div>
           </div>
         </div>
 
