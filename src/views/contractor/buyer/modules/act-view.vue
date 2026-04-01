@@ -7,8 +7,8 @@ import { formatNumberWithSpaces } from '@/utils/helper';
 import ExcelJS from 'exceljs';
 
 const props = defineProps({
-  contractorId: {
-    type: String
+  contractor: {
+    type: Object
   },
 });
 
@@ -18,7 +18,7 @@ const data = ref([])
 const search = ref({
   endDate: null,
   startDate: null,
-  contractorId: +props.contractorId || null
+  contractorId: +props.contractor?.id || null
 })
 
 const getData = async () => {
@@ -43,7 +43,7 @@ const getData = async () => {
 
 const downloadExcel = async () => {
   const workbook = new ExcelJS.Workbook();
-  const worksheet = workbook.addWorksheet($t('act-view'));
+  const worksheet = workbook.addWorksheet(props?.contractor?.name);
 
   /* ================= FIRST TABLE: SUMMARIES ================= */
   worksheet.addRow([$t('act-view')]);
@@ -162,7 +162,7 @@ const downloadExcel = async () => {
 
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `${$t('act-view')}.xlsx`;
+  link.download = `${props?.contractor?.name}.xlsx`;
   link.click();
   URL.revokeObjectURL(link.href);
 }

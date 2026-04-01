@@ -6,8 +6,8 @@ import { $t } from '@/locales';
 import { formatNumberWithSpaces } from '@/utils/helper';
 
 const props = defineProps({
-  contractorId: {
-    type: String
+  contractor: {
+    type: Object
   },
 });
 
@@ -18,7 +18,7 @@ const getData = async () => {
   try {
     loading.value = true
 
-    const { data: response } = await ContractorService.reconciliationActHistory(props.contractorId);
+    const { data: response } = await ContractorService.reconciliationActHistory(props.contractor?.id);
 
     data.value = response.data;
   } catch (error) {

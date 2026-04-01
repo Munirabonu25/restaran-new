@@ -7,21 +7,18 @@ import { formatNumberWithSpaces } from '@/utils/helper';
 import BalanceTopUpForm from './balance-top-up-form.vue';
 
 const props = defineProps({
-  contractorId: {
-    type: String
+  contractor: {
+    type: Object
   },
 });
 
-const activeItem = ref({
-  contractor: { id: props.contractorId || null }
-});
 const isOpen = ref(false);
 
 const search = ref({
   value: '',
   endDate: null,
   startDate: null,
-  contractorId: props.contractorId || null
+  contractorId: props.contractor?.id || null
 })
 
 const {
@@ -155,7 +152,7 @@ const succesForm = () => {
     </NCard>
     <!-- </div> -->
 
-    <BalanceTopUpForm :is-open="Boolean(isOpen === 'balance-top-up-form')" :item="activeItem" @cancel="isOpen = false"
+    <BalanceTopUpForm :is-open="Boolean(isOpen === 'balance-top-up-form')" :item="contractor" @cancel="isOpen = false"
       @success="succesForm" />
   </NSpace>
 </template>

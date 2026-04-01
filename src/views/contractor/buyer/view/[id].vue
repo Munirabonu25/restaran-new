@@ -161,10 +161,10 @@ onMounted(() => {
       </div>
     </NCard>
 
-    <CandidateIndex v-if="activeTab === 'candidates'" :contractorId="route.params.id" />
-    <History v-if="activeTab === 'history'" :contractorId="route.params.id" />
-    <ActView v-if="activeTab === 'act-view'" :contractorId="route.params.id" />
-    <ActHistory v-if="activeTab === 'act-history'" :contractorId="route.params.id" />
+    <CandidateIndex v-if="activeTab === 'candidates'" :contractor="data" />
+    <History v-if="activeTab === 'history'" :contractor="data" />
+    <ActView v-if="activeTab === 'act-view'" :contractor="data" />
+    <ActHistory v-if="activeTab === 'act-history'" :contractor="data" />
 
     <!-- Modals -->
     <CandidateForm :is-open="Boolean(isOpen === 'candidate-form')" :item="data" @cancel="isOpen = false"
