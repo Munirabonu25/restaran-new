@@ -4,6 +4,7 @@ import { ContractorService } from '@/services/main/contractor.service';
 import { useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
 import { formatNumberWithSpaces } from '@/utils/helper';
+import ExcelJS from 'exceljs';
 
 const props = defineProps({
   contractorId: {
@@ -40,6 +41,132 @@ const getData = async () => {
   }
 }
 
+const downloadExcel = async () => {
+  const workbook = new ExcelJS.Workbook();
+  const worksheet = workbook.addWorksheet($t('act-view'));
+
+  /* ================= FIRST TABLE: SUMMARIES ================= */
+  worksheet.addRow([$t('act-view')]);
+  worksheet.mergeCells('A1:E1');
+  const titleRow = worksheet.getRow(1);
+  titleRow.font = { bold: true, size: 14 };
+  titleRow.alignment = { horizontal: 'center', vertical: 'middle' };
+  titleRow.height = 30;
+
+  worksheet.addRow([]);
+
+  worksheet.addRow([
+    $t('index'),
+    $t('serviceName'),
+    $t('count'),
+    $t('price'),
+    $t('total')
+  ]);
+  worksheet.getRow(3).font = { bold: true };
+
+  let sumCount = 0;
+  let sumPrice = 0;
+  let sumTotal1 = 0;
+
+  if (data.value?.summaries?.length) {
+    data.value.summaries.forEach((item, index) => {
+      sumCount += item.count || 0;
+      sumPrice += item.price || 0;
+      sumTotal1 += item.total || 0;
+
+      worksheet.addRow([
+        index + 1,
+        item?.serviceName || '',
+        item?.count || 0,
+        item?.price || 0,
+        item?.total || 0
+      ]);
+    });
+
+    const totalRow = worksheet.addRow([
+      '',
+      $t('total'),
+      sumCount,
+      sumPrice,
+      sumTotal1
+    ]);
+    totalRow.font = { bold: true };
+  } else {
+    const noDataRow = worksheet.addRow([$t('noData')]);
+    worksheet.mergeCells(`A${noDataRow.number}:E${noDataRow.number}`);
+    noDataRow.alignment = { horizontal: 'center' };
+  }
+
+  /* ================= SECOND TABLE: DETAILS ================= */
+  worksheet.addRow([]);
+  worksheet.addRow([]);
+
+  const titleRow2Index = worksheet.lastRow.number + 1;
+  const secondaryTitleRow = worksheet.addRow([$t('details')]);
+  worksheet.mergeCells(`A${titleRow2Index}:D${titleRow2Index}`);
+  secondaryTitleRow.font = { bold: true, size: 14 };
+  secondaryTitleRow.alignment = { horizontal: 'center', vertical: 'middle' };
+  secondaryTitleRow.height = 30;
+
+  worksheet.addRow([]);
+
+  worksheet.addRow([
+    $t('index'),
+    $t('fullName'),
+    $t('serviceType'),
+    $t('total')
+  ]);
+  worksheet.getRow(worksheet.lastRow.number).font = { bold: true };
+
+  let sumTotal2 = 0;
+
+  if (data.value?.details?.length) {
+    data.value.details.forEach((item, index) => {
+      sumTotal2 += item.total || 0;
+
+      worksheet.addRow([
+        index + 1,
+        item?.fullName || '',
+        item?.serviceTypeName || '',
+        item?.total || 0
+      ]);
+    });
+
+    const totalRow2 = worksheet.addRow([
+      '',
+      '',
+      $t('total'),
+      sumTotal2
+    ]);
+    totalRow2.font = { bold: true };
+  } else {
+    const noDataRow2 = worksheet.addRow([$t('noData')]);
+    worksheet.mergeCells(`A${noDataRow2.number}:D${noDataRow2.number}`);
+    noDataRow2.alignment = { horizontal: 'center' };
+  }
+
+  /* ================= COLUMN WIDTHS ================= */
+  worksheet.columns = [
+    { width: 8 },   // index
+    { width: 45 },  // serviceName / fullName
+    { width: 20 },  // count / serviceType
+    { width: 25 },  // price / total
+    { width: 25 }   // total
+  ];
+
+  /* ================= EXPORT ================= */
+  const buffer = await workbook.xlsx.writeBuffer();
+  const blob = new Blob([buffer], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  });
+
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `${$t('act-view')}.xlsx`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
 watch(search.value, () => {
   getData()
 })
@@ -69,6 +196,13 @@ watch(search.value, () => {
       <template #header>
         <div class="flex items-center justify-between">
           <p>{{ $t('act-view') }}</p>
+
+          <NButton size="small" type="success" @click="downloadExcel">
+            <template #icon>
+              <icon-vscode-icons-file-type-excel class="text-icon" />
+            </template>
+            {{ $t('downloadExcel') }}
+          </NButton>
         </div>
       </template>
 
