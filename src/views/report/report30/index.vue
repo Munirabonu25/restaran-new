@@ -139,21 +139,16 @@ onMounted(() => {
     <!-- <div class="min-h-500px flex-col-stretch gap-16px"> -->
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
-        <div class="col-span-12 md:col-span-4">
-          <NTreeSelect :status="search?.departmentId ? '' : 'error'" :options="departmentList"
-            v-model:value="search.departmentId" filterable clearable remote key-field="id" label-field="name"
-            :placeholder="$t('department')" />
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <NDatePicker :status="search?.startDate ? '' : 'error'" v-model:formatted-value="search.startDate"
-            v-maska="'##.##.####'" type="date" :actions="null" format="dd.MM.yyyy" value-format="dd.MM.yyyy"
-            :placeholder="$t('startDate')" :first-day-of-week="0" clearable />
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <NDatePicker :status="search?.endDate ? '' : 'error'" v-model:formatted-value="search.endDate"
-            v-maska="'##.##.####'" type="date" :actions="null" format="dd.MM.yyyy" value-format="dd.MM.yyyy"
-            :placeholder="$t('endDate')" :first-day-of-week="0" clearable />
-        </div>
+        <NTreeSelect class="col-span-12 md:col-span-4" :status="search?.departmentId ? '' : 'error'"
+          :options="departmentList" v-model:value="search.departmentId" filterable clearable remote key-field="id"
+          label-field="name" :placeholder="$t('department')" />
+        <NDatePicker class="col-span-6 md:col-span-2" :status="search?.startDate ? '' : 'error'"
+          v-model:formatted-value="search.startDate" v-maska="'##.##.####'" type="date" :actions="null"
+          format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('startDate')" :first-day-of-week="0"
+          clearable />
+        <NDatePicker class="col-span-6 md:col-span-2" :status="search?.endDate ? '' : 'error'"
+          v-model:formatted-value="search.endDate" v-maska="'##.##.####'" type="date" :actions="null"
+          format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('endDate')" :first-day-of-week="0" clearable />
       </div>
     </NCard>
 

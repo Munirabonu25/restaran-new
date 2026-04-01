@@ -141,9 +141,7 @@ const succesForm = () => {
     <!-- <div class="min-h-500px flex-col-stretch gap-16px"> -->
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
-        <div class="col-span-12 md:col-span-4">
-          <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
-        </div>
+        <NInput class="col-span-12 md:col-span-4" :placeholder="$t('search')" v-model:value="search.value" clearable />
       </div>
     </NCard>
 
@@ -158,9 +156,9 @@ const succesForm = () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
-          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
-          @update:checked-row-keys="checkedRowKeys = $event" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys"
+          :row-props="getRowProps" @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 
       <div class="mt-20px flex justify-end">

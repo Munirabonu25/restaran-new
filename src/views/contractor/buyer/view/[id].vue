@@ -7,6 +7,8 @@ import CandidateForm from '@/views/main/candidate/modules/form-modal.vue';
 import { ContractorService } from '@/services/main/contractor.service';
 import CandidateIndex from '@/views/main/candidate/index.vue';
 import History from '../modules/history.vue';
+import ActView from '../modules/act-view.vue';
+import ActHistory from '../modules/act-history.vue';
 
 const route = useRoute()
 
@@ -28,7 +30,7 @@ const tabs = [
   {
     name: 'act-view',
     label: 'act-view',
-    icon: 'uim:history-alt',
+    icon: 'solar:document-add-bold-duotone',
   },
   {
     name: 'act-history',
@@ -62,13 +64,12 @@ onMounted(() => {
 
 <template>
   <NSpace vertical :size="16">
-    <!-- <div class="min-h-500px flex-col-stretch gap-16px"> -->
-    <NCard class="card-wrapper">
+    <NCard class="card-wrapper" :bordered="false" size="large">
       <template #header>
         <div class="flex items-center justify-between">
-          <p>{{ $t('BUYER') }}</p>
+          <p class="text-lg font-semibold">{{ $t('BUYER') }}</p>
 
-          <NButton size="small" ghost type="primary" @click="isOpen = 'candidate-form'">
+          <NButton size="small" type="primary" @click="isOpen = 'candidate-form'">
             <template #icon>
               <icon-ic-round-plus class="text-icon" />
             </template>
@@ -77,57 +78,95 @@ onMounted(() => {
         </div>
       </template>
 
-      <div class="flex flex-col pb-5 border-b lg:flex-row border-slate-200/60 dark:border-darkmode-400">
-        <div class="flex items-center justify-center flex-1 px-5 lg:justify-start">
-          <div class="relative flex-none w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 image-fit">
-            <img alt="Tibbiy ko'rik" class="rounded-full"
+      <!-- Profile Header -->
+      <div class="flex flex-col pb-6 border-b lg:flex-row border-slate-200/60 dark:border-darkmode-400">
+        <!-- Main Info -->
+        <div class="flex items-center justify-center flex-1 lg:justify-start gap-6 px-4 lg:px-6">
+          <div
+            class="flex-none w-24 h-24 lg:w-32 lg:h-32 rounded-full overflow-hidden border-4 border-slate-50 dark:border-gray-800 shadow-sm relative">
+            <img alt="Tibbiy ko'rik" class="w-full h-full object-cover"
               src="https://img.freepik.com/free-vector/isometric-credit-issue-template_1284-38434.jpg?t=st=1758897848~exp=1758901448~hmac=769253f55c1d9fcc3646ffb4bf5028cf958ffdb598a245e778bcf9eef99c6a38&w=1480" />
           </div>
-          <div class="ml-5">
-            <div class="w-24 text-lg font-medium truncate sm:w-40 sm:whitespace-normal">
-              {{ `${data?.name || ''}` }}
+          <div class="flex flex-col gap-1.5 overflow-hidden">
+            <div
+              class="text-xl font-bold max-w-[200px] sm:max-w-md xl:max-w-lg truncate text-gray-800 dark:text-gray-100 mb-1"
+              :title="data?.name">
+              {{ data?.name || '---' }}
             </div>
-            <div class="text-md truncate text-[16px]">{{ $t('inn') }}: {{ data?.inn }}</div>
-            <div class="text-md truncate text-[16px]">{{ $t('departmentName') }}: {{ data?.departmentName }}</div>
-            <div class="text-md truncate text-[16px]">{{ $t('organizationInformation') }}: {{
-              data?.organizationInformation }}
+
+            <NTag type="info" size="small" class="w-max mb-1" v-if="data?.inn">
+              {{ $t('inn') }}: <span class="font-bold ml-1">{{ data?.inn }}</span>
+            </NTag>
+
+            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-400 text-[15px]">
+              <SvgIcon icon="solar:buildings-2-bold-duotone" class="w-5 h-5 text-primary flex-shrink-0" />
+              <span class="font-medium whitespace-nowrap">{{ $t('departmentName') }}:</span>
+              <span class="truncate" :title="data?.departmentName">{{ data?.departmentName || '---' }}</span>
+            </div>
+
+            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-400 text-[15px]">
+              <SvgIcon icon="solar:info-circle-bold-duotone" class="w-5 h-5 text-primary flex-shrink-0" />
+              <span class="font-medium whitespace-nowrap">{{ $t('organizationInformation') }}:</span>
+              <span class="max-w-[250px] sm:max-w-sm xl:max-w-lg truncate" :title="data?.organizationInformation">
+                {{ data?.organizationInformation || '---' }}
+              </span>
             </div>
           </div>
         </div>
+
+        <!-- Extra Details -->
         <div
-          class="flex-1 px-5 pt-5 mt-6 border-t border-l lg:mt-0 border-slate-200/60 dark:border-darkmode-400 lg:border-t-0 lg:pt-0">
-          <div class="font-medium text-center lg:text-left lg:mt-3">
+          class="flex-1 px-4 lg:px-6 pt-6 mt-6 border-t lg:border-l lg:mt-0 border-slate-200/60 dark:border-darkmode-400 lg:border-t-0 lg:pt-0">
+          <div class="font-semibold text-gray-800 dark:text-gray-200 text-center lg:text-left text-base mb-4">
             {{ $t('details') }}
           </div>
-          <div class="flex flex-col items-center justify-center mt-4 lg:items-start">
-            <div class="flex items-center truncate sm:whitespace-normal">
-              <SvgIcon icon="solar:phone-calling-rounded-bold-duotone" class="w-6 h-6 mr-2" />
-              {{ data?.phoneNumber }}
+          <div
+            class="flex flex-col gap-3 items-center lg:items-start text-[15px] text-gray-600 dark:text-gray-400 w-full">
+            <div class="flex items-center gap-3 w-full max-w-[320px]">
+              <div
+                class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary flex-shrink-0">
+                <SvgIcon icon="solar:phone-calling-rounded-bold-duotone" class="w-4 h-4" />
+              </div>
+              <span class="font-medium truncate" :title="data?.phoneNumber">{{ data?.phoneNumber || '---' }}</span>
             </div>
-            <div class="flex items-center mt-3 truncate sm:whitespace-normal">
-              <SvgIcon icon="solar:wallet-money-bold-duotone" class="w-6 h-6 mr-2" />
-              {{ formatNumberWithSpaces(data?.balance) }}
+            <div class="flex items-center gap-3 w-full max-w-[320px]">
+              <div
+                class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary flex-shrink-0">
+                <SvgIcon icon="solar:wallet-money-bold-duotone" class="w-4 h-4" />
+              </div>
+              <span class="font-medium truncate">{{ data?.balance ? formatNumberWithSpaces(data.balance) : '0' }}
+                UZS</span>
             </div>
-            <div class="flex items-center mt-3 truncate sm:whitespace-normal">
-              <SvgIcon icon="solar:map-point-wave-bold-duotone" class="w-6 h-6 mr-2" />
-              {{ data?.address }}
+            <div class="flex items-center gap-3 w-full max-w-[320px]">
+              <div
+                class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary flex-shrink-0">
+                <SvgIcon icon="solar:map-point-wave-bold-duotone" class="w-4 h-4" />
+              </div>
+              <span class="font-medium truncate" :title="data?.address">{{ data?.address || '---' }}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <n-tabs v-model:value="activeTab" type="line" animated>
-        <n-tab v-for="tab in tabs" :key="tab.name" :name="tab.name">
-          <SvgIcon :icon="tab.icon" class="w-6 h-6 mr-2" :class="{ '!text-primary': activeTab === tab.name }" />
-          {{ $t(tab.label) }}
-        </n-tab>
-      </n-tabs>
+      <!-- Tabs -->
+      <div class="pt-2">
+        <n-tabs v-model:value="activeTab" type="line" animated size="large" class="custom-tabs">
+          <n-tab v-for="tab in tabs" :key="tab.name" :name="tab.name">
+            <div class="flex items-center gap-2 tab-content">
+              <SvgIcon :icon="tab.icon" class="w-5 h-5 tab-icon transition-colors duration-300" />
+              <span class="font-medium text-[15px]">{{ $t(tab.label) }}</span>
+            </div>
+          </n-tab>
+        </n-tabs>
+      </div>
     </NCard>
 
     <CandidateIndex v-if="activeTab === 'candidates'" :contractorId="route.params.id" />
-
     <History v-if="activeTab === 'history'" :contractorId="route.params.id" />
+    <ActView v-if="activeTab === 'act-view'" :contractorId="route.params.id" />
+    <ActHistory v-if="activeTab === 'act-history'" :contractorId="route.params.id" />
 
+    <!-- Modals -->
     <CandidateForm :is-open="Boolean(isOpen === 'candidate-form')" :item="data" @cancel="isOpen = false"
       @success="succesForm" />
   </NSpace>
@@ -137,6 +176,26 @@ onMounted(() => {
 :deep(.el-card) {
   .ht50 {
     height: calc(100% - 50px);
+  }
+}
+
+:deep(.custom-tabs) {
+  .n-tabs-tab {
+    .tab-icon {
+      color: var(--n-tab-text-color);
+    }
+  }
+
+  .n-tabs-tab:hover {
+    .tab-icon {
+      color: var(--n-tab-text-color-hover);
+    }
+  }
+
+  .n-tabs-tab--active {
+    .tab-icon {
+      color: var(--n-tab-text-color-active);
+    }
   }
 }
 </style>

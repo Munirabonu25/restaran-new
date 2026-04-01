@@ -205,7 +205,7 @@ onMounted(() => {
                     <td></td>
                     <td>
                       <div class="flex flex-row justify-between" v-if="item?.laboratoryTestConclusion">
-                        {{ item?.laboratoryTestConclusion?.comment }}
+                        {{ item?.laboratoryTestConclusion?.comment }} {{ usageData?.paymentDate }}
                         <img v-if="item?.laboratoryTestConclusion?.attachment"
                           :src="`${assetURL}${item?.laboratoryTestConclusion?.attachment?.url}`" alt=""
                           class="w-[50px] h-[38px]">

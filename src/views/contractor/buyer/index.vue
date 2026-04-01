@@ -1,5 +1,5 @@
 <script setup>
-import { computed, h, ref, watch } from 'vue';
+import { computed, h, onMounted, ref, watch } from 'vue';
 import { ContractorService } from '@/services/main/contractor.service';
 import { useTable, useTableOperate } from '@/hooks/common/table';
 import { $t } from '@/locales';
@@ -9,10 +9,12 @@ import CandidateForm from '@/views/main/candidate/modules/form-modal.vue';
 import { useRoute, useRouter } from 'vue-router';
 import { formatNumberWithSpaces } from '@/utils/helper';
 import BalanceTopUpForm from './modules/balance-top-up-form.vue';
+import { DepartmentService } from '@/services/main/department.service';
 
 const router = useRouter()
 const route = useRoute()
 
+const departmentList = ref([]);
 const activeItem = ref(null);
 const isOpen = ref(false);
 
@@ -20,6 +22,7 @@ const pageType = computed(() => route.name?.includes('supplier') ? 'SUPPLIER' : 
 
 const search = ref({
   value: '',
+  departmentId: null,
   contractorType: pageType.value
 })
 
@@ -180,6 +183,30 @@ const succesForm = () => {
 
   isOpen.value = false;
 };
+
+const getDepartmentList = async () => {
+  try {
+    const payload = {
+      page: 0,
+      limit: 1000,
+      search: {
+        value: ''
+      }
+    }
+
+    const { data: response } = await DepartmentService.list(payload);
+
+    departmentList.value = response.data.list;
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+  }
+}
+
+onMounted(() => {
+  getDepartmentList()
+})
 </script>
 
 <template>
@@ -187,9 +214,9 @@ const succesForm = () => {
     <!-- <div class="min-h-500px flex-col-stretch gap-16px"> -->
     <NCard class="card-wrapper">
       <div class="grid grid-cols-12 gap-2">
-        <div class="col-span-12 md:col-span-4">
-          <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
-        </div>
+        <NTreeSelect class="col-span-12 md:col-span-4" :options="departmentList" v-model:value="search.departmentId"
+          filterable clearable remote key-field="id" label-field="name" :placeholder="$t('department')" />
+        <NInput class="col-span-12 md:col-span-4" :placeholder="$t('search')" v-model:value="search.value" clearable />
       </div>
     </NCard>
 
@@ -204,9 +231,9 @@ const succesForm = () => {
       </template>
 
       <div class="h-[calc(100%-50px)]">
-        <NDataTable size='small':scroll-x="1000" :loading="loading" :columns="columns" :data="data" :row-key="row => row.id"
-          :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys" :row-props="getRowProps"
-          @update:checked-row-keys="checkedRowKeys = $event" />
+        <NDataTable size='small' :scroll-x="1000" :loading="loading" :columns="columns" :data="data"
+          :row-key="row => row.id" :pagination="false" bordered :single-line="false" :checked-row-keys="checkedRowKeys"
+          :row-props="getRowProps" @update:checked-row-keys="checkedRowKeys = $event" />
       </div>
 
       <div class="mt-20px flex justify-end">

@@ -287,8 +287,8 @@ export const generatedRoutes: GeneratedRoute[] = [
                 path: '/main/candidate-certificate/view/modules/:id',
                 component: 'view.main_candidate-certificate_view_modules',
                 meta: {
-                  title: 'main_candidate-certificate_view_modules',
-                  i18nKey: 'main_candidate-certificate_view_modules'
+                  title: 'candidateCertificateViewModules',
+                  i18nKey: 'candidateCertificateViewModules'
                 }
               }
             ]
@@ -330,17 +330,6 @@ export const generatedRoutes: GeneratedRoute[] = [
               title: 'candidateCertificateView',
               i18nKey: 'candidateCertificateView'
             },
-            children: [
-              {
-                name: 'main_candidate-certificate_view_modules',
-                path: '/main/candidate-certificate/view/modules/:id',
-                component: 'view.main_candidate-certificate_view_modules',
-                meta: {
-                  title: 'main_candidate-certificate_view_modules',
-                  i18nKey: 'main_candidate-certificate_view_modules'
-                }
-              }
-            ]
           }
         ]
       },
