@@ -183,7 +183,7 @@ const save = async () => {
         ...form.value,
         service: {
           ...form.value.service,
-          cashBoxId: JSON.parse(TokenService.getCashBox())?.id,
+          cashBoxId: TokenService.getCashBox()?.id,
           licenseCategories: form.value.service.licenseCategories?.join(','),
           laboratoryTests: form.value.service.laboratoryTests?.map(id => ({ labTestId: id })),
           laboratories: form.value.service.laboratories?.map(id => ({ laboratoryServiceTypeId: id })),
