@@ -113,7 +113,7 @@ const {
           positiveClick: () => handleDelete(row)
         });
 
-        return [viewBtn, paymentBtn, deleteBtn];
+        return h('div', { class: 'flex items-center justify-center gap-2' }, [viewBtn, paymentBtn, deleteBtn].filter(Boolean));
       }
     }
   ]

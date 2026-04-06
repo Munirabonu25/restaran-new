@@ -127,7 +127,7 @@ const {
         //   }
         // });
 
-        return [viewBtn];
+        return h('div', { class: 'flex items-center justify-center gap-2' }, [viewBtn].filter(Boolean));
       }
     }
   ]

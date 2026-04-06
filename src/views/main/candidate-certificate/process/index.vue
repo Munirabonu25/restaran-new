@@ -97,7 +97,7 @@ const {
           }
         });
 
-        return [checkBtn];
+        return h('div', { class: 'flex items-center justify-center gap-2' }, [checkBtn].filter(Boolean));
       }
     }
   ]

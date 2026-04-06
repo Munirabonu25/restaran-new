@@ -114,7 +114,7 @@ const {
           positiveClick: () => handleDelete(row)
         });
 
-        return [updateBtn, viewBtn, registrationBtn, deleteBtn];
+        return h('div', { class: 'flex items-center justify-center gap-2' }, [updateBtn, viewBtn, registrationBtn, deleteBtn].filter(Boolean));
       }
     }
   ]

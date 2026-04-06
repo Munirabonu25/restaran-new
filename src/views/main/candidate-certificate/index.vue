@@ -6,14 +6,15 @@ import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
 import Filters from '../candidate/modules/filters.vue';
-import updateExpireDate from './modules/update-expire-date.vue';
+import UpdateExpireDate from './modules/update-expire-date.vue';
+import UpdateFile from './modules/update-file.vue';
 import { ServiceTypeService } from '@/services/main/service-type.service';
 
 const router = useRouter()
 
-const updateExpireDateModal = ref(false)
 const serviceTypeList = ref([]);
 const activeItem = ref(null)
+const isOpen = ref(false)
 
 const search = ref({
   value: '',
@@ -99,11 +100,23 @@ const {
           tooltipContent: $t('updateCertificateExpireDateBtn'),
           onClick: () => {
             activeItem.value = row
-            updateExpireDateModal.value = true
+            isOpen.value = 'update-expire-date'
           }
         });
 
-        return [viewBtn, updatBtn];
+        const changeFileBtn = row?.serviceTypeCode === '86' && h(ButtonIcon, {
+          size: 'small',
+          icon: 'fa7-solid:file-pen',
+          iconClass: '!text-primary',
+          permission: 'change certificate-file',
+          tooltipContent: $t('changeCertificateFileBtn'),
+          onClick: () => {
+            activeItem.value = row
+            isOpen.value = 'change-file'
+          }
+        });
+
+        return h('div', { class: 'flex items-center justify-center gap-2' }, [viewBtn, updatBtn, changeFileBtn].filter(Boolean));
       }
     }
   ]
@@ -113,8 +126,8 @@ watch(search.value, () => {
   pagination.onUpdatePage(1)
 })
 
-const successUpdateExpireDateForm = () => {
-  updateExpireDateModal.value = false
+const successForm = () => {
+  isOpen.value = false
   getData()
 }
 
@@ -181,8 +194,11 @@ onMounted(() => {
     </NCard>
     <!-- </div> -->
 
-    <update-expire-date :service-id="activeItem?.id" :isOpen="updateExpireDateModal"
-      @cancel="updateExpireDateModal = false" @success="successUpdateExpireDateForm" />
+    <update-expire-date :service-id="activeItem?.id" :isOpen="isOpen === 'update-expire-date'"
+      @cancel="isOpen = false" @success="successForm" />
+
+    <update-file :service-id="activeItem?.id" :isOpen="isOpen === 'change-file'"
+      @cancel="isOpen = false" @success="successForm" />
   </NSpace>
 </template>
 
