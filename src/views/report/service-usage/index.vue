@@ -91,13 +91,9 @@ const {
         )
       }
     },
-
-  ]
+  ],
+  immediate: false
 });
-
-watch(search.value, () => {
-  getData()
-})
 
 const getDepartmentList = async () => {
   try {
@@ -144,8 +140,16 @@ onMounted(() => {
             format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('endDate')" :first-day-of-week="0"
             clearable />
         </div>
-        <div class="col-span-12 md:col-span-4">
+        <div class="col-span-12 md:col-span-3">
           <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
+        </div>
+        <div class="col-span-12 md:col-span-1 flex flex-row items-center">
+          <NButton :loading="loading" size="small" type="info" @click="getData(1)">
+            <template #icon>
+              <icon-uil-search />
+            </template>
+            {{ $t('search') }}
+          </NButton>
         </div>
       </div>
     </NCard>
