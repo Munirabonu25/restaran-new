@@ -26,6 +26,8 @@ const {
   mobilePagination,
 } = useTable({
   apiFn: async pagination => {
+    if (!search.value.startDate || !search.value.endDate || !search.value.departmentId) return
+
     const payload = {
       page: pagination?.current - 1,
       limit: pagination?.size,

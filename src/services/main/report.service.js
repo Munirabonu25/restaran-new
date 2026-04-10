@@ -28,7 +28,9 @@ const ReportService = {
   byZetReport: data => {
     return api.post(`/report/by-zet-report`, data)
   },
-
+  laboratoryCount: data => {
+    return api.post(`/report/laboratory-count`, data)
+  },
 }
 
 export { ReportService }

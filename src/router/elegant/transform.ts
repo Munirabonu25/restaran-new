@@ -221,6 +221,7 @@ const routeMap: RouteMap = {
   "references_translate": "/references/translate",
   "report": "/report",
   "report_certificate-expiring": "/report/certificate-expiring",
+  "report_laboratory-count": "/report/laboratory-count",
   "report_registry-daily": "/report/registry-daily",
   "report_report30": "/report/report30",
   "report_report5": "/report/report5",
