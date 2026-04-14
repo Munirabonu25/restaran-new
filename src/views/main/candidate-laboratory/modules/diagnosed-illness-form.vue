@@ -76,7 +76,7 @@ const save = async () => {
       // eslint-disable-next-line no-console
       console.log(error);
 
-      window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+      window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'));
     } finally {
       loading.value = false;
     }
@@ -91,7 +91,7 @@ const getUsageService = async () => {
   } catch (error) {
     console.log(error);
 
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'));
   }
 }
 
@@ -109,7 +109,7 @@ const getDiseaseTypeList = async () => {
   } catch (error) {
     console.log(error);
 
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'));
   }
 }
 

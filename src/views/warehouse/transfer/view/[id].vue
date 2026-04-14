@@ -18,7 +18,7 @@ const getData = async () => {
   } catch (error) {
     console.log(error);
 
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'));
   }
 }
 
@@ -40,7 +40,7 @@ const confirmTransfer = async (type) => {
   } catch (error) {
     console.log(error);
 
-    window.$message?.error(error.response?.data?.error || $t('errorMessage'));
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'));
   }
 }
 
