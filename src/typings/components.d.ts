@@ -15,6 +15,7 @@ declare module 'vue' {
     CDatepickerRange: typeof import('./../components/form/CDatepickerRange.vue')['default']
     CInput: typeof import('./../components/form/CInput.vue')['default']
     CInputNumber: typeof import('./../components/form/CInputNumber.vue')['default']
+    CMonthPicker: typeof import('./../components/form/CMonthPicker.vue')['default']
     ConfirmationModal: typeof import('./../components/custom/confirmation-modal.vue')['default']
     CountTo: typeof import('./../components/custom/count-to.vue')['default']
     CSelect: typeof import('./../components/form/CSelect.vue')['default']

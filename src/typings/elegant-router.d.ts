@@ -31,6 +31,10 @@ declare module "@elegant-router/types" {
     "hrm_employee": "/hrm/employee";
     "hrm_employee_create": "/hrm/employee/create";
     "hrm_employee_update": "/hrm/employee/update/:id";
+    "hrm_time-sheet": "/hrm/time-sheet";
+    "hrm_time-sheet_create": "/hrm/time-sheet/create";
+    "hrm_time-sheet_update": "/hrm/time-sheet/update/:id";
+    "hrm_time-sheet_view": "/hrm/time-sheet/view/:id";
     "iframe-page": "/iframe-page/:url";
     "login": "/login/:module(pwd-login|code-login|register|reset-pwd|bind-wechat)?";
     "main": "/main";
@@ -182,6 +186,10 @@ declare module "@elegant-router/types" {
     | "hrm_employee_create"
     | "hrm_employee"
     | "hrm_employee_update"
+    | "hrm_time-sheet_create"
+    | "hrm_time-sheet"
+    | "hrm_time-sheet_update"
+    | "hrm_time-sheet_view"
     | "main_candidate-certificate"
     | "main_candidate-certificate_process"
     | "main_candidate-certificate_view"

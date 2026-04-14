@@ -197,6 +197,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             icon: 'solar:users-group-rounded-bold-duotone',
           }
         },
+        {
+          name: 'hrm_time-sheet',
+          path: '/hrm/time-sheet',
+          meta: {
+            title: 'timesheet',
+            i18nKey: 'timesheet',
+            permission: 'view timesheet',
+            icon: 'solar:calendar-outline',
+          }
+        },
       ]
     },
     {

@@ -146,6 +146,44 @@ export const generatedRoutes: GeneratedRoute[] = [
             }
           }
         ]
+      },
+      {
+        name: 'hrm_time-sheet',
+        path: '/hrm/time-sheet',
+        component: 'view.hrm_time-sheet',
+        meta: {
+          title: 'timesheet',
+          i18nKey: 'timesheet'
+        },
+        children: [
+          {
+            name: 'hrm_time-sheet_create',
+            path: '/hrm/time-sheet/create',
+            component: 'view.hrm_time-sheet_create',
+            meta: {
+              title: 'timesheetCreate',
+              i18nKey: 'timesheetCreate'
+            }
+          },
+          {
+            name: 'hrm_time-sheet_update',
+            path: '/hrm/time-sheet/update/:id',
+            component: 'view.hrm_time-sheet_update',
+            meta: {
+              title: 'timesheetUpdate',
+              i18nKey: 'timesheetUpdate'
+            }
+          },
+          {
+            name: 'hrm_time-sheet_view',
+            path: '/hrm/time-sheet/view/:id',
+            component: 'view.hrm_time-sheet_view',
+            meta: {
+              title: 'timesheetView',
+              i18nKey: 'timesheetView'
+            }
+          }
+        ]
       }
     ]
   },

@@ -1,10 +1,10 @@
 <script setup>
-import CandidateForm from '../modules/form.vue';
+import Form from '../modules/form.vue';
 
 </script>
 
 <template>
   <div>
-    <CandidateForm />
+    <Form />
   </div>
 </template>
