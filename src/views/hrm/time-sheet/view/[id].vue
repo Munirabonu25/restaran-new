@@ -86,8 +86,10 @@ onMounted(() => {
               <th>{{ $t('employee') }}</th>
               <th>{{ $t('workedDays') }}</th>
               <th>{{ $t('notWorkedDays') }}</th>
-              <th>{{ $t('absentWithReason') }}</th>
-              <th>{{ $t('absentWithoutReason') }}</th>
+              <th>{{ $t('annualLeave') }}</th>
+              <th>{{ $t('studyLeave') }}</th>
+              <th>{{ $t('sickLeave') }}</th>
+              <th>{{ $t('unexcusedAbsence') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -102,13 +104,19 @@ onMounted(() => {
                 {{ item?.workedDays }}
               </td>
               <td>
-                {{ (item.absentWithReason || 0) + (item.absentWithoutReason || 0) }}
+                {{ (item.annualLeave || 0) + (item.studyLeave || 0) + (item.sickLeave || 0) + (item.unexcusedAbsence || 0) }}
               </td>
               <td>
-                {{ item?.absentWithReason }}
+                {{ item?.annualLeave }}
               </td>
               <td>
-                {{ item?.absentWithoutReason }}
+                {{ item?.studyLeave }}
+              </td>
+              <td>
+                {{ item?.sickLeave }}
+              </td>
+              <td>
+                {{ item?.unexcusedAbsence }}
               </td>
             </tr>
           </tbody>

@@ -27,8 +27,10 @@ const initialValue = {
     // {
     //   workedDays: '',
     //   employeeId: null,
-    //   absentWithReason: '',
-    //   absentWithoutReason: '',
+    //   annualLeave: '',
+    //   studyLeave: '',
+    //   sickLeave: '',
+    //   unexcusedAbsence: '',
     // }
   ],
 };
@@ -42,9 +44,11 @@ const rules = {
   totalWorkingDays: { required },
   timesheetRecords: {
     $each: helpers.forEach({
+      sickLeave: { required },
       employeeId: { required },
-      absentWithReason: { required },
-      absentWithoutReason: { required },
+      studyLeave: { required },
+      annualLeave: { required },
+      unexcusedAbsence: { required },
     })
   },
 };
@@ -81,7 +85,7 @@ const save = async (status) => {
 
         timesheetRecords: form.value.timesheetRecords.map(item => ({
           ...item,
-          workedDays: form.value.totalWorkingDays - (item.absentWithReason || 0) - (item.absentWithoutReason || 0),
+          workedDays: form.value.totalWorkingDays - (item.annualLeave || 0) - (item.studyLeave || 0) - (item.sickLeave || 0) - (item.unexcusedAbsence || 0),
         }))
       }
 
@@ -162,8 +166,10 @@ const getEmployeeList = async () => {
       employee: item,
       workedDays: '',
       employeeId: item?.id,
-      absentWithReason: '',
-      absentWithoutReason: '',
+      annualLeave: '',
+      studyLeave: '',
+      sickLeave: '',
+      unexcusedAbsence: '',
     }));
   } catch (error) {
     console.log(error);
@@ -216,8 +222,10 @@ onMounted(() => {
               <th>{{ $t('employee') }}</th>
               <th>{{ $t('workedDays') }}</th>
               <th>{{ $t('notWorkedDays') }}</th>
-              <th>{{ $t('absentWithReason') }}</th>
-              <th>{{ $t('absentWithoutReason') }}</th>
+              <th>{{ $t('annualLeave') }}</th>
+              <th>{{ $t('studyLeave') }}</th>
+              <th>{{ $t('sickLeave') }}</th>
+              <th>{{ $t('unexcusedAbsence') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -229,20 +237,30 @@ onMounted(() => {
                 {{ item?.employee?.parentName || '' }}
               </td>
               <td class="text-center">
-                {{ form.totalWorkingDays - (item.absentWithReason || 0) - (item.absentWithoutReason || 0) }}
+                {{ form.totalWorkingDays - (item.annualLeave || 0) - (item.studyLeave || 0) - (item.sickLeave || 0) - (item.unexcusedAbsence || 0) }}
               </td>
               <td class="text-center">
-                {{ (item.absentWithReason || 0) + (item.absentWithoutReason || 0) }}
+                {{ (item.annualLeave || 0) + (item.studyLeave || 0) + (item.sickLeave || 0) + (item.unexcusedAbsence || 0) }}
               </td>
               <td class="min-w-[100px]">
-                <CInputNumber v-model:value="item.absentWithReason" :disabled="loading"
-                  :placeholder="$t('absentWithReason')"
-                  :schema="v$.timesheetRecords.$each.$response.$data[index].absentWithReason" :error-text="false" />
+                <CInputNumber v-model:value="item.annualLeave" :disabled="loading"
+                  :placeholder="$t('annualLeave')"
+                  :schema="v$.timesheetRecords.$each.$response.$data[index].annualLeave" :error-text="false" />
               </td>
               <td class="min-w-[100px]">
-                <CInputNumber v-model:value="item.absentWithoutReason" :disabled="loading"
-                  :placeholder="$t('absentWithoutReason')"
-                  :schema="v$.timesheetRecords.$each.$response.$data[index].absentWithoutReason" :error-text="false" />
+                <CInputNumber v-model:value="item.studyLeave" :disabled="loading"
+                  :placeholder="$t('studyLeave')"
+                  :schema="v$.timesheetRecords.$each.$response.$data[index].studyLeave" :error-text="false" />
+              </td>
+              <td class="min-w-[100px]">
+                <CInputNumber v-model:value="item.sickLeave" :disabled="loading"
+                  :placeholder="$t('sickLeave')"
+                  :schema="v$.timesheetRecords.$each.$response.$data[index].sickLeave" :error-text="false" />
+              </td>
+              <td class="min-w-[100px]">
+                <CInputNumber v-model:value="item.unexcusedAbsence" :disabled="loading"
+                  :placeholder="$t('unexcusedAbsence')"
+                  :schema="v$.timesheetRecords.$each.$response.$data[index].unexcusedAbsence" :error-text="false" />
               </td>
             </tr>
           </tbody>
