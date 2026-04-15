@@ -156,7 +156,7 @@ onMounted(() => {
       </template>
 
       <div class="h-[calc(100%-50px)] overflow-x-auto table-class rounded-md border border-gray-200">
-        <n-table :bordered="false" :single-line="false">
+        <n-table size="small" :bordered="false" :single-line="false">
           <thead>
             <tr>
               <th>{{ $t('index') }}</th>

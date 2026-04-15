@@ -43,9 +43,9 @@ onMounted(() => {
         <NTreeSelect :options="departmentList" v-model:value="search.departmentId" filterable clearable remote
           key-field="id" label-field="name" :placeholder="$t('department')" />
       </div>
-      <div class="col-span-12 md:col-span-4">
+      <!-- <div class="col-span-12 md:col-span-4">
         <NInput :placeholder="$t('search')" v-model:value="search.value" clearable />
-      </div>
+      </div> -->
     </div>
   </NCard>
 </template>
