@@ -301,7 +301,7 @@ onMounted(() => {
 
     <NCard class="card-wrapper" v-if="form.whDocumentItems?.length > 0">
       <div class="overflow-x-auto">
-        <n-table :single-line="false">
+        <n-table :single-line="false" size="small">
           <thead>
             <tr>
               <th>№</th>

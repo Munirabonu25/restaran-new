@@ -210,7 +210,7 @@ watch(
         :label="$t('laboratoryAnswer')" :options="laboratoryAnswerList" :schema="v$.laboratoryAnswerIds"
         :render-label="item => item?.name" multiple value-field="id" />
 
-      <n-table :single-line="false" class="col-span-12">
+      <n-table :single-line="false" class="col-span-12" size="small">
         <thead>
           <tr>
             <th>№</th>

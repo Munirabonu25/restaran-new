@@ -14,7 +14,7 @@ const getType = () => {
     return 'success'
   }
 
-  else if (['SUSPENDED', 'PENDING'].includes(props.item?.[props?.paramName])) {
+  else if (['SUSPENDED', 'PENDING', 'REVIEW', 'COUNTING'].includes(props.item?.[props?.paramName])) {
     return 'warning'
   }
 

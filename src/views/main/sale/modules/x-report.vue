@@ -46,7 +46,7 @@ const cancel = () => {
       </div>
 
       <div class="intro-y my-4">
-        <n-table :single-line="false">
+        <n-table :single-line="false" size="small">
           <thead>
             <tr>
               <th>{{ $t('paymentType') }}</th>
@@ -67,7 +67,7 @@ const cancel = () => {
       </div>
       <div class="intro-y my-4">
         <h2 class="mr-auto text-[18px] font-semibold">{{ $t('plasmaLabPayments') }}</h2>
-        <n-table :single-line="false">
+        <n-table :single-line="false" size="small">
           <thead>
             <tr>
               <th>{{ $t('paymentType') }}</th>

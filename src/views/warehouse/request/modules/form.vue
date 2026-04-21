@@ -238,7 +238,7 @@ onMounted(() => {
 
     <NCard>
       <div class="overflow-x-auto">
-        <n-table :single-line="false">
+        <n-table :single-line="false" size="small">
           <thead>
             <tr>
               <th>№</th>

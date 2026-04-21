@@ -1,10 +1,10 @@
 <script setup>
-import IncomeForm from '../modules/form.vue';
+import Form from '../modules/form.vue';
 
 </script>
 
 <template>
   <div>
-    <IncomeForm />
+    <Form />
   </div>
 </template>

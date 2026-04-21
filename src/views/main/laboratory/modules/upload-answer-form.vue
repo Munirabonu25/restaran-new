@@ -155,7 +155,7 @@ watch(
         </span>
       </div>
 
-      <n-table :single-line="false" class="col-span-12">
+      <n-table :single-line="false" class="col-span-12" size="small">
         <thead>
           <tr>
             <th>№</th>

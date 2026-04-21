@@ -259,6 +259,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
+          name: 'warehouse_inventory-document',
+          path: '/warehouse/inventory-document',
+          meta: {
+            title: 'inventoryDocument',
+            i18nKey: 'inventoryDocument',
+            permission: 'view inventory',
+            icon: 'solar:inbox-in-bold-duotone',
+          }
+        },
+        {
           name: 'warehouse_transfer',
           path: '/warehouse/transfer',
           meta: {

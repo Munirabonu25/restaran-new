@@ -101,7 +101,7 @@ const downloadExcel = async () => {
     $t('sickLeave'),
     $t('unexcusedAbsence')
   ])
-  
+
   const headerRow = worksheet.getRow(5)
   headerRow.font = { bold: true }
 
@@ -109,7 +109,7 @@ const downloadExcel = async () => {
   if (data.value?.timesheetRecords?.length) {
     data.value.timesheetRecords.forEach((item, index) => {
       const notWorkedDays = (item.annualLeave || 0) + (item.studyLeave || 0) + (item.sickLeave || 0) + (item.unexcusedAbsence || 0)
-      
+
       worksheet.addRow([
         index + 1,
         `${item?.employee?.lastName || ''} ${item?.employee?.firstName || ''} ${item?.employee?.parentName || ''}`,
@@ -172,7 +172,7 @@ const downloadExcel = async () => {
       </div>
 
       <div class="intro-y my-4">
-        <n-table :single-line="false">
+        <n-table :single-line="false" size="small">
           <thead>
             <tr>
               <th>№</th>

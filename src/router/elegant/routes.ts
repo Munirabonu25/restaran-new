@@ -319,17 +319,6 @@ export const generatedRoutes: GeneratedRoute[] = [
               title: 'candidateCertificateView',
               i18nKey: 'candidateCertificateView'
             },
-            children: [
-              {
-                name: 'main_candidate-certificate_view_modules',
-                path: '/main/candidate-certificate/view/modules/:id',
-                component: 'view.main_candidate-certificate_view_modules',
-                meta: {
-                  title: 'candidateCertificateViewModules',
-                  i18nKey: 'candidateCertificateViewModules'
-                }
-              }
-            ]
           },
           {
             name: 'main_candidate-laboratory_view',
@@ -789,6 +778,44 @@ export const generatedRoutes: GeneratedRoute[] = [
             meta: {
               title: 'incomeView',
               i18nKey: 'incomeView'
+            }
+          }
+        ]
+      },
+      {
+        name: 'warehouse_inventory-document',
+        path: '/warehouse/inventory-document',
+        component: 'view.warehouse_inventory-document',
+        meta: {
+          title: 'inventoryDocument',
+          i18nKey: 'inventoryDocument'
+        },
+        children: [
+          {
+            name: 'warehouse_inventory-document_create',
+            path: '/warehouse/inventory-document/create',
+            component: 'view.warehouse_inventory-document_create',
+            meta: {
+              title: 'inventoryDocumentCreate',
+              i18nKey: 'inventoryDocumentCreate'
+            }
+          },
+          {
+            name: 'warehouse_inventory-document_update',
+            path: '/warehouse/inventory-document/update/:id',
+            component: 'view.warehouse_inventory-document_update',
+            meta: {
+              title: 'inventoryDocumentUpdate',
+              i18nKey: 'inventoryDocumentUpdate'
+            }
+          },
+          {
+            name: 'warehouse_inventory-document_view',
+            path: '/warehouse/inventory-document/view/:id',
+            component: 'view.warehouse_inventory-document_view',
+            meta: {
+              title: 'inventoryDocumentView',
+              i18nKey: 'inventoryDocumentView'
             }
           }
         ]

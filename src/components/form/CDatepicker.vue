@@ -20,6 +20,7 @@ const props = withDefaults(
     type: 'text',
     errorText: true,
     clearable: true,
+    disabled: false,
   }
 );
 
@@ -50,7 +51,7 @@ const id = Math.random().toString(36).substring(7);
       <NDatePicker v-model:formatted-value="compVal" v-maska="'##.##.####'" type="date" :actions="null"
         format="dd.MM.yyyy" value-format="dd.MM.yyyy" :placeholder="$t('dateFormat')"
         :status="schema?.$error ? 'error' : 'success'" :first-day-of-week="0" clearable
-        :is-date-disabled="isDateDisabled" />
+        :is-date-disabled="isDateDisabled" :disabled="disabled" />
     </label>
     <p v-if="schema?.$error && errorText" class="mt-[2px] text-sm text-error"
       :class="[size === 'small' ? 'text-xs' : '']">

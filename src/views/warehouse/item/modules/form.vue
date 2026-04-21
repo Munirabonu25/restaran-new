@@ -242,7 +242,7 @@ watch(
         :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
 
       <div class="col-span-12 overflow-x-auto">
-        <n-table :single-line="false">
+        <n-table :single-line="false" size="small">
           <thead>
             <tr>
               <th>№</th>

@@ -135,7 +135,7 @@ onMounted(() => {
       </div>
 
       <div class="intro-y my-4">
-        <n-table :single-line="false">
+        <n-table :single-line="false" size="small">
           <thead>
             <tr>
               <th>№</th>
