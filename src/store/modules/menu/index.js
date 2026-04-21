@@ -259,16 +259,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
-          name: 'warehouse_inventory-document',
-          path: '/warehouse/inventory-document',
-          meta: {
-            title: 'inventoryDocument',
-            i18nKey: 'inventoryDocument',
-            permission: 'view inventory',
-            icon: 'solar:inbox-in-bold-duotone',
-          }
-        },
-        {
           name: 'warehouse_transfer',
           path: '/warehouse/transfer',
           meta: {
@@ -276,6 +266,26 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             i18nKey: 'transfer',
             permission: 'view transfer',
             icon: 'solar:inbox-out-bold-duotone',
+          }
+        },
+        {
+          name: 'warehouse_write-off',
+          path: '/warehouse/write-off',
+          meta: {
+            title: 'writeOff',
+            i18nKey: 'writeOff',
+            permission: 'view write-off',
+            icon: 'solar:inbox-out-bold-duotone',
+          }
+        },
+        {
+          name: 'warehouse_inventory-document',
+          path: '/warehouse/inventory-document',
+          meta: {
+            title: 'inventoryDocument',
+            i18nKey: 'inventoryDocument',
+            permission: 'view inventory',
+            icon: 'solar:inbox-in-bold-duotone',
           }
         },
         {

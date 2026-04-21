@@ -103,4 +103,8 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   warehouse_transfer: () => import("@/views/warehouse/transfer/index.vue"),
   warehouse_transfer_update: () => import("@/views/warehouse/transfer/update/[id].vue"),
   warehouse_transfer_view: () => import("@/views/warehouse/transfer/view/[id].vue"),
+  "warehouse_write-off_create": () => import("@/views/warehouse/write-off/create/index.vue"),
+  "warehouse_write-off": () => import("@/views/warehouse/write-off/index.vue"),
+  "warehouse_write-off_update": () => import("@/views/warehouse/write-off/update/[id].vue"),
+  "warehouse_write-off_view": () => import("@/views/warehouse/write-off/view/[id].vue"),
 };

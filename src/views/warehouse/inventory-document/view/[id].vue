@@ -1,12 +1,14 @@
 <script setup>
 import { InventoryDocumentService } from '@/services/main/inventory-document.service'
-import { helpers, required, requiredIf } from '@vuelidate/validators';
+import { helpers, minValue, required, requiredIf } from '@vuelidate/validators';
 import { useRoute, useRouter } from 'vue-router';
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { jsonClone } from '~/packages/utils/src';
 import useVuelidate from '@vuelidate/core';
 import { formatNumberWithSpaces } from '@/utils/helper';
+import { $t } from '@/locales';
+import StatusTag from '@/components/custom/status-tag.vue';
 
 const router = useRouter()
 const route = useRoute()
@@ -42,8 +44,8 @@ const rules = {
   items: {
     $each: helpers.forEach({
       actualQty: { required },
-      priceSale: { required },
-      incomePrice: { required },
+      priceSale: { required, minValue: minValue(0.000001) },
+      incomePrice: { required, minValue: minValue(0.000001) },
     })
   }
 };
@@ -90,9 +92,31 @@ const printPage = () => {
   window.print()
 }
 
-const confirmTransfer = async (type) => {
+const acceptInventoryDocument = async () => {
+  if (await validate()) {
+    try {
+      const payload = form.value.items?.map(value => ({
+        itemId: value?.item?.id,
+        priceSale: value?.priceSale,
+        incomePrice: value?.incomePrice,
+      }))
+
+      const { data: response } = await InventoryDocumentService.accept(form.value?.id, payload);
+
+      window.$message?.success(response?.message);
+
+      getData()
+    } catch (error) {
+      console.log(error);
+
+      window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'));
+    }
+  }
+}
+
+const rejectInventoryDocument = async () => {
   try {
-    const { data: response } = await InventoryDocumentService[type](data.value?.id);
+    const { data: response } = await InventoryDocumentService.reject(form.value?.id);
 
     window.$message?.success(response?.message);
 
@@ -111,7 +135,7 @@ const confirmAction = (type) => {
     positiveText: t('confirm'),
     negativeText: t('cancel'),
     onPositiveClick: () => {
-      confirmTransfer(type);
+      type === 'accept' ? acceptInventoryDocument() : rejectInventoryDocument();
     }
   });
 }
@@ -138,12 +162,26 @@ onMounted(() => {
           <span>{{ form?.regNumber }}</span>
         </div>
         <div class="flex flex-row gap-2">
+          <span>{{ $t('createdEmployeeFullName') }}:</span>
+          <span>{{ form?.createdEmployeeFullName }}</span>
+        </div>
+        <div class="flex flex-row gap-2">
           <span>{{ $t('countedEmployeeFullName') }}:</span>
           <span>{{ form?.countedEmployeeFullName }}</span>
         </div>
         <div class="flex flex-row gap-2">
+          <span>{{ $t('processedEmployeeFullName') }}:</span>
+          <span>{{ form?.processedEmployeeFullName }}</span>
+        </div>
+        <div class="flex flex-row gap-2">
           <span>{{ $t('description') }}:</span>
           <span>{{ form?.description }}</span>
+        </div>
+        <div class="flex flex-row gap-2">
+          <span>{{ $t('status') }}:</span>
+          <span>
+            <StatusTag size="small" :item="form" paramName="inventoryStatus" translateKey="inventoryStatus" />
+          </span>
         </div>
       </div>
 
@@ -172,13 +210,15 @@ onMounted(() => {
                 {{ value?.item?.itemUnit?.name }}
               </td>
               <td>
-                <CInputNumber v-if="form.inventoryStatus === 'REVIEW' && value?.differenceQty > 0 && !value?.oldIncomePrice"
+                <CInputNumber
+                  v-if="form.inventoryStatus === 'REVIEW' && value?.differenceQty > 0 && !value?.oldIncomePrice"
                   v-model:value="value.incomePrice" :disabled="loading" :placeholder="$t('incomePrice')"
                   :schema="v$.items.$each.$response.$data[index].incomePrice" :error-text="false" />
                 <span v-else>{{ formatNumberWithSpaces(value?.incomePrice) }}</span>
               </td>
               <td>
-                <CInputNumber v-if="form.inventoryStatus === 'REVIEW' && value?.differenceQty > 0 && !value?.oldPriceSale"
+                <CInputNumber
+                  v-if="form.inventoryStatus === 'REVIEW' && value?.differenceQty > 0 && !value?.oldPriceSale"
                   v-model:value="value.priceSale" :disabled="loading" :placeholder="$t('priceSale')"
                   :schema="v$.items.$each.$response.$data[index].priceSale" :error-text="false" />
                 <span v-else>{{ formatNumberWithSpaces(value?.priceSale) }}</span>
@@ -209,13 +249,13 @@ onMounted(() => {
         <NButton size="medium" :loading="loading" @click="cancel">
           {{ $t('back') }}
         </NButton>
-        <NButton v-if="form?.inventoryStatus === 'REVIEW' && $can('reject inventory')" size="medium" type="warning"
+        <NButton v-if="form?.inventoryStatus === 'REVIEW' && $can('reject inventory')" size="medium" type="error"
           :loading="loading" @click="confirmAction('reject')">
-          {{ $t('backAll') }}
+          {{ $t('reject') }}
         </NButton>
-        <NButton v-if="form?.inventoryStatus === 'REVIEW' && $can('accept inventory')" size="medium" type="primary"
+        <NButton v-if="form?.inventoryStatus === 'REVIEW' && $can('accept inventory')" size="medium" type="success"
           :loading="loading" @click="confirmAction('accept')">
-          {{ $t('acceptAll') }}
+          {{ $t('accept') }}
         </NButton>
         <NButton v-if="form?.inventoryStatus === 'READY'" size="medium" type="info" :loading="loading"
           @click="printPage">

@@ -318,7 +318,7 @@ export const generatedRoutes: GeneratedRoute[] = [
             meta: {
               title: 'candidateCertificateView',
               i18nKey: 'candidateCertificateView'
-            },
+            }
           },
           {
             name: 'main_candidate-laboratory_view',
@@ -937,6 +937,44 @@ export const generatedRoutes: GeneratedRoute[] = [
             meta: {
               title: 'transferView',
               i18nKey: 'transferView'
+            }
+          }
+        ]
+      },
+      {
+        name: 'warehouse_write-off',
+        path: '/warehouse/write-off',
+        component: 'view.warehouse_write-off',
+        meta: {
+          title: 'writeOff',
+          i18nKey: 'writeOff'
+        },
+        children: [
+          {
+            name: 'warehouse_write-off_create',
+            path: '/warehouse/write-off/create',
+            component: 'view.warehouse_write-off_create',
+            meta: {
+              title: 'writeOffCreate',
+              i18nKey: 'writeOffCreate'
+            }
+          },
+          {
+            name: 'warehouse_write-off_update',
+            path: '/warehouse/write-off/update/:id',
+            component: 'view.warehouse_write-off_update',
+            meta: {
+              title: 'writeOffUpdate',
+              i18nKey: 'writeOffUpdate'
+            }
+          },
+          {
+            name: 'warehouse_write-off_view',
+            path: '/warehouse/write-off/view/:id',
+            component: 'view.warehouse_write-off_view',
+            meta: {
+              title: 'writeOffView',
+              i18nKey: 'writeOffView'
             }
           }
         ]

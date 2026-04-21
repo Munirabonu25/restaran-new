@@ -257,6 +257,10 @@ const routeMap: RouteMap = {
   "warehouse_transfer_create": "/warehouse/transfer/create",
   "warehouse_transfer_update": "/warehouse/transfer/update/:id",
   "warehouse_transfer_view": "/warehouse/transfer/view/:id",
+  "warehouse_write-off": "/warehouse/write-off",
+  "warehouse_write-off_create": "/warehouse/write-off/create",
+  "warehouse_write-off_update": "/warehouse/write-off/update/:id",
+  "warehouse_write-off_view": "/warehouse/write-off/view/:id",
   "check": "/check/:id"
 };
 

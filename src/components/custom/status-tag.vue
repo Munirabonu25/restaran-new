@@ -4,13 +4,14 @@ const props = withDefaults(
     item: Object;
     paramName: String;
     translateKey: String;
+    size?: String;
   }>(),
   {
   }
 );
 
 const getType = () => {
-  if (['READY', 'PAID', 'ACCEPTED'].includes(props.item?.[props?.paramName])) {
+  if (['READY', 'PAID', 'ACCEPTED', 'COMPLETED'].includes(props.item?.[props?.paramName])) {
     return 'success'
   }
 
@@ -32,7 +33,7 @@ const getType = () => {
 </script>
 
 <template>
-  <n-tag :bordered="false" :type="getType()">
+  <n-tag :bordered="false" :type="getType()" v-bind="props">
     {{ $t(`${translateKey ? translateKey + '.' : ''}${item?.[paramName]}`) }}
   </n-tag>
 </template>

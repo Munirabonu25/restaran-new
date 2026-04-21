@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
-import { helpers, required, requiredIf } from '@vuelidate/validators';
+import { helpers, minValue, required, requiredIf } from '@vuelidate/validators';
 import useVuelidate from '@vuelidate/core';
 import { ItemService } from "@/services/main/item.service";
 import { DepartmentService } from '@/services/main/department.service';
@@ -55,8 +55,8 @@ const rules = {
       termOfItem: {},
       count: { required },
       itemId: { required },
-      priceSale: { required },
-      incomePrice: { required },
+      priceSale: { required, minValue: minValue(0.000001) },
+      incomePrice: { required, minValue: minValue(0.000001) },
     })
   }
 };

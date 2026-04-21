@@ -57,7 +57,9 @@ const {
     { key: 'regNumber', title: $t('regNumber'), minWidth: 100 },
     { key: 'departmentName', title: $t('departmentName'), minWidth: 100 },
     { key: 'description', title: $t('description'), minWidth: 100 },
+    { key: 'createdEmployeeFullName', title: $t('createdEmployeeFullName'), minWidth: 100 },
     { key: 'countedEmployeeFullName', title: $t('countedEmployeeFullName'), minWidth: 100 },
+    { key: 'processedEmployeeFullName', title: $t('processedEmployeeFullName'), minWidth: 100 },
     {
       key: 'status',
       title: $t('status'),
