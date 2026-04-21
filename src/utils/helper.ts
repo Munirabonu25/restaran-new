@@ -242,16 +242,23 @@ const formatNumberWithSpaces = (value: any, symbol = ' ') => {
   if (value === null || value === undefined || value === '') return ''
 
   // faqat raqam, nuqta va minus belgini qoldiramiz
-  let numberString = String(value).replace(/[^\d.-]/g, '')
+  let val = String(value).replace(/[^\d.-]/g, '')
 
-  if (!numberString || isNaN(Number(numberString))) {
+  if (!val || isNaN(Number(val))) {
     return ''
   }
 
-  const rounded = Number(numberString)
+  // Floating point precision artifactlarni tozalash (masalan: 0.7999999998 -> 0.8)
+  // 8 xonagacha yaxlitlaymiz, bu ko'pincha yetarli
+  const num = Number(val)
+  const cleanedNumber = Number(num.toFixed(8)).toString()
 
-  // 3 xonadan keyin belgi (space, comma va h.k.)
-  return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, symbol)
+  const parts = cleanedNumber.split('.')
+
+  // 3 xonadan keyin belgi (space, comma va h.k.) faqat butun qism uchun
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, symbol)
+
+  return parts.join('.')
 }
 
 const setTodaysDate = (days = 0) => {
