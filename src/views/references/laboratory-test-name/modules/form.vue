@@ -127,7 +127,16 @@ const save = async () => {
     try {
       loading.value = true;
 
-      await LaboratoryTestNameService[item.value ? 'update' : 'create'](form.value);
+      const payload = {
+        ...form.value,
+
+        laboratoryTestConclusions: form.value.laboratoryTestConclusions?.map(item => ({
+          ...item,
+          base64: item?.base64 ? item?.base64.replace(/^data:image\/\w+;base64,/u, '') : null,
+        }))
+      }
+
+      await LaboratoryTestNameService[item.value ? 'update' : 'create'](payload);
 
       window.$message?.success($t(`messages.${item.value ? 'update' : 'create'}`));
 
@@ -389,7 +398,8 @@ watch(
                 <td>{{ index + 1 }}</td>
                 <td>
                   <CTreeSelect multiple v-model:value="item.departmentIds" :disabled="loading"
-                    class="col-span-12 md:col-span-4" :options="getFilteredDepartmentList(index)" :schema="v$.laboratoryTestConclusions.$each.$response.$data[index].departmentIds"
+                    class="col-span-12 md:col-span-4" :options="getFilteredDepartmentList(index)"
+                    :schema="v$.laboratoryTestConclusions.$each.$response.$data[index].departmentIds"
                     :render-label="item => getSelectLabel(item, 'name')" value-field="id" />
                 </td>
                 <td>
