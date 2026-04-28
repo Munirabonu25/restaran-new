@@ -202,10 +202,10 @@ onMounted(() => {
                 <tbody>
                   <tr v-for="(item, index) in usageData?.laboratoryTests" :key="index">
                     <td>{{ item?.labTestName }}</td>
-                    <td></td>
+                    <td>{{ usageData?.paymentDate?.slice(0,10) }}</td>
                     <td>
                       <div class="flex flex-row justify-between" v-if="item?.laboratoryTestConclusion">
-                        {{ item?.laboratoryTestConclusion?.comment }} {{ usageData?.paymentDate }}
+                        {{ item?.laboratoryTestConclusion?.comment }}
                         <img v-if="item?.laboratoryTestConclusion?.attachment"
                           :src="`${assetURL}${item?.laboratoryTestConclusion?.attachment?.url}`" alt=""
                           class="w-[50px] h-[38px]">
