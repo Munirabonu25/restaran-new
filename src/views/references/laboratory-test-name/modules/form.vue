@@ -132,7 +132,7 @@ const save = async () => {
 
         laboratoryTestConclusions: form.value.laboratoryTestConclusions?.map(item => ({
           ...item,
-          base64: item?.base64 ? item?.base64.replace(/^data:image\/\w+;base64,/u, '') : null,
+          base64: item?.base64?.includes('base64') ? item?.base64 : null,
         }))
       }
 
