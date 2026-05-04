@@ -132,7 +132,7 @@ const save = async () => {
 
         laboratoryTestConclusions: form.value.laboratoryTestConclusions?.map(item => ({
           ...item,
-          base64: item?.base64?.includes('base64') ? item?.base64 : null,
+          base64: item?.base64 ? item?.base64.replace(/^data:image\/\w+;base64,/u, '') : null,
         }))
       }
 
@@ -162,7 +162,7 @@ const getUpdatingItem = async id => {
 
     form.value.id = updateItem?.id;
     form.value.name = updateItem?.name || '';
-    form.value.price = updateItem?.price || '';
+    form.value.price = updateItem?.price || 0;
     form.value.comment = updateItem?.comment || '';
     form.value.orderNumber = +updateItem?.orderNumber || '';
     form.value.base64 = updateItem?.attachment?.url || null;
