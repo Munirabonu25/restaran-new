@@ -137,7 +137,7 @@ onMounted(() => {
               </td>
               <td v-for="(value, key) in paymentList" :key="key">
                 {{formatNumberWithSpaces(
-                  item?.payments?.reduce((a, b) => a + (b?.paymentTypeId === value?.id ? b?.value : 0), 0)
+                  [...(item?.payments || []), ...(item?.plasmaLabPayments || [])]?.reduce((a, b) => a + (b?.paymentTypeId === value?.id ? b?.value : 0), 0)
                 )}}
               </td>
             </tr>
@@ -147,8 +147,10 @@ onMounted(() => {
               <td colspan="2" class="text-center font-bold">{{ $t('total') }}</td>
               <td v-for="(value, key) in paymentList" :key="key" class="font-bold">
                 {{formatNumberWithSpaces(
-                  data?.reduce((a, b) => a + (b?.payments?.reduce((a, b) => a + (b?.paymentTypeId === value?.id ? b?.value
-                    : 0),
+                  data?.reduce((a, b) => a + ([...(b?.payments || []), ...(b?.plasmaLabPayments || [])]?.reduce((a, b) => a +
+                    (b?.paymentTypeId
+                      === value?.id ? b?.value
+                      : 0),
                     0)), 0)
                 )}}
               </td>
