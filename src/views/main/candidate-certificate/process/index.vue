@@ -97,11 +97,36 @@ const {
           }
         });
 
-        return h('div', { class: 'flex items-center justify-center gap-2' }, [checkBtn].filter(Boolean));
+        const backBtn = row?.medicalExaminationStatus === 'CERTIFICATE_IN_PROGRESS' && h(ButtonIcon, {
+          size: 'small',
+          icon: 'mingcute:back-2-line',
+          iconClass: '!text-error',
+          withConfirm: true,
+          permission: 'change certificate-examination-status',
+          tooltipContent: $t('backBtn'),
+          positiveClick: () => changeExaminationStatus(row)
+        });
+
+        return h('div', { class: 'flex items-center justify-center gap-2' }, [checkBtn, backBtn].filter(Boolean));
       }
     }
   ]
 });
+
+const changeExaminationStatus = async item => {
+  try {
+    const { data: response } = await CandidateService.changeExaminationStatus(item?.id, 'UNDER_EXAMINATION');
+
+    window.$message?.success(response?.message || $t('successMessage'));
+
+    getData();
+  } catch (error) {
+    console.log(error);
+
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'));
+  }
+};
+
 
 watch(search.value, () => {
   pagination.onUpdatePage(1)

@@ -52,6 +52,9 @@ const CandidateService = {
   listProcessCertificate: payload => {
     return api.post(`/candidate-service-usage/list-process-certificate`, payload)
   },
+  changeExaminationStatus: (id, medicalExaminationStatus) => {
+    return api.get(`/candidate-service-usage/change-examination-status/${id}?medicalExaminationStatus=${medicalExaminationStatus}`)
+  },
   serviceUsageDelete: id => {
     return api.delete(`/candidate-service-usage/delete/${id}`)
   },
