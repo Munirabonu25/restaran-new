@@ -230,6 +230,16 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       }
     },
     {
+      name: 'contracts',
+      path: '/contracts',
+      meta: {
+        title: 'contracts',
+        i18nKey: 'contracts',
+        permission: 'view contract',
+        icon: 'mdi:contract',
+      }
+    },
+    {
       name: 'warehouse',
       path: '/warehouse',
       meta: {

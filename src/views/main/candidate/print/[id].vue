@@ -134,8 +134,8 @@ onMounted(() => {
           style="width: 200mm;background-color: #fff; padding:16px; color:#000; display:flex; flex-direction:column; justify-content:space-between; height:1060px; font-family:Arial, sans-serif;">
           <div class="flex flex-row justify-between items-center">
             <div class="w-[320px]">
-              Ўзбекистон Республикаси Соғлиқни Сақлаш вазирлигининг 2022 йил 17 январдаги 16-сонли буйруқ билан
-              тасдиқланган 025 – х/ш сонли тиббий ҳужжат шакли
+              O'zbekiston Respublikasi Sog'liqni Saqlash vazirligining 2022-yil 17-yanvardagi 16-sonli buyruq bilan
+              tasdiqlangan 025 – x/sh sonli tibbiy hujjat shakli
             </div>
 
             <img alt="Tibbiy ko'rik" class="w-[200px]" src="/logo-full.png" />
@@ -150,39 +150,39 @@ onMounted(() => {
             ${usageData?.candidate?.parentName || ''}` }}
           </div>
 
-          <div class="grid grid-cols-12 gap-y-2 mt-4">
+          <div class="grid grid-cols-12 gap-x-4 gap-y-2 mt-4">
             <div class="col-span-3 flex flex-col">
-              <span>ЖШШИР</span>
+              <span>JSHSHIR</span>
               <span class="font-medium">{{ usageData?.candidate?.pinfl }}</span>
             </div>
             <div class="col-span-3 flex flex-col">
-              <span>Паспорт (ИД карта) серияси ва рақами</span>
+              <span>Pasport (ID karta)  seriyasi va raqami</span>
               <span class="font-medium">{{ usageData?.candidate?.passportNumber }}</span>
             </div>
             <div class="col-span-3 flex flex-col">
-              <span>Туғилган сана</span>
+              <span>Tug'ilgan sana</span>
               <span class="font-medium">{{ usageData?.candidate?.birthDate }}</span>
             </div>
             <div class="col-span-3 flex flex-col">
-              <span>Яшаш манзили</span>
+              <span>Yashash manzili</span>
               <span class="font-medium">{{ usageData?.candidate?.address }}</span>
             </div>
             <div class="col-span-3 flex flex-col">
-              <span>Телефон рақами</span>
+              <span>Telefon raqami</span>
               <span class="font-medium">{{ usageData?.candidate?.phoneNumber }}</span>
             </div>
             <div class="col-span-3 flex flex-col">
-              <span>Иш/ўқиш жойи</span>
+              <span>Ish/o'qish joyi</span>
               <span class="font-medium">
                 {{ usageData?.candidate?.contractor?.name || usageData?.candidate?.workplace }}
               </span>
             </div>
             <div v-if="is86" class="col-span-3 flex flex-col">
-              <span>Категория</span>
+              <span>Kategoriya</span>
               <span class="font-medium">{{ usageData?.licenseCategories }}</span>
             </div>
             <div v-if="is86" class="col-span-3 flex flex-col">
-              <span>Алохида белгилари</span>
+              <span>Alohida belgilari</span>
               <span class="font-medium">
                 {{usageData?.distinctiveTraits?.map(item => getSelectLabel(item, 'name', true))?.join(', ')}}
               </span>
@@ -194,16 +194,16 @@ onMounted(() => {
               <table class="custom-table">
                 <thead>
                   <tr>
-                    <th>Мутахассис</th>
-                    <th>Сана</th>
-                    <th>Тиббий кўрик хулосаси</th>
+                    <th>Mutaxassis</th>
+                    <th>Sana</th>
+                    <th>Tibbiy ko'rik xulosasi</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="(item, index) in usageData?.laboratoryTests" :key="index">
                     <td>{{ item?.labTestName }}</td>
                     <td>
-                      <template v-if="item?.laboratoryTestConclusion">
+                      <template v-if="item?.laboratoryTestConclusion && !item?.labTestName?.toLowerCase().includes('xulosa')">
                         {{ usageData?.paymentDate?.slice(0, 10) }}
                       </template>
                     </td>
@@ -222,17 +222,17 @@ onMounted(() => {
 
           </div>
 
-          <div class="flex flex-row justify-between">
-            <div class="font-medium">
+<!--          <div class="flex flex-row justify-between">-->
+<!--            <div class="font-medium">-->
 
-            </div>
-            <div>
-              Сана:
-              <span class="font-medium">
-                {{ usageData?.createdDate }}
-              </span>
-            </div>
-          </div>
+<!--            </div>-->
+<!--            <div>-->
+<!--              Sana:-->
+<!--              <span class="font-medium">-->
+<!--                {{ usageData?.createdDate }}-->
+<!--              </span>-->
+<!--            </div>-->
+<!--          </div>-->
         </div>
       </div>
     </div>

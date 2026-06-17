@@ -24,6 +24,7 @@ export const views: Record<LastLevelRouteKey, RouteComponent | (() => Promise<Ro
   contractor_buyer: () => import("@/views/contractor/buyer/index.vue"),
   contractor_buyer_view: () => import("@/views/contractor/buyer/view/[id].vue"),
   contractor_supplier: () => import("@/views/contractor/supplier/index.vue"),
+  contracts: () => import("@/views/contracts/index.vue"),
   "document-setting": () => import("@/views/document-setting/index.vue"),
   home: () => import("@/views/home/index.vue"),
   hrm_department: () => import("@/views/hrm/department/index.vue"),

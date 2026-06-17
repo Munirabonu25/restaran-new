@@ -166,10 +166,12 @@ const routeMap: RouteMap = {
   "403": "/403",
   "404": "/404",
   "500": "/500",
+  "check": "/check/:id",
   "contractor": "/contractor",
   "contractor_buyer": "/contractor/buyer",
   "contractor_buyer_view": "/contractor/buyer/view/:id",
   "contractor_supplier": "/contractor/supplier",
+  "contracts": "/contracts",
   "document-setting": "/document-setting",
   "home": "/home",
   "hrm": "/hrm",
@@ -260,8 +262,7 @@ const routeMap: RouteMap = {
   "warehouse_write-off": "/warehouse/write-off",
   "warehouse_write-off_create": "/warehouse/write-off/create",
   "warehouse_write-off_update": "/warehouse/write-off/update/:id",
-  "warehouse_write-off_view": "/warehouse/write-off/view/:id",
-  "check": "/check/:id"
+  "warehouse_write-off_view": "/warehouse/write-off/view/:id"
 };
 
 /**
