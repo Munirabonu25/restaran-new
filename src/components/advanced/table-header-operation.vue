@@ -12,10 +12,16 @@ const props = withDefaults(
     addButton?: boolean;
     loading?: boolean;
     columnSetting?: boolean;
+    downloadExcel?: boolean;
+    downloadLoading?: boolean;
+    downloadDisabled?: boolean;
   }>(),
   {
     addButton: true,
     columnSetting: true,
+    downloadExcel: false,
+    downloadLoading: false,
+    downloadDisabled: false,
   }
 );
 
@@ -23,6 +29,7 @@ interface Emits {
   (e: 'add'): void;
   (e: 'delete'): void;
   (e: 'refresh'): void;
+  (e: 'download'): void;
 }
 
 const emit = defineEmits<Emits>();
@@ -42,11 +49,22 @@ function batchDelete() {
 function refresh() {
   emit('refresh');
 }
+
+function download() {
+  emit('download');
+}
 </script>
 
 <template>
   <NSpace :align="itemAlign" wrap justify="end" class="lt-sm:w-200px">
     <slot name="prefix"></slot>
+    <NButton v-if="downloadExcel" size="small" type="success" :loading="downloadLoading" :disabled="downloadDisabled"
+      @click="download">
+      <template #icon>
+        <icon-vscode-icons-file-type-excel class="text-icon" />
+      </template>
+      {{ $t('downloadExcel') }}
+    </NButton>
     <slot name="default">
       <NButton v-if="addButton" size="small" type="primary" @click="add">
         <template #icon>
