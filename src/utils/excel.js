@@ -16,6 +16,8 @@ import { formatNumberWithSpaces } from '@/utils/helper';
  * @property {(row:any,index:number)=>any} [value]  Custom cell value resolver (overrides `key`).
  * @property {boolean}  [numeric]  Treat the value as a number (thousands-formatted, summable).
  * @property {'sum'|((rows:any[])=>any)} [summary]  How to build this column's value in total rows.
+ * @property {ExcelColumn[]} [children]  Leaf columns under a grouped header (renders a two-row header:
+ *                                       this column's `title` spans its children, leaf columns hold the data).
  *
  * @typedef {Object} ExcelGroup
  * @property {string} label  Group title row text.
@@ -43,8 +45,10 @@ const alignmentFor = column => {
 const writeCell = (cell, rawValue, column) => {
   if (column?.numeric) {
     const num = Number(rawValue);
-    cell.value = Number.isFinite(num) ? num : 0;
-    cell.numFmt = '#,##0';
+    const value = Number.isFinite(num) ? num : 0;
+    cell.value = value;
+    // Keep decimals as-is (no rounding); integers stay clean (no trailing dot/zeros).
+    cell.numFmt = Number.isInteger(value) ? '#,##0' : '#,##0.########';
   } else {
     cell.value = rawValue ?? '';
   }
@@ -112,13 +116,53 @@ const writeHeaderBlock = (worksheet, { title, info, columnCount }) => {
   if (title || info.length) worksheet.addRow([]);
 };
 
+const flattenColumns = columns => columns.flatMap(column => (column.children?.length ? column.children : [column]));
+
+const styleHeaderCell = cell => {
+  cell.font = { bold: true };
+  cell.fill = HEADER_FILL;
+  cell.border = ALL_BORDERS;
+  cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+};
+
 const writeColumnHeaders = (worksheet, columns) => {
-  const headerRow = worksheet.addRow(columns.map(column => column.title));
-  headerRow.eachCell(cell => {
-    cell.font = { bold: true };
-    cell.fill = HEADER_FILL;
-    cell.border = ALL_BORDERS;
-    cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+  const hasGroups = columns.some(column => column.children?.length);
+
+  if (!hasGroups) {
+    const headerRow = worksheet.addRow(columns.map(column => column.title));
+    headerRow.eachCell(cell => styleHeaderCell(cell));
+    return;
+  }
+
+  const row1 = worksheet.addRow([]);
+  const row2 = worksheet.addRow([]);
+
+  const styleAndMerge = (top, left, bottom, right) => {
+    for (let r = top; r <= bottom; r += 1) {
+      for (let c = left; c <= right; c += 1) {
+        styleHeaderCell(worksheet.getRow(r).getCell(c));
+      }
+    }
+    worksheet.mergeCells(top, left, bottom, right);
+  };
+
+  let colIdx = 1;
+  columns.forEach(column => {
+    const children = column.children || [];
+    if (children.length) {
+      worksheet.getRow(row1.number).getCell(colIdx).value = column.title;
+      styleAndMerge(row1.number, colIdx, row1.number, colIdx + children.length - 1);
+      children.forEach((child, idx) => {
+        const cell = worksheet.getRow(row2.number).getCell(colIdx + idx);
+        cell.value = child.title;
+        styleHeaderCell(cell);
+      });
+      colIdx += children.length;
+    } else {
+      worksheet.getRow(row1.number).getCell(colIdx).value = column.title;
+      styleAndMerge(row1.number, colIdx, row2.number, colIdx);
+      colIdx += 1;
+    }
   });
 };
 
@@ -177,9 +221,10 @@ export async function exportToExcel(options) {
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet(sheetName);
 
-  const ctx = { worksheet, columns, totalLabel };
+  const leafColumns = flattenColumns(columns);
+  const ctx = { worksheet, columns: leafColumns, totalLabel };
 
-  writeHeaderBlock(worksheet, { title, info, columnCount: columns.length || 1 });
+  writeHeaderBlock(worksheet, { title, info, columnCount: leafColumns.length || 1 });
   writeColumnHeaders(worksheet, columns);
 
   if (Array.isArray(groups)) {
@@ -191,11 +236,11 @@ export async function exportToExcel(options) {
   } else {
     const list = rows || [];
     list.forEach((dataRow, index) => writeDataRow(ctx, dataRow, index));
-    const hasSummary = columns.some(column => column.summary);
+    const hasSummary = leafColumns.some(column => column.summary);
     if (grandTotal && hasSummary && list.length) writeSummaryRow(ctx, list);
   }
 
-  columns.forEach((column, idx) => {
+  leafColumns.forEach((column, idx) => {
     worksheet.getColumn(idx + 1).width = column.width || 18;
   });
 
