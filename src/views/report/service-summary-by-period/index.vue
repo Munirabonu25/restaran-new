@@ -4,11 +4,13 @@ import { ReportService } from '@/services/main/report.service';
 import { DepartmentService } from '@/services/main/department.service';
 import { $t } from '@/locales';
 import { PaymentTypeService } from "@/services/main/payment-type.service.js";
-import { formatNumberWithSpaces, getSelectLabel } from "@/utils/helper.js";
+import { findNodeNameById, formatNumberWithSpaces, getSelectLabel } from "@/utils/helper.js";
+import { exportToExcel } from '@/utils/excel';
 
 const departmentList = ref([]);
 const paymentList = ref([]);
 const loading = ref(false)
+const exporting = ref(false)
 const data = ref([])
 
 const search = ref({
@@ -31,6 +33,48 @@ const getData = async () => {
     console.log(error);
   } finally {
     loading.value = false
+  }
+}
+
+const summaryColumns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  { key: 'paymentDate', title: $t('date'), width: 20 },
+  ...paymentList.value.map(payment => ({
+    title: getSelectLabel(payment, 'name', true),
+    width: 18,
+    numeric: true,
+    summary: 'sum',
+    value: row => [...(row?.payments || []), ...(row?.plasmaLabPayments || [])].reduce((acc, item) => acc + (item?.paymentTypeId === payment?.id ? item?.value : 0), 0)
+  }))
+]
+
+const downloadExcel = async () => {
+  if (exporting.value || !data.value?.length) return
+
+  exporting.value = true
+
+  const period = `${search.value.startDate || ''} - ${search.value.endDate || ''}`
+  const departmentName = findNodeNameById(departmentList.value, search.value.departmentId)
+
+  try {
+    await exportToExcel({
+      fileName: `${$t('serviceSummaryByPeriod')} ${period}`,
+      sheetName: $t('serviceSummaryByPeriod'),
+      title: $t('serviceSummaryByPeriod'),
+      info: [
+        { label: $t('department'), value: departmentName },
+        { label: $t('period'), value: period }
+      ],
+      columns: summaryColumns(),
+      rows: data.value,
+      grandTotal: true,
+      totalLabel: $t('total')
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
   }
 }
 
@@ -113,7 +157,8 @@ onMounted(() => {
           <p>{{ $t('serviceSummaryByPeriod') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
-            :add-button="false" />
+            :add-button="false" :download-excel="true" :download-loading="exporting"
+            :download-disabled="!data?.length" @download="downloadExcel" />
         </div>
       </template>
 

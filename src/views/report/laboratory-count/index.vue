@@ -4,9 +4,11 @@ import { ReportService } from '@/services/main/report.service';
 import { DepartmentService } from '@/services/main/department.service';
 import { $t } from '@/locales';
 import { formatNumberWithSpaces } from '@/utils/helper';
+import { exportToExcel } from '@/utils/excel';
 
 const departmentList = ref([])
 const loading = ref(false)
+const exporting = ref(false)
 const data = ref([])
 
 const search = ref({
@@ -14,6 +16,46 @@ const search = ref({
   startDate: null,
   departmentIds: []
 })
+
+const labColumns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  { key: 'type', title: $t('type'), width: 18 },
+  { key: 'name', title: $t('name'), width: 50 },
+  { key: 'count', title: $t('count'), width: 14, numeric: true, summary: 'sum' }
+]
+
+const downloadExcel = async () => {
+  if (exporting.value || !data.value?.length) return
+
+  exporting.value = true
+
+  const period = `${search.value.startDate || ''} - ${search.value.endDate || ''}`
+
+  const groups = data.value.map(item => ({
+    label: item?.departmentName || '',
+    rows: [
+      ...(item?.services || []).map(service => ({ type: $t('services'), name: service?.name, count: service?.count })),
+      ...(item?.tests || []).map(test => ({ type: $t('tests'), name: test?.name, count: test?.count }))
+    ]
+  }))
+
+  try {
+    await exportToExcel({
+      fileName: `${$t('laboratoryCount')} ${period}`,
+      sheetName: $t('laboratoryCount'),
+      title: $t('laboratoryCount'),
+      info: [{ label: $t('period'), value: period }],
+      columns: labColumns(),
+      groups,
+      totalLabel: $t('total')
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
+  }
+}
 
 const getData = async () => {
   if (!search.value.startDate || !search.value.endDate || !search.value.departmentIds?.length) return
@@ -87,7 +129,8 @@ onMounted(() => {
           <p>{{ $t('laboratoryCount') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData" :add-button="false"
-            :columnSetting="false" />
+            :columnSetting="false" :download-excel="true" :download-loading="exporting" :download-disabled="!data?.length"
+            @download="downloadExcel" />
         </div>
       </template>
 

@@ -6,11 +6,13 @@ import { formatNumberWithSpaces } from "@/utils/helper";
 import { ref, watch, onMounted, inject, h } from "vue";
 import { useTable } from '@/hooks/common/table';
 import { mapNameToLabel } from "@/utils/helper";
+import { exportToExcel } from '@/utils/excel';
 import { $t } from '@/locales';
 import _ from "lodash";
 
 const itemCategoryList = ref([])
 const departmentList = ref([]);
+const exporting = ref(false)
 
 const getCaptionDepWithId = (id) => departmentList.value?.deepFind('children', el => el.id === id);
 
@@ -77,6 +79,48 @@ const {
 
   ]
 });
+
+const report5Columns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  { key: 'name', title: $t('name'), width: 35, align: 'left' },
+  { title: $t('itemUnit'), width: 14, value: row => row?.itemUnit?.name },
+  { key: 'remaining', title: $t('remaining'), width: 16, numeric: true },
+  ...search.value.departmentIds.map(dep => ({
+    title: getCaptionDepWithId(dep)?.name || '',
+    width: 18,
+    numeric: true,
+    value: row => row?.depsWithRemaining?.find(foo => foo?.depId === dep)?.depRemaining
+  }))
+]
+
+const downloadExcel = async () => {
+  if (exporting.value || !data.value?.length) return
+
+  exporting.value = true
+
+  try {
+    const payload = {
+      page: 0,
+      limit: 10000,
+      search: search.value
+    }
+
+    const { data: response } = await WarehouseService.list(payload, search.value.activeTab)
+
+    await exportToExcel({
+      fileName: $t('report5'),
+      sheetName: $t('report5'),
+      title: $t('report5'),
+      columns: report5Columns(),
+      rows: response.data?.list || []
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
+  }
+}
 
 watch(search.value, () => {
   pagination.onUpdatePage(1)
@@ -151,7 +195,8 @@ onMounted(() => {
           <p>{{ $t('report5') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData" :add-button="false"
-            :columnSetting="false" />
+            :columnSetting="false" :download-excel="true" :download-loading="exporting" :download-disabled="!data?.length"
+            @download="downloadExcel" />
         </div>
       </template>
 

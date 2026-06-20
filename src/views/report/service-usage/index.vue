@@ -6,8 +6,11 @@ import { useTable } from '@/hooks/common/table';
 import StatusTag from '@/components/custom/status-tag.vue';
 import { $t } from '@/locales';
 import { NTag } from 'naive-ui';
+import { exportToExcel } from '@/utils/excel';
+import { findNodeNameById } from '@/utils/helper';
 
 const departmentList = ref([])
+const exporting = ref(false)
 
 const search = ref({
   value: '',
@@ -95,6 +98,63 @@ const {
   immediate: false
 });
 
+const usageColumns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  { key: 'createdDate', title: $t('createdDate'), width: 16 },
+  {
+    title: $t('fullName'),
+    width: 35,
+    value: row => `${row?.candidate?.lastName || ''} ${row?.candidate?.firstName || ''} ${row?.candidate?.parentName || ''}`.trim()
+  },
+  { key: 'candidate.birthDate', title: $t('birthDate'), width: 16 },
+  { key: 'candidate.phoneNumber', title: $t('phoneNumber'), width: 18 },
+  { key: 'candidate.address', title: $t('address'), width: 35 },
+  { key: 'serviceTypeName', title: $t('serviceName'), width: 30 },
+  {
+    title: $t('laboratoryServiceType'),
+    width: 40,
+    value: row => [...(row?.laboratories || []), ...(row?.laboratoryTests || [])].map(item => item?.labTestName || item?.laboratoryServiceTypeName).join(', ')
+  },
+  { key: 'servicePrice', title: $t('servicePrice'), width: 16, numeric: true, summary: 'sum' },
+  { key: 'afterServicePrice', title: $t('afterServicePrice'), width: 16, numeric: true, summary: 'sum' },
+  { key: 'paymentStatus', title: $t('paymentStatus'), width: 16, value: row => (row?.paymentStatus ? $t(row.paymentStatus) : '') },
+  {
+    title: $t('status'),
+    width: 20,
+    value: row => $t(`${row?.laboratoryStatus || row?.medicalExaminationStatus}`)
+  }
+]
+
+const downloadExcel = async () => {
+  if (exporting.value || !data.value?.length) return
+
+  exporting.value = true
+
+  const period = `${search.value.startDate || ''} - ${search.value.endDate || ''}`
+  const departmentName = findNodeNameById(departmentList.value, search.value.departmentId)
+
+  try {
+    await exportToExcel({
+      fileName: `${$t('serviceUsage')} ${period}`,
+      sheetName: $t('serviceUsage'),
+      title: $t('serviceUsage'),
+      info: [
+        { label: $t('department'), value: departmentName },
+        { label: $t('period'), value: period }
+      ],
+      columns: usageColumns(),
+      rows: data.value,
+      grandTotal: true,
+      totalLabel: $t('total')
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
+  }
+}
+
 const getDepartmentList = async () => {
   try {
     const payload = {
@@ -160,7 +220,8 @@ onMounted(() => {
           <p>{{ $t('serviceUsage') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
-            :add-button="false" />
+            :add-button="false" :download-excel="true" :download-loading="exporting"
+            :download-disabled="!data?.length" @download="downloadExcel" />
         </div>
       </template>
 

@@ -10,8 +10,11 @@ import { NTag } from "naive-ui";
 import { ZetReportService } from "@/services/main/zet-report.service.js";
 import { TokenService } from "@/services/token.service.js";
 import XReport from "@/views/main/sale/modules/x-report.vue";
+import { exportToExcel } from '@/utils/excel';
+import { findNodeNameById } from '@/utils/helper';
 
 const departmentList = ref([]);
+const exporting = ref(false);
 
 const search = ref({
   endDate: null,
@@ -113,6 +116,43 @@ const {
 
 const { checkedRowKeys } = useTableOperate(getData);
 
+const zetColumns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  { key: 'cashBoxName', title: $t('department'), width: 40 },
+  { key: 'startDate', title: $t('startDate'), width: 20 },
+  { key: 'endDate', title: $t('endDate'), width: 20 },
+  { title: $t('status'), width: 18, value: row => (row?.open ? $t('notClosed') : $t('closed')) }
+]
+
+const downloadExcel = async () => {
+  if (exporting.value || !data.value?.length) return
+
+  exporting.value = true
+
+  const period = `${search.value.startDate || ''} - ${search.value.endDate || ''}`
+  const departmentName = findNodeNameById(departmentList.value, search.value.departmentId)
+  const rows = data.value.filter(row => row?.id !== 'totals-row')
+
+  try {
+    await exportToExcel({
+      fileName: `${$t('zetReport')} ${period}`,
+      sheetName: $t('zetReport'),
+      title: $t('zetReport'),
+      info: [
+        { label: $t('department'), value: departmentName },
+        { label: $t('period'), value: period }
+      ],
+      columns: zetColumns(),
+      rows
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
+  }
+}
+
 watch(search.value, () => {
   getData()
 })
@@ -194,7 +234,8 @@ onMounted(() => {
           <p>{{ $t('zetReport') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
-            :add-button="false" />
+            :add-button="false" :download-excel="true" :download-loading="exporting"
+            :download-disabled="!data?.length" @download="downloadExcel" />
         </div>
       </template>
 

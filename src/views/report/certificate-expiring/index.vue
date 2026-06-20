@@ -6,11 +6,14 @@ import { ReportService } from '@/services/main/report.service';
 import { $t } from '@/locales';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 import { useRouter } from 'vue-router';
+import { exportToExcel } from '@/utils/excel';
+import { findNodeNameById } from '@/utils/helper';
 
 const router = useRouter()
 
 const activeTab = ref('expiring')
 const departmentList = ref([])
+const exporting = ref(false)
 
 const search = ref({
   value: '',
@@ -87,6 +90,58 @@ const {
   ]
 });
 
+const certificateColumns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  { key: 'certificateCreatedDate', title: $t('certificateCreatedDate'), width: 18 },
+  { key: 'certificateExpireDate', title: $t('certificateExpireDate'), width: 18 },
+  {
+    title: $t('fullName'),
+    width: 30,
+    value: row => `${row?.candidate?.lastName || ''} ${row?.candidate?.firstName || ''} ${row?.candidate?.parentName || ''}`.trim()
+  },
+  { key: 'candidate.birthDate', title: $t('birthDate'), width: 16 },
+  { key: 'candidate.phoneNumber', title: $t('phoneNumber'), width: 18 },
+  { key: 'candidate.address', title: $t('address'), width: 30 },
+  { key: 'serviceTypeName', title: $t('serviceName'), width: 30 },
+  {
+    title: $t('laboratoryServiceType'),
+    width: 30,
+    value: row => row?.laboratories?.map(item => item?.laboratoryServiceTypeName)?.join(', ')
+  }
+]
+
+const downloadExcel = async () => {
+  if (exporting.value || !data.value?.length) return
+
+  exporting.value = true
+
+  const departmentName = findNodeNameById(departmentList.value, search.value.departmentId)
+
+  try {
+    const payload = {
+      page: 0,
+      limit: 10000,
+      search: search.value
+    }
+
+    const { data: response } = await ReportService[activeTab.value === 'expiring' ? 'certificateExpiring' : 'certificateExpired'](payload)
+
+    await exportToExcel({
+      fileName: $t(activeTab.value),
+      sheetName: $t(activeTab.value),
+      title: $t(activeTab.value),
+      info: [{ label: $t('department'), value: departmentName }],
+      columns: certificateColumns(),
+      rows: response.data?.list || []
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
+  }
+}
+
 watch([search, activeTab], () => {
   pagination.onUpdatePage(1)
 }, { deep: true })
@@ -149,7 +204,8 @@ onMounted(() => {
           <p>{{ $t(`${activeTab}`) }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" :add-button="false"
-            @refresh="getData" />
+            :download-excel="true" :download-loading="exporting" :download-disabled="!data?.length"
+            @refresh="getData" @download="downloadExcel" />
         </div>
       </template>
 

@@ -4,8 +4,11 @@ import { ReportService } from '@/services/main/report.service';
 import { DepartmentService } from '@/services/main/department.service';
 import { useTable } from '@/hooks/common/table';
 import { $t } from '@/locales';
+import { exportToExcel } from '@/utils/excel';
+import { findNodeNameById } from '@/utils/helper';
 
 const departmentList = ref([])
+const exporting = ref(false)
 
 const search = ref({
   endDate: null,
@@ -46,6 +49,44 @@ const {
     { key: 'totalCount', title: $t('totalCount'), minWidth: 100 },
   ]
 });
+
+const usageCountColumns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  { key: 'serviceTypeName', title: $t('serviceType'), width: 50 },
+  { key: 'maleCount', title: $t('maleCount'), width: 18, numeric: true, summary: 'sum' },
+  { key: 'femaleCount', title: $t('femaleCount'), width: 18, numeric: true, summary: 'sum' },
+  { key: 'totalCount', title: $t('totalCount'), width: 18, numeric: true, summary: 'sum' }
+]
+
+const downloadExcel = async () => {
+  if (exporting.value || !data.value?.length) return
+
+  exporting.value = true
+
+  const period = `${search.value.startDate || ''} - ${search.value.endDate || ''}`
+  const departmentName = findNodeNameById(departmentList.value, search.value.departmentId)
+
+  try {
+    await exportToExcel({
+      fileName: `${$t('serviceUsageCount')} ${period}`,
+      sheetName: $t('serviceUsageCount'),
+      title: $t('serviceUsageCount'),
+      info: [
+        { label: $t('department'), value: departmentName },
+        { label: $t('period'), value: period }
+      ],
+      columns: usageCountColumns(),
+      rows: data.value,
+      grandTotal: true,
+      totalLabel: $t('total')
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
+  }
+}
 
 watch(search.value, () => {
   getData()
@@ -105,7 +146,8 @@ onMounted(() => {
           <p>{{ $t('serviceUsageCount') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData"
-            :add-button="false" />
+            :add-button="false" :download-excel="true" :download-loading="exporting"
+            :download-disabled="!data?.length" @download="downloadExcel" />
         </div>
       </template>
 

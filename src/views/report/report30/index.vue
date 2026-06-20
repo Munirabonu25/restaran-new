@@ -6,9 +6,12 @@ import { useTable } from '@/hooks/common/table';
 import StatusTag from '@/components/custom/status-tag.vue';
 import { $t } from '@/locales';
 import { NTag } from 'naive-ui';
-import { formatNumberWithSpaces } from '@/utils/helper';
+import { findNodeNameById, formatNumberWithSpaces } from '@/utils/helper';
+import { exportToExcel } from '@/utils/excel';
+import { checkPermission } from '@/utils/check-permission';
 
 const departmentList = ref([])
+const exporting = ref(false)
 
 const search = ref({
   endDate: null,
@@ -130,6 +133,57 @@ const reportColumns = [
   { title: 'endingBalance', countKey: 'finalRemaining', amountKey: 'totalFinalAmount' }
 ]
 
+const canLab = checkPermission('send-laboratory')
+
+const report30Columns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  { key: 'name', title: $t('name'), width: 35, align: 'left' },
+  ...(canLab ? [{ key: 'price', title: $t('price'), width: 16, numeric: true }] : []),
+  ...reportColumns.map(col => ({
+    title: $t(col.title),
+    children: [
+      { key: col.countKey, title: $t('count'), width: 14, numeric: true },
+      ...(canLab ? [{ key: col.amountKey, title: $t('summ'), width: 16, numeric: true }] : [])
+    ]
+  }))
+]
+
+const downloadExcel = async () => {
+  if (exporting.value || !search.value.startDate || !search.value.endDate || !search.value.departmentId) return
+
+  exporting.value = true
+
+  const period = `${search.value.startDate || ''} - ${search.value.endDate || ''}`
+  const departmentName = findNodeNameById(departmentList.value, search.value.departmentId)
+
+  try {
+    const payload = {
+      page: 0,
+      limit: 10000,
+      search: search.value
+    }
+
+    const { data: response } = await ReportService.report30(payload)
+
+    await exportToExcel({
+      fileName: `${$t('report30')} ${period}`,
+      sheetName: $t('report30'),
+      title: $t('report30'),
+      info: [
+        { label: $t('department'), value: departmentName },
+        { label: $t('period'), value: period }
+      ],
+      columns: report30Columns(),
+      rows: response.data?.list || []
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
+  }
+}
+
 onMounted(() => {
   getDepartmentList()
 })
@@ -160,7 +214,8 @@ onMounted(() => {
           <p>{{ $t('report30') }}</p>
 
           <TableHeaderOperation v-model:columns="columnChecks" :loading="loading" @refresh="getData" :add-button="false"
-            :columnSetting="false" />
+            :columnSetting="false" :download-excel="true" :download-loading="exporting" :download-disabled="!data?.length"
+            @download="downloadExcel" />
         </div>
       </template>
 
