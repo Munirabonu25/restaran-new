@@ -7,15 +7,69 @@ import StatusTag from '@/components/custom/status-tag.vue';
 import { $t } from '@/locales';
 import { NTag } from 'naive-ui';
 import { formatNumberWithSpaces } from '@/utils/helper';
+import { exportToExcel } from '@/utils/excel';
 import ButtonIcon from '@/components/custom/button-icon.vue';
 
 const departmentList = ref([])
+const exporting = ref(false)
 
 const search = ref({
   endDate: null,
   startDate: null,
   departmentId: null
 })
+
+const candidateColumns = () => [
+  { type: 'index', title: $t('index'), width: 8 },
+  {
+    title: $t('fullName'),
+    width: 35,
+    value: item => `${item?.lastName || ''} ${item?.firstName || ''} ${item?.parentName || ''}`.trim()
+  },
+  { key: 'serviceTypeName', title: $t('serviceName'), width: 35 },
+  {
+    title: $t('status'),
+    width: 22,
+    value: item => (item?.medicalExaminationStatus ? $t(item.medicalExaminationStatus) : '')
+  },
+  { key: 'servicePrice', title: $t('servicePrice'), width: 18, numeric: true, summary: 'sum' },
+  { key: 'afterServiceDiscountPrice', title: $t('totalAmount'), width: 18, numeric: true, summary: 'sum' }
+]
+
+const downloadContractorExcel = async row => {
+  if (exporting.value) return
+
+  exporting.value = true
+
+  const { startDate, endDate } = search.value
+  const contractorId = row?.contractorId ?? row?.id
+  const contractorName = row?.contractorName
+  const period = `${startDate || ''} - ${endDate || ''}`
+
+  try {
+    const { data: response } = await ReportService.contractorCandidates({ contractorId, startDate, endDate })
+
+    await exportToExcel({
+      fileName: `${contractorName || $t('contractorSummary')} ${period}`,
+      sheetName: $t('contractorSummary'),
+      title: contractorName || '',
+      info: [
+        { label: $t('inn'), value: row?.inn },
+        { label: $t('period'), value: period },
+
+      ],
+      columns: candidateColumns(),
+      rows: response?.data,
+      grandTotal: true,
+      totalLabel: $t('total')
+    })
+  } catch (error) {
+    console.log(error)
+    window.$message?.error(error.response?.data?.error || error.response?.data?.message || $t('errorMessage'))
+  } finally {
+    exporting.value = false
+  }
+}
 
 const {
   columns,
@@ -50,7 +104,7 @@ const {
   columns: () => [
     { key: 'index', title: $t('index'), width: 64 },
     { key: 'contractorName', title: $t('name'), minWidth: 100 },
-    // { key: 'inn', title: $t('inn'), minWidth: 100 },
+    { key: 'inn', title: $t('inn'), minWidth: 100 },
     { key: 'candidateCount', title: $t('candidateCount'), minWidth: 100 },
     { key: 'totalAmount', title: $t('totalAmount'), minWidth: 100,
       render(row) {
@@ -67,7 +121,8 @@ const {
           icon: 'vscode-icons:file-type-excel2',
           iconClass: '!text-info',
           tooltipContent: $t('downloadExcel'),
-          onClick: () => viewItem(row)
+          // loading: exporting.value,
+          onClick: () => downloadContractorExcel(row)
         });
 
         return h('div', { class: 'flex items-center justify-center gap-2' }, [downloadExcel].filter(Boolean));
