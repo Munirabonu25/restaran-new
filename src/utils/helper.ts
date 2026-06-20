@@ -261,6 +261,15 @@ const formatNumberWithSpaces = (value: any, symbol = ' ') => {
   return parts.join('.')
 }
 
+const findNodeNameById = (list: any, id: any, idKey = 'id', nameKey = 'name', childrenKey = 'children'): string => {
+  for (const node of list || []) {
+    if (node?.[idKey] === id) return node?.[nameKey]
+    const childName = findNodeNameById(node?.[childrenKey], id, idKey, nameKey, childrenKey)
+    if (childName) return childName
+  }
+  return ''
+}
+
 const setTodaysDate = (days = 0) => {
   const today = new Date()
   today.setDate(today.getDate() + parseInt(days as any))
@@ -415,6 +424,7 @@ export {
   listWithDisabledIds,
   capitalizeFirstLetter,
   downloadPdfFromBase64,
+  findNodeNameById,
   formatNumberWithSpaces,
   treeListWithDisabledIds
 }
