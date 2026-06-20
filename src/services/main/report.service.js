@@ -31,6 +31,12 @@ const ReportService = {
   laboratoryCount: data => {
     return api.post(`/report/laboratory-count`, data)
   },
+  contractorSummary: data => {
+    return api.post(`/report/contractor-summary`, data)
+  },
+  contractorCandidates: data => {
+    return api.post(`/report/contractor-candidates`, data)
+  }
 }
 
 export { ReportService }

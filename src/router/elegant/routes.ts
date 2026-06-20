@@ -664,6 +664,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'report_contractor-summary',
+        path: '/report/contractor-summary',
+        component: 'view.report_contractor-summary',
+        meta: {
+          title: 'contractorSummary',
+          i18nKey: 'contractorSummary'
+        }
+      },
+      {
         name: 'report_laboratory-count',
         path: '/report/laboratory-count',
         component: 'view.report_laboratory-count',
