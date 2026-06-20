@@ -5,16 +5,31 @@
   header,
   .flex-shrink-0,
   .no-print {
-    display: none;
+    display: none !important;
+  }
+
+  /* The admin shell renders content inside a fixed-height (100vh) scroll
+     container (<main id="__SCROLL_EL_ID__"> with overflow-y-auto). Left as-is,
+     anything taller than one screen is clipped when printing instead of
+     flowing onto the next page. In print we release the height/overflow
+     constraints down the whole wrapper chain so tall content (e.g. a medical
+     card with many table rows) paginates naturally across A4 pages. */
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body :where(.h-full) {
+    height: auto !important;
+    min-height: 0 !important;
   }
 
   main {
-    padding-left: 0 !important;
-    overflow: hidden;
-
-    div {
-      overflow: hidden;
-    }
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
   }
 }
 

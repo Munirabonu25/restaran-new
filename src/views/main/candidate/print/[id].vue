@@ -130,9 +130,9 @@ onMounted(() => {
 
     <div v-else class="print-area p-4">
       <div class="flex flex-row justify-center certificate">
-        <div class="shadow-md"
-          style="width: 200mm;background-color: #fff; padding:16px; color:#000; display:flex; flex-direction:column; justify-content:space-between; height:1060px; font-family:Arial, sans-serif;">
-          <div class="flex flex-row justify-between items-center">
+        <div class="shadow-md certificate-body"
+          style="width: 200mm; min-height: 287mm; background-color: #fff; padding: 12mm; color:#000; display:flex; flex-direction:column; font-family:Arial, sans-serif;">
+          <div class="flex flex-row justify-between items-start gap-4">
             <div class="w-[320px]">
               O'zbekiston Respublikasi Sog'liqni Saqlash vazirligining 2022-yil 17-yanvardagi 16-sonli buyruq bilan
               tasdiqlangan 025 – x/sh sonli tibbiy hujjat shakli
@@ -141,22 +141,22 @@ onMounted(() => {
             <img alt="Tibbiy ko'rik" class="w-[200px]" src="/logo-full.png" />
           </div>
 
-          <div class="text-center font-medium text-[18px] mt-8">
+          <div class="text-center font-medium text-[22px] mt-2 font-semibold">
             {{ usageData?.serviceTypeName }} № {{ usageData?.orderNumber }}
           </div>
 
-          <div class="font-semibold text-[18px] mt-8">
+          <div class="font-semibold text-[18px] mt-4">
             {{ `${usageData?.candidate?.lastName || ''} ${usageData?.candidate?.firstName || ''}
             ${usageData?.candidate?.parentName || ''}` }}
           </div>
 
-          <div class="grid grid-cols-12 gap-x-4 gap-y-2 mt-4">
+          <div class="grid grid-cols-12 gap-x-4 gap-y-3 mt-6">
             <div class="col-span-3 flex flex-col">
               <span>JSHSHIR</span>
               <span class="font-medium">{{ usageData?.candidate?.pinfl }}</span>
             </div>
             <div class="col-span-3 flex flex-col">
-              <span>Pasport (ID karta)  seriyasi va raqami</span>
+              <span>Passport (ID karta)  seriyasi va raqami</span>
               <span class="font-medium">{{ usageData?.candidate?.passportNumber }}</span>
             </div>
             <div class="col-span-3 flex flex-col">
@@ -178,7 +178,7 @@ onMounted(() => {
               </span>
             </div>
             <div v-if="is86" class="col-span-3 flex flex-col">
-              <span>Kategoriya</span>
+              <span>Toifa</span>
               <span class="font-medium">{{ usageData?.licenseCategories }}</span>
             </div>
             <div v-if="is86" class="col-span-3 flex flex-col">
@@ -252,9 +252,42 @@ onMounted(() => {
 
 <style lang="scss">
 @media print {
+  /* Uniform margins on every printed page (incl. page 2+) */
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .print-area {
+    padding: 0 !important;
+  }
+
   .certificate {
     .shadow-md {
       box-shadow: none !important;
+    }
+
+    /* Let the body fill the printable area and grow to its natural height so
+       extra rows spill onto following pages instead of overflowing one page.
+       The fixed 200mm width / 287mm min-height are screen-only. */
+    .certificate-body {
+      width: 100% !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Table pagination: allow the table to break across pages and never split
+       a single row. The header is shown only once (no repeat on later pages). */
+    table {
+      page-break-inside: auto;
+    }
+
+    thead {
+      display: table-row-group;
+    }
+
+    tr {
+      page-break-inside: avoid;
     }
   }
 }
