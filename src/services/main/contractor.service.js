@@ -28,6 +28,18 @@ const ContractorService = {
   reconciliationActView: data => {
     return api.post(`/contractor/reconciliation-act-view`, data)
   },
+  searchByCategoryId: (categoryId, value) => {
+    return api.get(`/contractor/search/${categoryId}/${value}`)
+  },
+  listLegalTrue: payload => {
+    return api.post('/contractor/list-searchLegalTrue', payload)
+  },
+  listLegalFalse: payload => {
+    return api.post('/contractor/list-searchLegalFalse', payload)
+  },
+  getPrice: (departmentId, contractorId) => {
+    return api.get(`/saldo/get-total-debit-credit/${departmentId}/${contractorId}`)
+  },
 }
 
 export { ContractorService }

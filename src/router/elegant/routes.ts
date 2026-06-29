@@ -242,195 +242,6 @@ export const generatedRoutes: GeneratedRoute[] = [
     },
     children: [
       {
-        name: 'main_candidate',
-        path: '/main/candidate',
-        component: 'view.main_candidate',
-        meta: {
-          title: 'candidate',
-          i18nKey: 'candidate'
-        },
-        children: [
-          {
-            name: 'main_candidate_bacteriologic-laboratory-issued',
-            path: '/main/candidate/bacteriologic-laboratory-issued',
-            component: 'view.main_candidate_bacteriologic-laboratory-issued',
-            meta: {
-              title: 'main_candidate_bacteriologic-laboratory-issued',
-              i18nKey: 'main_candidate_bacteriologic-laboratory-issued'
-            }
-          },
-          {
-            name: 'main_candidate_create',
-            path: '/main/candidate/create',
-            component: 'view.main_candidate_create',
-            meta: {
-              title: 'candidateCreate',
-              i18nKey: 'candidateCreate'
-            }
-          },
-          {
-            name: 'main_candidate_illness',
-            path: '/main/candidate/illness',
-            component: 'view.main_candidate_illness',
-            meta: {
-              title: 'candidateIllness',
-              i18nKey: 'candidateIllness'
-            }
-          },
-          {
-            name: 'main_candidate_pending-paid',
-            path: '/main/candidate/pending-paid',
-            component: 'view.main_candidate_pending-paid',
-            meta: {
-              title: 'candidatePendingPaid',
-              i18nKey: 'candidatePendingPaid'
-            }
-          },
-          {
-            name: 'main_candidate_pending-unpaid',
-            path: '/main/candidate/pending-unpaid',
-            component: 'view.main_candidate_pending-unpaid',
-            meta: {
-              title: 'candidatePendingUnpaid',
-              i18nKey: 'candidatePendingUnpaid'
-            }
-          },
-          {
-            name: 'main_candidate_print',
-            path: '/main/candidate/print/:id',
-            component: 'view.main_candidate_print',
-            meta: {
-              title: 'candidatePrint',
-              i18nKey: 'candidatePrint'
-            }
-          },
-          {
-            name: 'main_candidate_update',
-            path: '/main/candidate/update/:id',
-            component: 'view.main_candidate_update',
-            meta: {
-              title: 'candidateUpdate',
-              i18nKey: 'candidateUpdate'
-            }
-          },
-          {
-            name: 'main_candidate_view',
-            path: '/main/candidate/view/:id',
-            component: 'view.main_candidate_view',
-            meta: {
-              title: 'candidateView',
-              i18nKey: 'candidateView'
-            }
-          },
-          {
-            name: 'main_candidate-certificate_process',
-            path: '/main/candidate-certificate/process',
-            component: 'view.main_candidate-certificate_process',
-            meta: {
-              title: 'candidateCertificateProcess',
-              i18nKey: 'candidateCertificateProcess'
-            }
-          },
-          {
-            name: 'main_candidate-certificate_view',
-            path: '/main/candidate-certificate/view/:id',
-            component: 'view.main_candidate-certificate_view',
-            meta: {
-              title: 'candidateCertificateView',
-              i18nKey: 'candidateCertificateView'
-            }
-          },
-          {
-            name: 'main_candidate-laboratory_view',
-            path: '/main/candidate-laboratory/view/:id',
-            component: 'view.main_candidate-laboratory_view',
-            meta: {
-              title: 'candidateLaboratoryView',
-              i18nKey: 'candidateLaboratoryView'
-            }
-          }
-        ]
-      },
-      {
-        name: 'main_candidate-certificate',
-        path: '/main/candidate-certificate',
-        component: 'view.main_candidate-certificate',
-        meta: {
-          title: 'candidateCertificate',
-          i18nKey: 'candidateCertificate'
-        },
-        children: [
-          {
-            name: 'main_candidate-certificate_process',
-            path: '/main/candidate-certificate/process',
-            component: 'view.main_candidate-certificate_process',
-            meta: {
-              title: 'candidateCertificateProcess',
-              i18nKey: 'candidateCertificateProcess'
-            }
-          },
-          {
-            name: 'main_candidate-certificate_view',
-            path: '/main/candidate-certificate/view/:id',
-            component: 'view.main_candidate-certificate_view',
-            meta: {
-              title: 'candidateCertificateView',
-              i18nKey: 'candidateCertificateView'
-            }
-          }
-        ]
-      },
-      {
-        name: 'main_candidate-laboratory',
-        path: '/main/candidate-laboratory',
-        component: 'view.main_candidate-laboratory',
-        meta: {
-          title: 'candidateLaboratory',
-          i18nKey: 'candidateLaboratory'
-        },
-        children: [
-          {
-            name: 'main_candidate-laboratory_view',
-            path: '/main/candidate-laboratory/view/:id',
-            component: 'view.main_candidate-laboratory_view',
-            meta: {
-              title: 'candidateLaboratoryView',
-              i18nKey: 'candidateLaboratoryView'
-            }
-          }
-        ]
-      },
-      {
-        name: 'main_laboratory',
-        path: '/main/laboratory',
-        meta: {
-          title: 'main_laboratory',
-          i18nKey: 'main_laboratory'
-        },
-        children: [
-          {
-            name: 'main_laboratory_external',
-            path: '/main/laboratory/external/:slug',
-            component: 'view.main_laboratory_external',
-            meta: {
-              isDynamic: true,
-              title: 'main_laboratory_external',
-              i18nKey: 'main_laboratory_external'
-            }
-          },
-          {
-            name: 'main_laboratory_internal',
-            path: '/main/laboratory/internal/:slug',
-            component: 'view.main_laboratory_internal',
-            meta: {
-              isDynamic: true,
-              title: 'main_laboratory_internal',
-              i18nKey: 'main_laboratory_internal'
-            }
-          }
-        ]
-      },
-      {
         name: 'main_sale',
         path: '/main/sale',
         component: 'view.main_sale',
@@ -525,13 +336,41 @@ export const generatedRoutes: GeneratedRoute[] = [
     ]
   },
   {
+    name: 'precept',
+    path: '/precept',
+    component: 'layout.base',
+    meta: {
+      title: 'precept',
+      i18nKey: 'precept'
+    },
+    children: [
+      {
+        name: 'precept_text',
+        path: '/precept/text',
+        component: 'view.precept_text',
+        meta: {
+          title: 'precept_text',
+          i18nKey: 'precept_text'
+        }
+      },
+      {
+        name: 'precept_video',
+        path: '/precept/video',
+        component: 'view.precept_video',
+        meta: {
+          title: 'precept_video',
+          i18nKey: 'precept_video'
+        }
+      }
+    ]
+  },
+  {
     name: 'references',
     path: '/references',
     component: 'layout.base',
     meta: {
       title: 'references',
-      i18nKey: 'references',
-      order: 3
+      i18nKey: 'references'
     },
     children: [
       {
@@ -539,26 +378,89 @@ export const generatedRoutes: GeneratedRoute[] = [
         path: '/references/bank',
         component: 'view.references_bank',
         meta: {
-          title: 'bank',
-          i18nKey: 'bank'
+          title: 'references_bank',
+          i18nKey: 'references_bank'
         }
       },
       {
-        name: 'references_disease-type',
-        path: '/references/disease-type',
-        component: 'view.references_disease-type',
+        name: 'references_barcode-type',
+        path: '/references/barcode-type',
+        component: 'view.references_barcode-type',
         meta: {
-          title: 'diseaseType',
-          i18nKey: 'diseaseType'
+          title: 'references_barcode-type',
+          i18nKey: 'references_barcode-type'
         }
       },
       {
-        name: 'references_distinctive-traits',
-        path: '/references/distinctive-traits',
-        component: 'view.references_distinctive-traits',
+        name: 'references_cashbox-type',
+        path: '/references/cashbox-type',
+        component: 'view.references_cashbox-type',
         meta: {
-          title: 'distinctiveTraits',
-          i18nKey: 'distinctiveTraits'
+          title: 'references_cashbox-type',
+          i18nKey: 'references_cashbox-type'
+        }
+      },
+      {
+        name: 'references_contractor-category',
+        path: '/references/contractor-category',
+        component: 'view.references_contractor-category',
+        meta: {
+          title: 'references_contractor-category',
+          i18nKey: 'references_contractor-category'
+        }
+      },
+      {
+        name: 'references_contractor-group',
+        path: '/references/contractor-group',
+        component: 'view.references_contractor-group',
+        meta: {
+          title: 'references_contractor-group',
+          i18nKey: 'references_contractor-group'
+        }
+      },
+      {
+        name: 'references_currency-type',
+        path: '/references/currency-type',
+        component: 'view.references_currency-type',
+        meta: {
+          title: 'references_currency-type',
+          i18nKey: 'references_currency-type'
+        }
+      },
+      {
+        name: 'references_department-type',
+        path: '/references/department-type',
+        component: 'view.references_department-type',
+        meta: {
+          title: 'references_department-type',
+          i18nKey: 'references_department-type'
+        }
+      },
+      {
+        name: 'references_extra-cost-type',
+        path: '/references/extra-cost-type',
+        component: 'view.references_extra-cost-type',
+        meta: {
+          title: 'references_extra-cost-type',
+          i18nKey: 'references_extra-cost-type'
+        }
+      },
+      {
+        name: 'references_hall',
+        path: '/references/hall',
+        component: 'view.references_hall',
+        meta: {
+          title: 'references_hall',
+          i18nKey: 'references_hall'
+        }
+      },
+      {
+        name: 'references_item-type',
+        path: '/references/item-type',
+        component: 'view.references_item-type',
+        meta: {
+          title: 'references_item-type',
+          i18nKey: 'references_item-type'
         }
       },
       {
@@ -571,39 +473,21 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
-        name: 'references_laboratory-answer',
-        path: '/references/laboratory-answer',
-        component: 'view.references_laboratory-answer',
-        meta: {
-          title: 'laboratoryAnswer',
-          i18nKey: 'laboratoryAnswer'
-        }
-      },
-      {
-        name: 'references_laboratory-service-type',
-        path: '/references/laboratory-service-type',
-        component: 'view.references_laboratory-service-type',
-        meta: {
-          title: 'laboratoryServiceType',
-          i18nKey: 'laboratoryServiceType'
-        }
-      },
-      {
-        name: 'references_laboratory-test-name',
-        path: '/references/laboratory-test-name',
-        component: 'view.references_laboratory-test-name',
-        meta: {
-          title: 'laboratoryTestName',
-          i18nKey: 'laboratoryTestName'
-        }
-      },
-      {
         name: 'references_main',
         path: '/references/main/:slug',
         component: 'view.references_main',
         meta: {
           title: 'references_main',
           i18nKey: 'references_main'
+        }
+      },
+      {
+        name: 'references_mxik-code',
+        path: '/references/mxik-code',
+        component: 'view.references_mxik-code',
+        meta: {
+          title: 'references_mxik-code',
+          i18nKey: 'references_mxik-code'
         }
       },
       {
@@ -620,8 +504,17 @@ export const generatedRoutes: GeneratedRoute[] = [
         path: '/references/position',
         component: 'view.references_position',
         meta: {
-          title: 'position',
-          i18nKey: 'position'
+          title: 'references_position',
+          i18nKey: 'references_position'
+        }
+      },
+      {
+        name: 'references_sale-type',
+        path: '/references/sale-type',
+        component: 'view.references_sale-type',
+        meta: {
+          title: 'references_sale-type',
+          i18nKey: 'references_sale-type'
         }
       },
       {
@@ -629,8 +522,35 @@ export const generatedRoutes: GeneratedRoute[] = [
         path: '/references/service-type',
         component: 'view.references_service-type',
         meta: {
-          title: 'serviceType',
-          i18nKey: 'serviceType'
+          title: 'references_service-type',
+          i18nKey: 'references_service-type'
+        }
+      },
+      {
+        name: 'references_tablecloth',
+        path: '/references/tablecloth',
+        component: 'view.references_tablecloth',
+        meta: {
+          title: 'references_tablecloth',
+          i18nKey: 'references_tablecloth'
+        }
+      },
+      {
+        name: 'references_tariff',
+        path: '/references/tariff',
+        component: 'view.references_tariff',
+        meta: {
+          title: 'references_tariff',
+          i18nKey: 'references_tariff'
+        }
+      },
+      {
+        name: 'references_tariff-feature',
+        path: '/references/tariff-feature',
+        component: 'view.references_tariff-feature',
+        meta: {
+          title: 'references_tariff-feature',
+          i18nKey: 'references_tariff-feature'
         }
       },
       {
@@ -638,12 +558,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         path: '/references/translate',
         component: 'view.references_translate',
         meta: {
-          title: 'translate',
-          i18nKey: 'translate'
+          title: 'references_translate',
+          i18nKey: 'references_translate'
         }
       }
-    ],
-    props: true
+    ]
   },
   {
     name: 'report',
@@ -670,15 +589,6 @@ export const generatedRoutes: GeneratedRoute[] = [
         meta: {
           title: 'contractorSummary',
           i18nKey: 'contractorSummary'
-        }
-      },
-      {
-        name: 'report_laboratory-count',
-        path: '/report/laboratory-count',
-        component: 'view.report_laboratory-count',
-        meta: {
-          title: 'laboratoryCount',
-          i18nKey: 'laboratoryCount'
         }
       },
       {
