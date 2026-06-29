@@ -68,7 +68,7 @@ const setDefault = () => {
 const cancel = () => {
   setDefault();
 
-  router.push('/hrm/time-sheet')
+  router.push('/user-management/time-sheet')
 };
 
 const save = async (status) => {

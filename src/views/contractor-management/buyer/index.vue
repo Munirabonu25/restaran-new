@@ -173,7 +173,7 @@ const createOrUpdate = (item = null) => {
 };
 
 const viewItem = item => {
-  router.push(`/contractor/buyer/view/${item?.id}`)
+  router.push(`/contractor-management/buyer/view/${item?.id}`)
 }
 
 const succesForm = () => {

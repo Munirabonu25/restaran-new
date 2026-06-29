@@ -86,7 +86,7 @@ const setDefault = () => {
 const cancel = () => {
   setDefault();
 
-  router.push('/hrm/employee')
+  router.push('/user-management/employee')
 };
 
 const save = async () => {

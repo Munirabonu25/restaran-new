@@ -120,9 +120,9 @@ watch(search.value, () => {
 
 const createOrUpdate = (item = null) => {
   if (item) {
-    router.push(`/hrm/employee/update/${item?.id}`)
+    router.push(`/user-management/employee/update/${item?.id}`)
   } else {
-    router.push(`/hrm/employee/create`)
+    router.push(`/user-management/employee/create`)
   }
 };
 

@@ -134,7 +134,7 @@ const checkKeyPermission = (payload, value) => {
 const cancel = () => {
   setDefault();
 
-  router.push('/manage/role')
+  router.push('/user-management/role')
 };
 
 const save = async () => {

@@ -36,7 +36,7 @@ const startSale = async () => {
 }
 
 const selectedCashBox = () => {
-  router.push('/manage/cash-box')
+  router.push('/directory/cash-box')
 }
 
 const viewIncome = () => {

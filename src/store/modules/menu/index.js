@@ -17,16 +17,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       }
     },
     {
-      name: 'main_candidate',
-      path: '/main/candidate',
-      meta: {
-        title: 'candidate',
-        permission: 'view candidate',
-        i18nKey: 'candidate',
-        icon: 'solar:users-group-rounded-bold-duotone',
-      }
-    },
-    {
       name: 'main_sale',
       path: '/main/sale',
       meta: {
@@ -37,207 +27,66 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
       }
     },
     {
-      name: 'main_candidate_pending-unpaid',
-      path: '/main/candidate/pending-unpaid',
+      name: 'precept',
+      path: '/precept',
       meta: {
-        title: 'candidatePendingUnpaid',
-        permission: 'view candidate unpaid-pending',
-        i18nKey: 'candidatePendingUnpaid',
-        icon: 'fa6-solid:not-equal',
-      }
-    },
-    {
-      name: 'main_candidate_pending-paid',
-      path: '/main/candidate/pending-paid',
-      meta: {
-        title: 'candidatePendingPaid',
-        permission: 'view candidate paid-pending',
-        i18nKey: 'candidatePendingPaid',
-        icon: 'solar:document-medicine-bold-duotone',
-      }
-    },
-    // {
-    //   name: 'main_candidate-laboratory',
-    //   path: '/main/candidate-laboratory',
-    //   meta: {
-    //     title: 'candidateLaboratory',
-    //     permission: 'view laboratory',
-    //     i18nKey: 'candidateLaboratory',
-    //     icon: 'fontisto:laboratory',
-    //   }
-    // },
-    {
-      name: 'internal-laboratory',
-      path: '/internal-laboratory',
-      meta: {
-        title: 'internal-laboratory',
-        i18nKey: 'internal-laboratory',
-        icon: 'solar:settings-bold-duotone',
+        title: 'precept.title',
+        i18nKey: 'precept.title',
+        icon: 'solar:question-circle-bold-duotone',
       },
       children: [
         {
-          name: 'main_laboratory/internal',
-          path: '/main/laboratory/internal/CLINICAL',
+          name: 'precept_video',
+          path: '/precept/video',
           meta: {
-            title: 'internal.CLINICAL',
-            permission: 'view laboratory-clinical',
-            i18nKey: 'internal.CLINICAL',
-            icon: 'fontisto:laboratory',
+            title: 'precept.video',
+            i18nKey: 'precept.video',
+            permission: 'view precept-video',
+            icon: 'solar:videocamera-record-bold-duotone',
           }
         },
         {
-          name: 'main_laboratory/internal',
-          path: '/main/laboratory/internal/BACTERIOLOGICAL',
+          name: 'precept_text',
+          path: '/precept/text',
           meta: {
-            title: 'internal.BACTERIOLOGICAL',
-            permission: 'view laboratory-bacteriological',
-            i18nKey: 'internal.BACTERIOLOGICAL',
-            icon: 'fontisto:laboratory',
+            title: 'precept.text',
+            i18nKey: 'precept.text',
+            permission: 'view precept-text',
+            icon: 'solar:document-text-bold-duotone',
           }
         },
       ]
     },
     {
-      name: 'external-laboratory',
-      path: '/external-laboratory',
+      name: 'product',
+      path: '/product',
       meta: {
-        title: 'external-laboratory',
-        i18nKey: 'external-laboratory',
-        icon: 'solar:settings-bold-duotone',
+        title: 'product.title',
+        i18nKey: 'product.title',
+        icon: 'solar:bag-4-bold-duotone',
       },
       children: [
         {
-          name: 'main_laboratory/external',
-          path: '/main/laboratory/external/CLINICAL',
+          name: 'product_item',
+          path: '/product/item',
           meta: {
-            title: 'external.CLINICAL',
-            permission: 'view laboratory-test-name-clinical',
-            i18nKey: 'external.CLINICAL',
-            icon: 'fontisto:laboratory',
+            title: 'item',
+            permission: 'view item',
+            i18nKey: 'item',
+            icon: 'solar:pipette-bold-duotone',
           }
         },
         {
-          name: 'main_laboratory/external',
-          path: '/main/laboratory/external/BACTERIOLOGICAL',
+          name: 'product_min-max',
+          path: '/product/min-max',
           meta: {
-            title: 'external.BACTERIOLOGICAL',
-            permission: 'view laboratory-test-name-bacteriological',
-            i18nKey: 'external.BACTERIOLOGICAL',
-            icon: 'fontisto:laboratory',
+            title: 'minMaxValue',
+            permission: 'view min-max-value',
+            i18nKey: 'minMaxValue',
+            icon: 'solar:pipette-bold-duotone',
           }
         },
       ]
-    },
-    {
-      name: 'main_candidate_bacteriologic-laboratory-issued',
-      path: '/main/candidate/bacteriologic-laboratory-issued',
-      meta: {
-        title: 'bacteriologicLaboratoryIssued',
-        permission: 'view bacteriologic-laboratory-result',
-        i18nKey: 'bacteriologicLaboratoryIssued',
-        icon: 'solar:document-medicine-bold-duotone',
-      }
-    },
-    {
-      name: 'main_candidate-certificate_process',
-      path: '/main/candidate-certificate/process',
-      meta: {
-        title: 'candidateCertificateProcess',
-        permission: 'view candidate certificate-process',
-        i18nKey: 'candidateCertificateProcess',
-        icon: 'icon-park-twotone:time',
-      }
-    },
-    {
-      name: 'main_candidate-certificate',
-      path: '/main/candidate-certificate',
-      meta: {
-        title: 'candidateCertificate',
-        permission: 'view candidate certificate',
-        i18nKey: 'candidateCertificate',
-        icon: 'garden:check-badge-fill-12',
-      }
-    },
-    {
-      name: 'main_candidate_illness',
-      path: '/main/candidate/illness',
-      meta: {
-        title: 'candidateIllness',
-        permission: 'view diagnosed-illness',
-        i18nKey: 'candidateIllness',
-        icon: 'pajamas:warning-solid',
-      }
-    },
-    {
-      name: 'hrm',
-      path: '/hrm',
-      meta: {
-        title: 'hrm',
-        i18nKey: 'hrm',
-        icon: 'solar:document-add-bold-duotone'
-      },
-      children: [
-        {
-          name: 'hrm_department',
-          path: '/hrm/department',
-          meta: {
-            title: 'department',
-            i18nKey: 'department',
-            permission: 'view department',
-            icon: 'solar:buildings-2-bold-duotone',
-          }
-        },
-        {
-          name: 'hrm_employee',
-          path: '/hrm/employee',
-          meta: {
-            title: 'employee',
-            permission: 'view employee',
-            i18nKey: 'employee',
-            icon: 'solar:users-group-rounded-bold-duotone',
-          }
-        },
-        {
-          name: 'hrm_time-sheet',
-          path: '/hrm/time-sheet',
-          meta: {
-            title: 'timesheet',
-            i18nKey: 'timesheet',
-            permission: 'view timesheet',
-            icon: 'solar:calendar-outline',
-          }
-        },
-      ]
-    },
-    {
-      name: 'contractor_supplier',
-      path: '/contractor/supplier',
-      meta: {
-        title: 'supplier',
-        permission: 'view supplier',
-        i18nKey: 'supplier',
-        icon: 'solar:user-bold-duotone',
-      }
-    },
-    {
-      name: 'contractor_buyer',
-      path: '/contractor/buyer',
-      meta: {
-        title: 'buyer',
-        i18nKey: 'buyer',
-        permission: 'view buyer',
-        icon: 'solar:user-bold-duotone',
-      }
-    },
-    {
-      name: 'contracts',
-      path: '/contracts',
-      meta: {
-        title: 'contracts',
-        i18nKey: 'contracts',
-        permission: 'view contract',
-        icon: 'mdi:contract',
-      }
     },
     {
       name: 'warehouse',
@@ -309,26 +158,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
-          name: 'warehouse_item-category',
-          path: '/warehouse/item-category',
-          meta: {
-            title: 'itemCategory',
-            permission: 'view item-category',
-            i18nKey: 'itemCategory',
-            icon: 'tabler:category-filled',
-          }
-        },
-        {
-          name: 'warehouse_item',
-          path: '/warehouse/item',
-          meta: {
-            title: 'item',
-            permission: 'view item',
-            i18nKey: 'item',
-            icon: 'solar:pipette-bold-duotone',
-          }
-        },
-        {
           name: 'warehouse_item-history',
           path: '/warehouse/item-history',
           meta: {
@@ -338,50 +167,163 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             icon: 'solar:pipette-bold-duotone',
           }
         },
+      ]
+    },
+    {
+      name: 'department-management',
+      path: '/department-management',
+      meta: {
+        title: 'departmentController.title',
+        i18nKey: 'departmentController.title',
+        icon: 'solar:buildings-2-bold-duotone',
+      },
+      children: [
         {
-          name: 'references_item-unit',
-          path: '/references/item-unit',
+          name: 'department-management_department',
+          path: '/department-management/department',
           meta: {
-            title: 'itemUnit',
-            permission: 'view item-unit',
-            i18nKey: 'itemUnit',
-            icon: 'duo-icons:box-2',
+            title: 'department',
+            i18nKey: 'department',
+            permission: 'view department',
+            icon: 'solar:buildings-2-bold-duotone',
           }
         },
         {
-          name: 'warehouse_min-max',
-          path: '/warehouse/min-max',
+          name: 'department-management_department-type',
+          path: '/department-management/department-type',
           meta: {
-            title: 'minMaxValue',
-            permission: 'view min-max-value',
-            i18nKey: 'minMaxValue',
-            icon: 'solar:pipette-bold-duotone',
+            title: 'departmentType',
+            i18nKey: 'departmentType',
+            permission: 'view department-type',
+            icon: 'solar:buildings-2-bold-duotone',
           }
         },
         {
-          name: 'document-setting',
-          path: '/document-setting',
+          name: 'department-management_hall',
+          path: '/department-management/hall',
           meta: {
-            title: 'documentSetting',
-            i18nKey: 'documentSetting',
-            permission: 'view document-setting',
-            icon: 'solar:keyboard-bold-duotone',
+            title: 'hall',
+            i18nKey: 'hall',
+            permission: 'view hall',
+            icon: 'solar:square-academic-cap-bold-duotone',
+          }
+        },
+        {
+          name: 'department-management_tablecloth',
+          path: '/department-management/tablecloth',
+          meta: {
+            title: 'tableclothController.title',
+            i18nKey: 'tableclothController.title',
+            permission: 'view tablecloth',
+            icon: 'solar:square-academic-cap-bold-duotone',
           }
         },
       ]
     },
     {
-      name: 'manage',
-      path: '/manage',
+      name: 'tariff-management',
+      path: '/tariff-management',
       meta: {
-        title: 'manage',
-        i18nKey: 'manage',
-        icon: 'solar:settings-bold-duotone',
+        title: 'tariffController.title',
+        i18nKey: 'tariffController.title',
+        icon: 'solar:dollar-bold-duotone',
       },
       children: [
         {
-          name: 'manage_user',
-          path: '/manage/user',
+          name: 'tariff-management_tariff',
+          path: '/tariff-management/tariff',
+          meta: {
+            title: 'tariffController.title',
+            i18nKey: 'tariffController.title',
+            permission: 'view tariff',
+            icon: 'solar:dollar-bold-duotone',
+          }
+        },
+        {
+          name: 'tariff-management_tariff-feature',
+          path: '/tariff-management/tariff-feature',
+          meta: {
+            title: 'tariffFeatureController.title',
+            i18nKey: 'tariffFeatureController.title',
+            permission: 'view tariff-feature',
+            icon: 'solar:dollar-bold-duotone',
+          }
+        },
+      ]
+    },
+    {
+      name: 'contractor-management',
+      path: '/contractor-management',
+      meta: {
+        title: 'contractor.management',
+        i18nKey: 'contractor.management',
+        icon: 'solar:user-bold-duotone',
+      },
+      children: [
+        {
+          name: 'contractor-management_buyer',
+          path: '/contractor-management/buyer',
+          meta: {
+            title: 'buyer',
+            i18nKey: 'buyer',
+            permission: 'view buyer',
+            icon: 'solar:user-bold-duotone',
+          }
+        },
+        {
+          name: 'contractor-management_supplier',
+          path: '/contractor-management/supplier',
+          meta: {
+            title: 'supplier',
+            permission: 'view supplier',
+            i18nKey: 'supplier',
+            icon: 'solar:user-bold-duotone',
+          }
+        },
+        {
+          name: 'contractor-management_contract',
+          path: '/contractor-management/contract',
+          meta: {
+            title: 'contracts',
+            i18nKey: 'contracts',
+            permission: 'view contract',
+            icon: 'mdi:contract',
+          }
+        },
+        {
+          name: 'contractor-management_contractor-group',
+          path: '/contractor-management/contractor-group',
+          meta: {
+            title: 'contractorGroup',
+            i18nKey: 'contractorGroup',
+            permission: 'view contractor-group',
+            icon: 'solar:users-group-rounded-bold-duotone',
+          }
+        },
+        {
+          name: 'contractor-management_contractor-category',
+          path: '/contractor-management/contractor-category',
+          meta: {
+            title: 'contractorCategory',
+            i18nKey: 'contractorCategory',
+            permission: 'view contractor-categories',
+            icon: 'tabler:category-filled',
+          }
+        },
+      ]
+    },
+    {
+      name: 'user-management',
+      path: '/user-management',
+      meta: {
+        title: 'user.management',
+        i18nKey: 'user.management',
+        icon: 'solar:users-group-rounded-bold-duotone',
+      },
+      children: [
+        {
+          name: 'user-management_user',
+          path: '/user-management/user',
           meta: {
             title: 'user',
             i18nKey: 'user',
@@ -390,8 +332,28 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
-          name: 'manage_role',
-          path: '/manage/role',
+          name: 'user-management_employee',
+          path: '/user-management/employee',
+          meta: {
+            title: 'employee',
+            permission: 'view employee',
+            i18nKey: 'employee',
+            icon: 'solar:users-group-rounded-bold-duotone',
+          }
+        },
+        {
+          name: 'user-management_time-sheet',
+          path: '/user-management/time-sheet',
+          meta: {
+            title: 'timesheet',
+            i18nKey: 'timesheet',
+            permission: 'view timesheet',
+            icon: 'solar:calendar-outline',
+          }
+        },
+        {
+          name: 'user-management_role',
+          path: '/user-management/role',
           meta: {
             title: 'role',
             permission: 'view role',
@@ -399,19 +361,149 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             icon: 'solar:key-minimalistic-square-3-bold-duotone',
           },
         },
+      ]
+    },
+    {
+      name: 'directory',
+      path: '/directory',
+      meta: {
+        title: 'Directory',
+        i18nKey: 'Directory',
+        icon: 'solar:document-add-bold-duotone'
+      },
+      children: [
         {
-          name: 'manage_cash-box',
-          path: '/manage/cash-box',
+          name: 'directory_item-category',
+          path: '/directory/item-category',
+          meta: {
+            title: 'itemCategory',
+            permission: 'view item-category',
+            i18nKey: 'itemCategory',
+            icon: 'tabler:category-filled',
+          }
+        },
+        {
+          name: 'directory_item-unit',
+          path: '/directory/item-unit',
+          meta: {
+            title: 'itemUnit',
+            permission: 'view item-unit',
+            i18nKey: 'itemUnit',
+            icon: 'duo-icons:box-2',
+          }
+        },
+        {
+          name: 'directory_item-type',
+          path: '/directory/item-type',
+          meta: {
+            title: 'itemType',
+            permission: 'view item-type',
+            i18nKey: 'itemType',
+            icon: 'duo-icons:box-2',
+          }
+        },
+        {
+          name: 'directory_mxik-code',
+          path: '/directory/mxik-code',
+          meta: {
+            title: 'mxikCode.title',
+            permission: 'view mxik-code',
+            i18nKey: 'mxikCode.title',
+            icon: 'solar:document-add-bold-duotone',
+          }
+        },
+        {
+          name: 'directory_document-setting',
+          path: '/directory/document-setting',
+          meta: {
+            title: 'documentSetting',
+            i18nKey: 'documentSetting',
+            permission: 'view document-setting',
+            icon: 'solar:keyboard-bold-duotone',
+          }
+        },
+        {
+          name: 'directory_cash-box',
+          path: '/directory/cash-box',
           meta: {
             title: 'cashBox',
-            permission: 'view cash-box',
+            permission: 'view cashbox',
             i18nKey: 'cashBox',
             icon: 'solar:banknote-2-bold-duotone',
           }
         },
+        {
+          name: 'directory_currency-type',
+          path: '/directory/currency-type',
+          meta: {
+            title: 'currencyType',
+            permission: 'view currency-type',
+            i18nKey: 'currencyType',
+            icon: 'solar:wallet-money-bold-duotone',
+          }
+        },
+        {
+          name: 'directory_extra-cost-type',
+          path: '/directory/extra-cost-type',
+          meta: {
+            title: 'extraCostType',
+            permission: 'view extra-cost',
+            i18nKey: 'extraCostType',
+            icon: 'solar:wallet-money-bold-duotone',
+          }
+        },
+        {
+          name: 'directory_payment-type',
+          path: '/directory/payment-type',
+          meta: {
+            title: 'payment-type',
+            permission: 'view payment-type',
+            i18nKey: 'payment-type',
+            icon: 'solar:wallet-money-bold-duotone',
+          }
+        },
+        {
+          name: 'directory_position',
+          path: '/directory/position',
+          meta: {
+            title: 'position',
+            permission: 'view position',
+            i18nKey: 'position',
+            icon: 'solar:users-group-rounded-bold-duotone',
+          }
+        },
+        {
+          name: 'directory_cashbox-type',
+          path: '/directory/cashbox-type',
+          meta: {
+            title: 'cashboxType',
+            permission: 'view cashbox-type',
+            i18nKey: 'cashboxType',
+            icon: 'solar:banknote-2-bold-duotone',
+          }
+        },
+        {
+          name: 'directory_sale-type',
+          path: '/directory/sale-type',
+          meta: {
+            title: 'saleType',
+            permission: 'view sale-type',
+            i18nKey: 'saleType',
+            icon: 'solar:tag-price-bold-duotone',
+          }
+        },
+        {
+          name: 'directory_barcode-type',
+          path: '/directory/barcode-type',
+          meta: {
+            title: 'barcodeType',
+            permission: 'view barcode-type',
+            i18nKey: 'barcodeType',
+            icon: 'solar:scanner-bold-duotone',
+          }
+        },
       ]
     },
-
     {
       name: 'report',
       path: '/report',
@@ -438,16 +530,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             title: 'registryDaily',
             i18nKey: 'registryDaily',
             permission: 'view report registry-daily',
-            icon: 'solar:document-bold-duotone',
-          }
-        },
-        {
-          name: 'report_laboratory-count',
-          path: '/report/laboratory-count',
-          meta: {
-            title: 'laboratoryCount',
-            i18nKey: 'laboratoryCount',
-            permission: 'view report laboratory-count',
             icon: 'solar:document-bold-duotone',
           }
         },
@@ -563,26 +645,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
           }
         },
         {
-          name: 'references_position',
-          path: '/references/position',
-          meta: {
-            title: 'position',
-            permission: 'view position',
-            i18nKey: 'position',
-            icon: 'solar:users-group-rounded-bold-duotone',
-          }
-        },
-        {
-          name: 'references_payment-type',
-          path: '/references/payment-type',
-          meta: {
-            title: 'payment-type',
-            permission: 'view payment-type',
-            i18nKey: 'payment-type',
-            icon: 'solar:wallet-money-bold-duotone',
-          }
-        },
-        {
           name: 'references_service-type',
           path: '/references/service-type',
           meta: {
@@ -592,56 +654,6 @@ export const useMenuStore = defineStore(SetupStoreId.Menu, () => {
             icon: 'streamline-ultimate:laboratory-drug-file',
           }
         },
-        {
-          name: 'references_laboratory-service-type',
-          path: '/references/laboratory-service-type',
-          meta: {
-            title: 'laboratoryServiceType',
-            permission: 'view laboratory service-type',
-            i18nKey: 'laboratoryServiceType',
-            icon: 'streamline-ultimate:laboratory-drug-file',
-          }
-        },
-        {
-          name: 'references_laboratory-answer',
-          path: '/references/laboratory-answer',
-          meta: {
-            title: 'laboratoryAnswer',
-            permission: 'view laboratory-asnwer',
-            i18nKey: 'laboratoryAnswer',
-            icon: 'streamline-ultimate:laboratory-drug-file',
-          }
-        },
-        {
-          name: 'references_laboratory-test-name',
-          path: '/references/laboratory-test-name',
-          meta: {
-            title: 'laboratoryTestName',
-            permission: 'view laboratory test-name',
-            i18nKey: 'laboratoryTestName',
-            icon: 'streamline-ultimate:laboratory-drug-file',
-          }
-        },
-        {
-          name: 'references_disease-type',
-          path: '/references/disease-type',
-          meta: {
-            title: 'diseaseType',
-            permission: 'view disease-type',
-            i18nKey: 'diseaseType',
-            icon: 'streamline-ultimate:laboratory-drug-file',
-          }
-        },
-        {
-          name: 'references_distinctive-traits',
-          path: '/references/distinctive-traits',
-          meta: {
-            title: 'distinctiveTraits',
-            permission: 'view distinctive-traits',
-            i18nKey: 'distinctiveTraits',
-            icon: 'streamline-ultimate:laboratory-drug-file',
-          }
-        }
       ]
     },
   ])

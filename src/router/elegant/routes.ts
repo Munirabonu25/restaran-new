@@ -51,63 +51,245 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
-    name: 'contractor',
-    path: '/contractor',
+    name: 'contractor-management',
+    path: '/contractor-management',
     component: 'layout.base',
     meta: {
-      title: 'contractor',
-      i18nKey: 'contractor'
+      title: 'contractor-management',
+      i18nKey: 'contractor-management'
     },
-    props: true,
     children: [
       {
-        name: 'contractor_buyer',
-        path: '/contractor/buyer',
-        component: 'view.contractor_buyer',
+        name: 'contractor-management_buyer',
+        path: '/contractor-management/buyer',
         meta: {
-          title: 'buyer',
-          i18nKey: 'buyer'
+          title: 'contractor-management_buyer',
+          i18nKey: 'contractor-management_buyer'
         },
         children: [
           {
-            name: 'contractor_buyer_view',
-            path: '/contractor/buyer/view/:id',
-            component: 'view.contractor_buyer_view',
+            name: 'contractor-management_buyer_view',
+            path: '/contractor-management/buyer/view/:id',
+            component: 'view.contractor-management_buyer_view',
             meta: {
-              title: 'contractorBuyerView',
-              i18nKey: 'contractorBuyerView'
+              title: 'contractor-management_buyer_view',
+              i18nKey: 'contractor-management_buyer_view'
             }
           }
         ]
       },
       {
-        name: 'contractor_supplier',
-        path: '/contractor/supplier',
-        component: 'view.contractor_supplier',
+        name: 'contractor-management_contract',
+        path: '/contractor-management/contract',
+        component: 'view.contractor-management_contract',
         meta: {
-          title: 'supplier',
-          i18nKey: 'supplier'
+          title: 'contractor-management_contract',
+          i18nKey: 'contractor-management_contract'
+        }
+      },
+      {
+        name: 'contractor-management_contractor-category',
+        path: '/contractor-management/contractor-category',
+        component: 'view.contractor-management_contractor-category',
+        meta: {
+          title: 'contractor-management_contractor-category',
+          i18nKey: 'contractor-management_contractor-category'
+        }
+      },
+      {
+        name: 'contractor-management_contractor-group',
+        path: '/contractor-management/contractor-group',
+        component: 'view.contractor-management_contractor-group',
+        meta: {
+          title: 'contractor-management_contractor-group',
+          i18nKey: 'contractor-management_contractor-group'
+        }
+      },
+      {
+        name: 'contractor-management_supplier',
+        path: '/contractor-management/supplier',
+        component: 'view.contractor-management_supplier',
+        meta: {
+          title: 'contractor-management_supplier',
+          i18nKey: 'contractor-management_supplier'
         }
       }
     ]
   },
   {
-    name: 'contracts',
-    path: '/contracts',
-    component: 'layout.base$view.contracts',
+    name: 'department-management',
+    path: '/department-management',
+    component: 'layout.base',
     meta: {
-      title: 'contracts',
-      i18nKey: 'contracts'
-    }
+      title: 'department-management',
+      i18nKey: 'department-management'
+    },
+    children: [
+      {
+        name: 'department-management_department',
+        path: '/department-management/department',
+        component: 'view.department-management_department',
+        meta: {
+          title: 'department-management_department',
+          i18nKey: 'department-management_department'
+        }
+      },
+      {
+        name: 'department-management_department-type',
+        path: '/department-management/department-type',
+        component: 'view.department-management_department-type',
+        meta: {
+          title: 'department-management_department-type',
+          i18nKey: 'department-management_department-type'
+        }
+      },
+      {
+        name: 'department-management_hall',
+        path: '/department-management/hall',
+        component: 'view.department-management_hall',
+        meta: {
+          title: 'department-management_hall',
+          i18nKey: 'department-management_hall'
+        }
+      },
+      {
+        name: 'department-management_tablecloth',
+        path: '/department-management/tablecloth',
+        component: 'view.department-management_tablecloth',
+        meta: {
+          title: 'department-management_tablecloth',
+          i18nKey: 'department-management_tablecloth'
+        }
+      }
+    ]
   },
   {
-    name: 'document-setting',
-    path: '/document-setting',
-    component: 'layout.base$view.document-setting',
+    name: 'directory',
+    path: '/directory',
+    component: 'layout.base',
     meta: {
-      title: 'documentSetting',
-      i18nKey: 'documentSetting'
-    }
+      title: 'directory',
+      i18nKey: 'directory'
+    },
+    children: [
+      {
+        name: 'directory_barcode-type',
+        path: '/directory/barcode-type',
+        component: 'view.directory_barcode-type',
+        meta: {
+          title: 'directory_barcode-type',
+          i18nKey: 'directory_barcode-type'
+        }
+      },
+      {
+        name: 'directory_cash-box',
+        path: '/directory/cash-box',
+        component: 'view.directory_cash-box',
+        meta: {
+          title: 'directory_cash-box',
+          i18nKey: 'directory_cash-box'
+        }
+      },
+      {
+        name: 'directory_cashbox-type',
+        path: '/directory/cashbox-type',
+        component: 'view.directory_cashbox-type',
+        meta: {
+          title: 'directory_cashbox-type',
+          i18nKey: 'directory_cashbox-type'
+        }
+      },
+      {
+        name: 'directory_currency-type',
+        path: '/directory/currency-type',
+        component: 'view.directory_currency-type',
+        meta: {
+          title: 'directory_currency-type',
+          i18nKey: 'directory_currency-type'
+        }
+      },
+      {
+        name: 'directory_document-setting',
+        path: '/directory/document-setting',
+        component: 'view.directory_document-setting',
+        meta: {
+          title: 'directory_document-setting',
+          i18nKey: 'directory_document-setting'
+        }
+      },
+      {
+        name: 'directory_extra-cost-type',
+        path: '/directory/extra-cost-type',
+        component: 'view.directory_extra-cost-type',
+        meta: {
+          title: 'directory_extra-cost-type',
+          i18nKey: 'directory_extra-cost-type'
+        }
+      },
+      {
+        name: 'directory_item-category',
+        path: '/directory/item-category',
+        component: 'view.directory_item-category',
+        meta: {
+          title: 'directory_item-category',
+          i18nKey: 'directory_item-category'
+        }
+      },
+      {
+        name: 'directory_item-type',
+        path: '/directory/item-type',
+        component: 'view.directory_item-type',
+        meta: {
+          title: 'directory_item-type',
+          i18nKey: 'directory_item-type'
+        }
+      },
+      {
+        name: 'directory_item-unit',
+        path: '/directory/item-unit',
+        component: 'view.directory_item-unit',
+        meta: {
+          title: 'directory_item-unit',
+          i18nKey: 'directory_item-unit'
+        }
+      },
+      {
+        name: 'directory_mxik-code',
+        path: '/directory/mxik-code',
+        component: 'view.directory_mxik-code',
+        meta: {
+          title: 'directory_mxik-code',
+          i18nKey: 'directory_mxik-code'
+        }
+      },
+      {
+        name: 'directory_payment-type',
+        path: '/directory/payment-type',
+        component: 'view.directory_payment-type',
+        meta: {
+          title: 'directory_payment-type',
+          i18nKey: 'directory_payment-type'
+        }
+      },
+      {
+        name: 'directory_position',
+        path: '/directory/position',
+        component: 'view.directory_position',
+        meta: {
+          title: 'directory_position',
+          i18nKey: 'directory_position'
+        }
+      },
+      {
+        name: 'directory_sale-type',
+        path: '/directory/sale-type',
+        component: 'view.directory_sale-type',
+        meta: {
+          title: 'directory_sale-type',
+          i18nKey: 'directory_sale-type'
+        }
+      }
+    ]
   },
   {
     name: 'home',
@@ -119,93 +301,6 @@ export const generatedRoutes: GeneratedRoute[] = [
       icon: 'mdi:monitor-dashboard',
       order: 1
     }
-  },
-  {
-    name: 'hrm',
-    path: '/hrm',
-    component: 'layout.base',
-    meta: {
-      title: 'hrm',
-      i18nKey: 'hrm'
-    },
-    children: [
-      {
-        name: 'hrm_department',
-        path: '/hrm/department',
-        component: 'view.hrm_department',
-        meta: {
-          title: 'department',
-          i18nKey: 'department'
-        }
-      },
-      {
-        name: 'hrm_employee',
-        path: '/hrm/employee',
-        component: 'view.hrm_employee',
-        meta: {
-          title: 'employee',
-          i18nKey: 'employee'
-        },
-        children: [
-          {
-            name: 'hrm_employee_create',
-            path: '/hrm/employee/create',
-            component: 'view.hrm_employee_create',
-            meta: {
-              title: 'employeeCreate',
-              i18nKey: 'employeeCreate'
-            }
-          },
-          {
-            name: 'hrm_employee_update',
-            path: '/hrm/employee/update/:id',
-            component: 'view.hrm_employee_update',
-            meta: {
-              title: 'employeeUpdate',
-              i18nKey: 'employeeUpdate'
-            }
-          }
-        ]
-      },
-      {
-        name: 'hrm_time-sheet',
-        path: '/hrm/time-sheet',
-        component: 'view.hrm_time-sheet',
-        meta: {
-          title: 'timesheet',
-          i18nKey: 'timesheet'
-        },
-        children: [
-          {
-            name: 'hrm_time-sheet_create',
-            path: '/hrm/time-sheet/create',
-            component: 'view.hrm_time-sheet_create',
-            meta: {
-              title: 'timesheetCreate',
-              i18nKey: 'timesheetCreate'
-            }
-          },
-          {
-            name: 'hrm_time-sheet_update',
-            path: '/hrm/time-sheet/update/:id',
-            component: 'view.hrm_time-sheet_update',
-            meta: {
-              title: 'timesheetUpdate',
-              i18nKey: 'timesheetUpdate'
-            }
-          },
-          {
-            name: 'hrm_time-sheet_view',
-            path: '/hrm/time-sheet/view/:id',
-            component: 'view.hrm_time-sheet_view',
-            meta: {
-              title: 'timesheetView',
-              i18nKey: 'timesheetView'
-            }
-          }
-        ]
-      }
-    ]
   },
   {
     name: 'iframe-page',
@@ -273,69 +368,6 @@ export const generatedRoutes: GeneratedRoute[] = [
     ]
   },
   {
-    name: 'manage',
-    path: '/manage',
-    component: 'layout.base',
-    meta: {
-      title: 'manage',
-      i18nKey: 'manage',
-      order: 2
-    },
-    children: [
-      {
-        name: 'manage_cash-box',
-        path: '/manage/cash-box',
-        component: 'view.manage_cash-box',
-        meta: {
-          title: 'cashBox',
-          i18nKey: 'cashBox'
-        }
-      },
-      {
-        name: 'manage_role',
-        path: '/manage/role',
-        component: 'view.manage_role',
-        meta: {
-          title: 'role',
-          i18nKey: 'role',
-          order: 1
-        },
-        children: [
-          {
-            name: 'manage_role_create',
-            path: '/manage/role/create',
-            component: 'view.manage_role_create',
-            meta: {
-              title: 'roleCreate',
-              i18nKey: 'roleCreate',
-              hideInMenu: true
-            }
-          },
-          {
-            name: 'manage_role_update',
-            path: '/manage/role/update/:id',
-            component: 'view.manage_role_update',
-            meta: {
-              title: 'roleUpdate',
-              i18nKey: 'roleUpdate',
-              hideInMenu: true
-            }
-          }
-        ]
-      },
-      {
-        name: 'manage_user',
-        path: '/manage/user',
-        component: 'view.manage_user',
-        meta: {
-          title: 'user',
-          i18nKey: 'user',
-          order: 2
-        }
-      }
-    ]
-  },
-  {
     name: 'precept',
     path: '/precept',
     component: 'layout.base',
@@ -365,6 +397,35 @@ export const generatedRoutes: GeneratedRoute[] = [
     ]
   },
   {
+    name: 'product',
+    path: '/product',
+    component: 'layout.base',
+    meta: {
+      title: 'product',
+      i18nKey: 'product'
+    },
+    children: [
+      {
+        name: 'product_item',
+        path: '/product/item',
+        component: 'view.product_item',
+        meta: {
+          title: 'product_item',
+          i18nKey: 'product_item'
+        }
+      },
+      {
+        name: 'product_min-max',
+        path: '/product/min-max',
+        component: 'view.product_min-max',
+        meta: {
+          title: 'product_min-max',
+          i18nKey: 'product_min-max'
+        }
+      }
+    ]
+  },
+  {
     name: 'references',
     path: '/references',
     component: 'layout.base',
@@ -383,96 +444,6 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
-        name: 'references_barcode-type',
-        path: '/references/barcode-type',
-        component: 'view.references_barcode-type',
-        meta: {
-          title: 'references_barcode-type',
-          i18nKey: 'references_barcode-type'
-        }
-      },
-      {
-        name: 'references_cashbox-type',
-        path: '/references/cashbox-type',
-        component: 'view.references_cashbox-type',
-        meta: {
-          title: 'references_cashbox-type',
-          i18nKey: 'references_cashbox-type'
-        }
-      },
-      {
-        name: 'references_contractor-category',
-        path: '/references/contractor-category',
-        component: 'view.references_contractor-category',
-        meta: {
-          title: 'references_contractor-category',
-          i18nKey: 'references_contractor-category'
-        }
-      },
-      {
-        name: 'references_contractor-group',
-        path: '/references/contractor-group',
-        component: 'view.references_contractor-group',
-        meta: {
-          title: 'references_contractor-group',
-          i18nKey: 'references_contractor-group'
-        }
-      },
-      {
-        name: 'references_currency-type',
-        path: '/references/currency-type',
-        component: 'view.references_currency-type',
-        meta: {
-          title: 'references_currency-type',
-          i18nKey: 'references_currency-type'
-        }
-      },
-      {
-        name: 'references_department-type',
-        path: '/references/department-type',
-        component: 'view.references_department-type',
-        meta: {
-          title: 'references_department-type',
-          i18nKey: 'references_department-type'
-        }
-      },
-      {
-        name: 'references_extra-cost-type',
-        path: '/references/extra-cost-type',
-        component: 'view.references_extra-cost-type',
-        meta: {
-          title: 'references_extra-cost-type',
-          i18nKey: 'references_extra-cost-type'
-        }
-      },
-      {
-        name: 'references_hall',
-        path: '/references/hall',
-        component: 'view.references_hall',
-        meta: {
-          title: 'references_hall',
-          i18nKey: 'references_hall'
-        }
-      },
-      {
-        name: 'references_item-type',
-        path: '/references/item-type',
-        component: 'view.references_item-type',
-        meta: {
-          title: 'references_item-type',
-          i18nKey: 'references_item-type'
-        }
-      },
-      {
-        name: 'references_item-unit',
-        path: '/references/item-unit',
-        component: 'view.references_item-unit',
-        meta: {
-          title: 'references_item-unit',
-          i18nKey: 'references_item-unit'
-        }
-      },
-      {
         name: 'references_main',
         path: '/references/main/:slug',
         component: 'view.references_main',
@@ -482,75 +453,12 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
-        name: 'references_mxik-code',
-        path: '/references/mxik-code',
-        component: 'view.references_mxik-code',
-        meta: {
-          title: 'references_mxik-code',
-          i18nKey: 'references_mxik-code'
-        }
-      },
-      {
-        name: 'references_payment-type',
-        path: '/references/payment-type',
-        component: 'view.references_payment-type',
-        meta: {
-          title: 'references_payment-type',
-          i18nKey: 'references_payment-type'
-        }
-      },
-      {
-        name: 'references_position',
-        path: '/references/position',
-        component: 'view.references_position',
-        meta: {
-          title: 'references_position',
-          i18nKey: 'references_position'
-        }
-      },
-      {
-        name: 'references_sale-type',
-        path: '/references/sale-type',
-        component: 'view.references_sale-type',
-        meta: {
-          title: 'references_sale-type',
-          i18nKey: 'references_sale-type'
-        }
-      },
-      {
         name: 'references_service-type',
         path: '/references/service-type',
         component: 'view.references_service-type',
         meta: {
           title: 'references_service-type',
           i18nKey: 'references_service-type'
-        }
-      },
-      {
-        name: 'references_tablecloth',
-        path: '/references/tablecloth',
-        component: 'view.references_tablecloth',
-        meta: {
-          title: 'references_tablecloth',
-          i18nKey: 'references_tablecloth'
-        }
-      },
-      {
-        name: 'references_tariff',
-        path: '/references/tariff',
-        component: 'view.references_tariff',
-        meta: {
-          title: 'references_tariff',
-          i18nKey: 'references_tariff'
-        }
-      },
-      {
-        name: 'references_tariff-feature',
-        path: '/references/tariff-feature',
-        component: 'view.references_tariff-feature',
-        meta: {
-          title: 'references_tariff-feature',
-          i18nKey: 'references_tariff-feature'
         }
       },
       {
@@ -675,6 +583,148 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
+    name: 'tariff-management',
+    path: '/tariff-management',
+    component: 'layout.base',
+    meta: {
+      title: 'tariff-management',
+      i18nKey: 'tariff-management'
+    },
+    children: [
+      {
+        name: 'tariff-management_tariff',
+        path: '/tariff-management/tariff',
+        component: 'view.tariff-management_tariff',
+        meta: {
+          title: 'tariff-management_tariff',
+          i18nKey: 'tariff-management_tariff'
+        }
+      },
+      {
+        name: 'tariff-management_tariff-feature',
+        path: '/tariff-management/tariff-feature',
+        component: 'view.tariff-management_tariff-feature',
+        meta: {
+          title: 'tariff-management_tariff-feature',
+          i18nKey: 'tariff-management_tariff-feature'
+        }
+      }
+    ]
+  },
+  {
+    name: 'user-management',
+    path: '/user-management',
+    component: 'layout.base',
+    meta: {
+      title: 'user-management',
+      i18nKey: 'user-management'
+    },
+    children: [
+      {
+        name: 'user-management_employee',
+        path: '/user-management/employee',
+        meta: {
+          title: 'user-management_employee',
+          i18nKey: 'user-management_employee'
+        },
+        children: [
+          {
+            name: 'user-management_employee_create',
+            path: '/user-management/employee/create',
+            component: 'view.user-management_employee_create',
+            meta: {
+              title: 'user-management_employee_create',
+              i18nKey: 'user-management_employee_create'
+            }
+          },
+          {
+            name: 'user-management_employee_update',
+            path: '/user-management/employee/update/:id',
+            component: 'view.user-management_employee_update',
+            meta: {
+              title: 'user-management_employee_update',
+              i18nKey: 'user-management_employee_update'
+            }
+          }
+        ]
+      },
+      {
+        name: 'user-management_role',
+        path: '/user-management/role',
+        meta: {
+          title: 'user-management_role',
+          i18nKey: 'user-management_role'
+        },
+        children: [
+          {
+            name: 'user-management_role_create',
+            path: '/user-management/role/create',
+            component: 'view.user-management_role_create',
+            meta: {
+              title: 'user-management_role_create',
+              i18nKey: 'user-management_role_create'
+            }
+          },
+          {
+            name: 'user-management_role_update',
+            path: '/user-management/role/update/:id',
+            component: 'view.user-management_role_update',
+            meta: {
+              title: 'user-management_role_update',
+              i18nKey: 'user-management_role_update'
+            }
+          }
+        ]
+      },
+      {
+        name: 'user-management_time-sheet',
+        path: '/user-management/time-sheet',
+        meta: {
+          title: 'user-management_time-sheet',
+          i18nKey: 'user-management_time-sheet'
+        },
+        children: [
+          {
+            name: 'user-management_time-sheet_create',
+            path: '/user-management/time-sheet/create',
+            component: 'view.user-management_time-sheet_create',
+            meta: {
+              title: 'user-management_time-sheet_create',
+              i18nKey: 'user-management_time-sheet_create'
+            }
+          },
+          {
+            name: 'user-management_time-sheet_update',
+            path: '/user-management/time-sheet/update/:id',
+            component: 'view.user-management_time-sheet_update',
+            meta: {
+              title: 'user-management_time-sheet_update',
+              i18nKey: 'user-management_time-sheet_update'
+            }
+          },
+          {
+            name: 'user-management_time-sheet_view',
+            path: '/user-management/time-sheet/view/:id',
+            component: 'view.user-management_time-sheet_view',
+            meta: {
+              title: 'user-management_time-sheet_view',
+              i18nKey: 'user-management_time-sheet_view'
+            }
+          }
+        ]
+      },
+      {
+        name: 'user-management_user',
+        path: '/user-management/user',
+        component: 'view.user-management_user',
+        meta: {
+          title: 'user-management_user',
+          i18nKey: 'user-management_user'
+        }
+      }
+    ]
+  },
+  {
     name: 'warehouse',
     path: '/warehouse',
     component: 'layout.base',
@@ -760,39 +810,12 @@ export const generatedRoutes: GeneratedRoute[] = [
         ]
       },
       {
-        name: 'warehouse_item',
-        path: '/warehouse/item',
-        component: 'view.warehouse_item',
-        meta: {
-          title: 'item',
-          i18nKey: 'item'
-        }
-      },
-      {
-        name: 'warehouse_item-category',
-        path: '/warehouse/item-category',
-        component: 'view.warehouse_item-category',
-        meta: {
-          title: 'itemCategory',
-          i18nKey: 'itemCategory'
-        }
-      },
-      {
         name: 'warehouse_item-history',
         path: '/warehouse/item-history',
         component: 'view.warehouse_item-history',
         meta: {
           title: 'itemHistory',
           i18nKey: 'itemHistory'
-        }
-      },
-      {
-        name: 'warehouse_min-max',
-        path: '/warehouse/min-max',
-        component: 'view.warehouse_min-max',
-        meta: {
-          title: 'minMaxValue',
-          i18nKey: 'minMaxValue'
         }
       },
       {

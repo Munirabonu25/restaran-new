@@ -21,58 +21,49 @@ declare module "@elegant-router/types" {
     "404": "/404";
     "500": "/500";
     "check": "/check/:id";
-    "contractor": "/contractor";
-    "contractor_buyer": "/contractor/buyer";
-    "contractor_buyer_view": "/contractor/buyer/view/:id";
-    "contractor_supplier": "/contractor/supplier";
-    "contracts": "/contracts";
-    "document-setting": "/document-setting";
+    "contractor-management": "/contractor-management";
+    "contractor-management_buyer": "/contractor-management/buyer";
+    "contractor-management_buyer_view": "/contractor-management/buyer/view/:id";
+    "contractor-management_contract": "/contractor-management/contract";
+    "contractor-management_contractor-category": "/contractor-management/contractor-category";
+    "contractor-management_contractor-group": "/contractor-management/contractor-group";
+    "contractor-management_supplier": "/contractor-management/supplier";
+    "department-management": "/department-management";
+    "department-management_department": "/department-management/department";
+    "department-management_department-type": "/department-management/department-type";
+    "department-management_hall": "/department-management/hall";
+    "department-management_tablecloth": "/department-management/tablecloth";
+    "directory": "/directory";
+    "directory_barcode-type": "/directory/barcode-type";
+    "directory_cash-box": "/directory/cash-box";
+    "directory_cashbox-type": "/directory/cashbox-type";
+    "directory_currency-type": "/directory/currency-type";
+    "directory_document-setting": "/directory/document-setting";
+    "directory_extra-cost-type": "/directory/extra-cost-type";
+    "directory_item-category": "/directory/item-category";
+    "directory_item-type": "/directory/item-type";
+    "directory_item-unit": "/directory/item-unit";
+    "directory_mxik-code": "/directory/mxik-code";
+    "directory_payment-type": "/directory/payment-type";
+    "directory_position": "/directory/position";
+    "directory_sale-type": "/directory/sale-type";
     "home": "/home";
-    "hrm": "/hrm";
-    "hrm_department": "/hrm/department";
-    "hrm_employee": "/hrm/employee";
-    "hrm_employee_create": "/hrm/employee/create";
-    "hrm_employee_update": "/hrm/employee/update/:id";
-    "hrm_time-sheet": "/hrm/time-sheet";
-    "hrm_time-sheet_create": "/hrm/time-sheet/create";
-    "hrm_time-sheet_update": "/hrm/time-sheet/update/:id";
-    "hrm_time-sheet_view": "/hrm/time-sheet/view/:id";
     "iframe-page": "/iframe-page/:url";
     "login": "/login/:module(pwd-login|code-login|register|reset-pwd|bind-wechat)?";
     "main": "/main";
     "main_sale": "/main/sale";
     "main_sale_income": "/main/sale/income";
     "main_sale_registry-daily": "/main/sale/registry-daily";
-    "manage": "/manage";
-    "manage_cash-box": "/manage/cash-box";
-    "manage_role": "/manage/role";
-    "manage_role_create": "/manage/role/create";
-    "manage_role_update": "/manage/role/update/:id";
-    "manage_user": "/manage/user";
     "precept": "/precept";
     "precept_text": "/precept/text";
     "precept_video": "/precept/video";
+    "product": "/product";
+    "product_item": "/product/item";
+    "product_min-max": "/product/min-max";
     "references": "/references";
     "references_bank": "/references/bank";
-    "references_barcode-type": "/references/barcode-type";
-    "references_cashbox-type": "/references/cashbox-type";
-    "references_contractor-category": "/references/contractor-category";
-    "references_contractor-group": "/references/contractor-group";
-    "references_currency-type": "/references/currency-type";
-    "references_department-type": "/references/department-type";
-    "references_extra-cost-type": "/references/extra-cost-type";
-    "references_hall": "/references/hall";
-    "references_item-type": "/references/item-type";
-    "references_item-unit": "/references/item-unit";
     "references_main": "/references/main/:slug";
-    "references_mxik-code": "/references/mxik-code";
-    "references_payment-type": "/references/payment-type";
-    "references_position": "/references/position";
-    "references_sale-type": "/references/sale-type";
     "references_service-type": "/references/service-type";
-    "references_tablecloth": "/references/tablecloth";
-    "references_tariff": "/references/tariff";
-    "references_tariff-feature": "/references/tariff-feature";
     "references_translate": "/references/translate";
     "report": "/report";
     "report_certificate-expiring": "/report/certificate-expiring";
@@ -86,6 +77,21 @@ declare module "@elegant-router/types" {
     "report_service-usage-count": "/report/service-usage-count";
     "report_zet-report": "/report/zet-report";
     "sign": "/sign";
+    "tariff-management": "/tariff-management";
+    "tariff-management_tariff": "/tariff-management/tariff";
+    "tariff-management_tariff-feature": "/tariff-management/tariff-feature";
+    "user-management": "/user-management";
+    "user-management_employee": "/user-management/employee";
+    "user-management_employee_create": "/user-management/employee/create";
+    "user-management_employee_update": "/user-management/employee/update/:id";
+    "user-management_role": "/user-management/role";
+    "user-management_role_create": "/user-management/role/create";
+    "user-management_role_update": "/user-management/role/update/:id";
+    "user-management_time-sheet": "/user-management/time-sheet";
+    "user-management_time-sheet_create": "/user-management/time-sheet/create";
+    "user-management_time-sheet_update": "/user-management/time-sheet/update/:id";
+    "user-management_time-sheet_view": "/user-management/time-sheet/view/:id";
+    "user-management_user": "/user-management/user";
     "warehouse": "/warehouse";
     "warehouse_income": "/warehouse/income";
     "warehouse_income_create": "/warehouse/income/create";
@@ -95,10 +101,7 @@ declare module "@elegant-router/types" {
     "warehouse_inventory-document_create": "/warehouse/inventory-document/create";
     "warehouse_inventory-document_update": "/warehouse/inventory-document/update/:id";
     "warehouse_inventory-document_view": "/warehouse/inventory-document/view/:id";
-    "warehouse_item": "/warehouse/item";
-    "warehouse_item-category": "/warehouse/item-category";
     "warehouse_item-history": "/warehouse/item-history";
-    "warehouse_min-max": "/warehouse/min-max";
     "warehouse_report": "/warehouse/report";
     "warehouse_request": "/warehouse/request";
     "warehouse_request_create": "/warehouse/request/create";
@@ -147,19 +150,20 @@ declare module "@elegant-router/types" {
     | "404"
     | "500"
     | "check"
-    | "contractor"
-    | "contracts"
-    | "document-setting"
+    | "contractor-management"
+    | "department-management"
+    | "directory"
     | "home"
-    | "hrm"
     | "iframe-page"
     | "login"
     | "main"
-    | "manage"
     | "precept"
+    | "product"
     | "references"
     | "report"
     | "sign"
+    | "tariff-management"
+    | "user-management"
     | "warehouse"
   >;
 
@@ -183,50 +187,40 @@ declare module "@elegant-router/types" {
     | "iframe-page"
     | "login"
     | "check"
-    | "contractor_buyer"
-    | "contractor_buyer_view"
-    | "contractor_supplier"
-    | "contracts"
-    | "document-setting"
+    | "contractor-management_buyer"
+    | "contractor-management_buyer_view"
+    | "contractor-management_contract"
+    | "contractor-management_contractor-category"
+    | "contractor-management_contractor-group"
+    | "contractor-management_supplier"
+    | "department-management_department-type"
+    | "department-management_department"
+    | "department-management_hall"
+    | "department-management_tablecloth"
+    | "directory_barcode-type"
+    | "directory_cash-box"
+    | "directory_cashbox-type"
+    | "directory_currency-type"
+    | "directory_document-setting"
+    | "directory_extra-cost-type"
+    | "directory_item-category"
+    | "directory_item-type"
+    | "directory_item-unit"
+    | "directory_mxik-code"
+    | "directory_payment-type"
+    | "directory_position"
+    | "directory_sale-type"
     | "home"
-    | "hrm_department"
-    | "hrm_employee_create"
-    | "hrm_employee"
-    | "hrm_employee_update"
-    | "hrm_time-sheet_create"
-    | "hrm_time-sheet"
-    | "hrm_time-sheet_update"
-    | "hrm_time-sheet_view"
     | "main_sale_income"
     | "main_sale"
     | "main_sale_registry-daily"
-    | "manage_cash-box"
-    | "manage_role_create"
-    | "manage_role"
-    | "manage_role_update"
-    | "manage_user"
     | "precept_text"
     | "precept_video"
+    | "product_item"
+    | "product_min-max"
     | "references_bank"
-    | "references_barcode-type"
-    | "references_cashbox-type"
-    | "references_contractor-category"
-    | "references_contractor-group"
-    | "references_currency-type"
-    | "references_department-type"
-    | "references_extra-cost-type"
-    | "references_hall"
-    | "references_item-type"
-    | "references_item-unit"
     | "references_main"
-    | "references_mxik-code"
-    | "references_payment-type"
-    | "references_position"
-    | "references_sale-type"
     | "references_service-type"
-    | "references_tablecloth"
-    | "references_tariff-feature"
-    | "references_tariff"
     | "references_translate"
     | "report_certificate-expiring"
     | "report_contractor-summary"
@@ -240,6 +234,19 @@ declare module "@elegant-router/types" {
     | "report_service-usage"
     | "report_zet-report"
     | "sign"
+    | "tariff-management_tariff-feature"
+    | "tariff-management_tariff"
+    | "user-management_employee_create"
+    | "user-management_employee"
+    | "user-management_employee_update"
+    | "user-management_role_create"
+    | "user-management_role"
+    | "user-management_role_update"
+    | "user-management_time-sheet_create"
+    | "user-management_time-sheet"
+    | "user-management_time-sheet_update"
+    | "user-management_time-sheet_view"
+    | "user-management_user"
     | "warehouse_income_create"
     | "warehouse_income"
     | "warehouse_income_update"
@@ -248,10 +255,7 @@ declare module "@elegant-router/types" {
     | "warehouse_inventory-document"
     | "warehouse_inventory-document_update"
     | "warehouse_inventory-document_view"
-    | "warehouse_item-category"
     | "warehouse_item-history"
-    | "warehouse_item"
-    | "warehouse_min-max"
     | "warehouse_report"
     | "warehouse_request_create"
     | "warehouse_request"

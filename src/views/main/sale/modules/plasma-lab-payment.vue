@@ -66,7 +66,7 @@ const success = async () => {
 };
 
 const selectedCashBox = () => {
-  router.push(cashBox.value ? '/main/sale' : '/manage/cash-box')
+  router.push(cashBox.value ? '/main/sale' : '/directory/cash-box')
 }
 
 const save = async () => {

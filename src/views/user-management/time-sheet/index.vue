@@ -140,14 +140,14 @@ const succesForm = () => {
 
 const createOrUpdate = (item = null) => {
   if (item) {
-    router.push(`/hrm/time-sheet/update/${item?.id}`)
+    router.push(`/user-management/time-sheet/update/${item?.id}`)
   } else {
-    router.push(`/hrm/time-sheet/create`)
+    router.push(`/user-management/time-sheet/create`)
   }
 };
 
 const viewItem = item => {
-  router.push(`/hrm/time-sheet/view/${item?.id}`)
+  router.push(`/user-management/time-sheet/view/${item?.id}`)
 }
 
 </script>

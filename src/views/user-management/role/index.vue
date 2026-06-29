@@ -99,9 +99,9 @@ watch(search.value, () => {
 
 const createOrUpdate = (item = null) => {
   if (item) {
-    router.push(`/manage/role/update/${item?.id}`)
+    router.push(`/user-management/role/update/${item?.id}`)
   } else {
-    router.push(`/manage/role/create`)
+    router.push(`/user-management/role/create`)
   }
 };
 </script>
